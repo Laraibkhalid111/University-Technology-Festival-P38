@@ -65,6 +65,20 @@ export async function submitCreateUser(data) {
   return await api.post('/admin/users', data)
 }
 
+// PUBLIC EVENTS (published only)
+
+// Events: { q, format, state, sort, page }. Returns { items, total, page, pageSize }.
+export async function getEvents({ q, format, state, sort, page }, signal) {
+  return await api.get('/events', {
+    params: { q: q || undefined, format: format || undefined, state: state || undefined, sort: sort || undefined, page: page > 1 ? page : undefined },
+    signal,
+  })
+}
+
+export async function getEvent(code, signal) {
+  return await api.get(`/events/${encodeURIComponent(code)}`, { signal })
+}
+
 // FESTIVAL AND DASHBOARDS
 
 export async function getHome() {
@@ -96,4 +110,41 @@ export async function submitFestivalUpdate(data) {
 // Advance Clock: { clock } strictly later than the stored clock.
 export async function submitAdvanceClock(data) {
   return await api.post('/admin/festival/advance-clock', data)
+}
+
+// ORGANIZER - MANAGE EVENTS (records are addressed by code)
+
+export async function getOrganizerEvents({ q }, signal) {
+  return await api.get('/organizer/events', { params: { q: q || undefined }, signal })
+}
+
+export async function getOrganizerEvent(code, signal) {
+  return await api.get(`/organizer/events/${encodeURIComponent(code)}`, { signal })
+}
+
+export async function submitCreateEvent(data) {
+  return await api.post('/organizer/events', data)
+}
+
+// Save: send only the changed editable fields.
+export async function submitUpdateEvent(code, data) {
+  return await api.patch(`/organizer/events/${encodeURIComponent(code)}`, data)
+}
+
+export async function submitPublishEvent(code) {
+  return await api.post(`/organizer/events/${encodeURIComponent(code)}/publish`)
+}
+
+export async function submitUnpublishEvent(code) {
+  return await api.post(`/organizer/events/${encodeURIComponent(code)}/unpublish`)
+}
+
+// ADMIN - EVENT INSPECTION (read-only)
+
+export async function getAdminEvents({ q, state }, signal) {
+  return await api.get('/admin/events', { params: { q: q || undefined, state: state || undefined }, signal })
+}
+
+export async function getAdminEvent(code, signal) {
+  return await api.get(`/admin/events/${encodeURIComponent(code)}`, { signal })
 }

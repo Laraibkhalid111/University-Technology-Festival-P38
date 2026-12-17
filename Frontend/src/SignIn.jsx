@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors } from './api.jsx'
 import { HOME_BY_ROLE, useAuth } from './AuthContext.jsx'
+import AuthAside from './AuthAside.jsx'
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { email, password, showServerFieldErrors } from './validation.js'
@@ -37,7 +38,9 @@ function SignIn() {
   }
 
   return (
-    <section aria-labelledby="page-heading" className="card card--form centered">
+    <div className="auth">
+      <AuthAside />
+    <section aria-labelledby="page-heading" className="card">
       <PageHeader eyebrow="Welcome back" title="Sign In" lead="One sign-in for participants, organizers, judges and administrators." />
       {location.state?.message && <p role="status" className="banner banner--success">{location.state.message}</p>}
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -70,6 +73,7 @@ function SignIn() {
       </form>
       <p className="card__footer">New participant? <Link to="/register">Register</Link></p>
     </section>
+    </div>
   )
 }
 

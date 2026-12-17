@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { getAdminDashboard } from './api.jsx'
 import AccountTotals from './AccountTotals.jsx'
+import AdminEvents from './AdminEvents.jsx'
 import AdvanceClockForm from './AdvanceClockForm.jsx'
+import EventTotals from './EventTotals.jsx'
 import FestivalClock from './FestivalClock.jsx'
 import FestivalSettingsForm from './FestivalSettingsForm.jsx'
 import FestivalSetupForm from './FestivalSetupForm.jsx'
@@ -9,12 +11,17 @@ import LoadState from './LoadState.jsx'
 import PageHeader from './PageHeader.jsx'
 import { useLoad } from './useLoad.js'
 
-// Admin Dashboard: configure the festival and its clock, and see account totals by role.
-// Festival-wide event totals are added with events.
+// Admin Dashboard: configure the festival and its clock, see account totals by role and
+// festival-wide event totals by state, and inspect every event (read-only).
 function AdminDashboard() {
   const { data, error, loading, reload, setData } = useLoad(getAdminDashboard, 'Could not load the dashboard.')
   const [setupMessage, setSetupMessage] = useState('')
+  // A clock advance changes event states, so the totals and inspection list are reloaded.
   const updateFestival = (festival) => setData((current) => ({ ...current, festival }))
+  const advanced = (festival) => {
+    updateFestival(festival)
+    reload()
+  }
 
   return (
     <section aria-labelledby="page-heading">
@@ -36,7 +43,7 @@ function AdminDashboard() {
         <div className="dashboard-grid">
           <div className="stack">
             <FestivalClock festival={data.festival} />
-            <AdvanceClockForm festival={data.festival} onAdvanced={updateFestival} />
+            <AdvanceClockForm festival={data.festival} onAdvanced={advanced} />
           </div>
           <div className="stack">
             <FestivalSettingsForm festival={data.festival} onSaved={updateFestival} />
@@ -45,10 +52,13 @@ function AdminDashboard() {
       )}
 
       {data && (
-        <div className="section">
+        <div className="section dashboard-grid">
+          <EventTotals id="event-totals-heading" title="Events by state" counts={data.events} />
           <AccountTotals accounts={data.accounts} />
         </div>
       )}
+
+      {data?.festival && <AdminEvents refreshKey={data.festival.clockMinute} />}
     </section>
   )
 }

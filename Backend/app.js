@@ -8,7 +8,9 @@ import profileRoutes from "./routes/participant/profileRoutes.js";
 import userRoutes from "./routes/admin/userRoutes.js";
 import festivalRoutes from "./routes/admin/festivalRoutes.js";
 import homeRoutes from "./routes/public/homeRoutes.js";
-import organizerDashboardRoutes from "./routes/organizer/dashboardRoutes.js";
+import publicEventRoutes from "./routes/public/eventRoutes.js";
+import organizerEventRoutes from "./routes/organizer/eventRoutes.js";
+import adminEventRoutes from "./routes/admin/eventRoutes.js";
 import { requireTrustedOrigin } from "./middleware/auth.js";
 import { apiNotFound, errorHandler } from "./middleware/errors.js";
 
@@ -35,11 +37,13 @@ export function createApp({ config, frontendDist = null }) {
   api.use(requireTrustedOrigin);
   api.use(healthRoutes);
   api.use(homeRoutes);
+  api.use(publicEventRoutes);
   api.use(authRoutes);
   api.use(profileRoutes);
   api.use(userRoutes);
   api.use(festivalRoutes);
-  api.use(organizerDashboardRoutes);
+  api.use(adminEventRoutes);
+  api.use(organizerEventRoutes);
   api.use(apiNotFound);
   app.use("/api", api);
 

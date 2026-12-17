@@ -9,12 +9,12 @@ function AccountTotals({ accounts }) {
         {ROLES.map((role) => (
           <div className="stat" key={role}>
             <dt className="stat__label">{role}</dt>
-            <dd className="stat__value mono">{accounts[role]}</dd>
+            <dd className="stat__value">{accounts[role]}</dd>
           </div>
         ))}
         <div className="stat stat--total">
           <dt className="stat__label">Total</dt>
-          <dd className="stat__value mono">{accounts.total}</dd>
+          <dd className="stat__value">{accounts.total}</dd>
         </div>
       </dl>
     </section>

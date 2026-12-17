@@ -61,6 +61,13 @@ export function toEventView(event, clockMinute) {
   };
 }
 
+// The event as the public sees it: published records only, with the organizer's name
+// (ownerId populated with name). Never includes the owner's ID or the publication flag.
+export function toPublicEventView(event, clockMinute) {
+  const { published, ...view } = toEventView(event, clockMinute);
+  return { ...view, organizer: event.ownerId?.name ?? null };
+}
+
 const Event = mongoose.model("Event", eventSchema);
 
 export default Event;

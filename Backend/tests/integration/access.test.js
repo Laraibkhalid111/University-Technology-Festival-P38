@@ -13,7 +13,7 @@ beforeAll(connectTestDatabase);
 afterAll(disconnectTestDatabase);
 beforeEach(clearTestDatabase);
 
-// Every restricted endpoint (Phases 2–3), with the only role allowed to use it.
+// Every restricted endpoint (Phases 2–4), with the only role allowed to use it.
 const restricted = [
   ["GET", "/api/participant/profile", "Participant", undefined],
   ["PATCH", "/api/participant/profile", "Participant", { name: "New Name" }],
@@ -25,6 +25,14 @@ const restricted = [
   ["PUT", "/api/admin/festival", "Administrator", { title: "T", firstDate: "2027-05-20", initialClock: "2027-05-01T09:00" }],
   ["PATCH", "/api/admin/festival", "Administrator", { title: "T" }],
   ["POST", "/api/admin/festival/advance-clock", "Administrator", { clock: "2027-05-02T09:00" }],
+  ["GET", "/api/organizer/events", "Organizer", undefined],
+  ["POST", "/api/organizer/events", "Organizer", { code: "A10" }],
+  ["GET", "/api/organizer/events/A10", "Organizer", undefined],
+  ["PATCH", "/api/organizer/events/A10", "Organizer", { title: "T" }],
+  ["POST", "/api/organizer/events/A10/publish", "Organizer", undefined],
+  ["POST", "/api/organizer/events/A10/unpublish", "Organizer", undefined],
+  ["GET", "/api/admin/events", "Administrator", undefined],
+  ["GET", "/api/admin/events/A10", "Administrator", undefined],
 ];
 const ROLES = ["Participant", "Organizer", "Judge", "Administrator"];
 

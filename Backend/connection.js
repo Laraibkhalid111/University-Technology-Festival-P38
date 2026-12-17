@@ -26,13 +26,16 @@ async function start() {
     process.exit(1);
   }
 
-  // 2. In production Express also serves the built frontend.
+  // 2. In production Express also serves the built frontend when one exists next to it
+  //    (single-host deployment). Without it, for example on Render with the frontend on
+  //    Vercel, the server runs as an API only.
   let frontendDist = null;
   if (config.isProduction) {
-    frontendDist = path.resolve(backendDir, "../Frontend/dist");
-    if (!fs.existsSync(path.join(frontendDist, "index.html"))) {
-      console.error("Frontend build not found. Run: npm --prefix Frontend run build");
-      process.exit(1);
+    const candidate = path.resolve(backendDir, "../Frontend/dist");
+    if (fs.existsSync(path.join(candidate, "index.html"))) {
+      frontendDist = candidate;
+    } else {
+      console.log("No Frontend/dist build found: serving the API only.");
     }
   }
 
@@ -44,7 +47,8 @@ async function start() {
 
   // 4. Only now start listening.
   const app = createApp({ config, frontendDist });
-  const server = app.listen(config.port, (error) => {
+  // Listen on every interface so hosting platforms (Render) can route to the port.
+  const server = app.listen(config.port, "0.0.0.0", (error) => {
     if (error) {
       console.error(`Could not listen on port ${config.port}: ${error.message}`);
       process.exit(1);

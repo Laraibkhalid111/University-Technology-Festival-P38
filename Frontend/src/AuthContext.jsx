@@ -54,11 +54,13 @@ export function AuthProvider({ children }) {
     return response.data.user
   }, [])
 
+  // signedOut marks a deliberate Sign Out: restricted pages then redirect to Sign In
+  // without a return path, so the next account never lands on the previous one's page.
   const signOut = useCallback(async () => {
     try {
       await submitSignOut()
     } finally {
-      setState({ status: 'ready', user: null, message: '' })
+      setState({ status: 'ready', user: null, message: '', signedOut: true })
     }
   }, [])
 

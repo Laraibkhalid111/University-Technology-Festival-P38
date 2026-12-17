@@ -1,8 +1,8 @@
 {
-  "name": "fifth-dimension-frontend",
+  "name": "university-technology-festival-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "The Fifth Dimension 2027 web client (CSC336 P38 Task 1)",
+  "description": "University Technology Festival web client (CSC336 P38 Task 1)",
   "type": "module",
   "engines": {
     "node": ">=22.12"

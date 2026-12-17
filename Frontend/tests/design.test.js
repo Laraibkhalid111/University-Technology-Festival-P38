@@ -37,8 +37,10 @@ const textPairs = [
   ['text', 'page'], ['text', 'surface'], ['text', 'surface-sunken'],
   ['ink', 'page'], ['ink', 'surface'], ['ink', 'accent-soft'],
   ['muted', 'page'], ['muted', 'surface'], ['muted', 'surface-sunken'],
-  ['accent', 'page'], ['accent', 'surface'], ['accent', 'accent-soft'], ['accent-hover', 'surface'],
-  ['white', 'ink'], ['ink-soft', 'ink'],
+  ['accent-text', 'page'], ['accent-text', 'surface'], ['accent-text', 'accent-soft'],
+  ['surface', 'accent'], ['surface', 'accent-hover'],
+  ['surface', 'ink'], ['surface', 'ink-raised'], ['ink-soft', 'ink'], ['ink-soft', 'ink-raised'],
+  ['ink-muted', 'ink'], ['ink-muted', 'ink-raised'], ['accent-bright', 'ink'], ['accent-bright', 'ink-raised'],
   ['danger', 'surface'], ['danger', 'danger-soft'],
   ['success', 'success-soft'], ['warning', 'warning-soft'],
   ['neutral', 'neutral-soft'], ['draft', 'draft-soft'],
@@ -46,12 +48,13 @@ const textPairs = [
 
 // Component outlines and focus indicators (3:1).
 const uiPairs = [
-  ['border-strong', 'surface'], ['accent', 'surface'], ['accent', 'page'], ['danger', 'surface'],
+  ['border-strong', 'surface'], ['border-strong', 'page'], ['accent', 'surface'], ['accent', 'page'],
+  ['danger', 'surface'], ['accent-bright', 'ink'], ['accent-bright', 'ink-raised'],
 ]
 
 describe('design tokens', () => {
   it('defines every colour token named in DESIGN.md', () => {
-    for (const name of ['ink', 'ink-soft', 'page', 'surface', 'surface-sunken', 'border', 'border-strong', 'text',
+    for (const name of ['ink', 'ink-raised', 'ink-soft', 'ink-muted', 'accent-text', 'accent-bright', 'page', 'surface', 'surface-sunken', 'border', 'border-strong', 'text',
       'muted', 'accent', 'accent-hover', 'accent-soft', 'danger', 'danger-soft', 'success', 'success-soft',
       'warning', 'warning-soft', 'neutral', 'neutral-soft', 'draft', 'draft-soft']) {
       expect(tokens[name], name).toMatch(/^#[0-9A-F]{6}$/i)

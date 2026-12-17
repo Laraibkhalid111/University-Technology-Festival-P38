@@ -28,13 +28,16 @@ function Navbar() {
     setMenuOpen(false)
   }, [location.pathname])
 
+  // Leave the current page before the session ends. Otherwise the restricted page would
+  // send the signed-out visitor to Sign In with a return path, and the next account to
+  // sign in would be taken to the previous account's page.
   async function handleSignOut() {
     setSigningOut(true)
+    navigate('/sign-in', { replace: true })
     try {
       await signOut()
     } finally {
       setSigningOut(false)
-      navigate('/sign-in', { replace: true })
     }
   }
 
@@ -42,7 +45,8 @@ function Navbar() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="wordmark" to="/">
-          The Fifth Dimension <span>2027</span>
+          <span>University Technology <em>Festival</em></span>
+          <span className="wordmark__tag">P38</span>
         </Link>
         <button
           type="button"

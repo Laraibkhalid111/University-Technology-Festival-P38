@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors, submitRegister } from './api.jsx'
+import AuthAside from './AuthAside.jsx'
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { choice, email, password, requiredText, showServerFieldErrors } from './validation.js'
@@ -43,7 +44,9 @@ function Register() {
   const invalid = (field) => (errors[field] ? 'true' : 'false')
 
   return (
-    <section aria-labelledby="page-heading" className="card card--form centered">
+    <div className="auth">
+      <AuthAside />
+    <section aria-labelledby="page-heading" className="card">
       <PageHeader eyebrow="Participants" title="Register" lead="Create your participant account for the festival." />
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
@@ -86,6 +89,7 @@ function Register() {
       </form>
       <p className="card__footer">Already registered? <Link to="/sign-in">Sign In</Link></p>
     </section>
+    </div>
   )
 }
 

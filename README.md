@@ -1,13 +1,13 @@
 
-# The Fifth Dimension 2027
+# University Technology Festival
 
-> The Future Has Another Dimension.
+> Discover workshops and competitions across three days of technology. Profile P38.
 
 An inter-university technology and innovation festival management platform built using the MERN stack, designed to streamline event discovery, participant management, festival administration and event publication.
 
 ## About the Project
 
-The Fifth Dimension 2027 is a full-stack web application developed for the CSC336 Web Technologies Terminal Examination — Profile P38.
+University Technology Festival is a full-stack web application developed for the CSC336 Web Technologies Terminal Examination — Profile P38.
 
 The platform provides a centralized environment for visitors, participants, organizers, judges and administrators to interact with a three-day university technology festival.
 
@@ -52,6 +52,7 @@ The platform provides a centralized environment for visitors, participants, orga
 | Database | MongoDB |
 | ODM | Mongoose |
 | API Integration | Axios |
+| Time zone | Luxon (Asia/Karachi) |
 | Authentication | JWT |
 | Password Security | bcryptjs |
 | Routing | React Router DOM |
@@ -83,6 +84,7 @@ The-Fifth-Dimension-2027/
 ├── ARCHITECTURE.md
 ├── API.md
 ├── DESIGN.md
+├── DEPLOYMENT.md
 ├── IMPLEMENTATION.md
 ├── TEST_CASES.md
 └── README.md
@@ -109,9 +111,32 @@ The-Fifth-Dimension-2027/
 - Event ownership enforcement
 - Environment-based credential management
 
+## Running locally
+
+```
+npm --prefix Backend ci && npm --prefix Frontend ci
+cp Backend/.env.example Backend/.env    # fill in MONGODB_URI, ACCESS_TOKEN_SECRET, APP_ORIGIN
+npm --prefix Backend run dev            # API on http://localhost:3000
+npm --prefix Frontend run dev           # site on http://localhost:5173 (proxies /api)
+```
+
+Tests use a temporary in-memory MongoDB replica set and never touch the live database:
+
+```
+npm --prefix Backend test
+npm --prefix Frontend test
+npm --prefix Frontend run build
+```
+
+Seed and readiness (safe to repeat): `npm --prefix Backend run seed -- --check`. See DEPLOYMENT.md for accounts, the release fixture and hosting on Render and Vercel.
+
+## Design
+
+Ink, Parchment & Ember: black page bands, warm beige surfaces and a restrained burnt-orange accent, with Instrument Serif, Geist and Geist Mono. See DESIGN.md.
+
 ## Development Status
 
-🚧 Currently under development.
+All eleven P38 views and rules are implemented and tested locally. Live deployment and private submission are pending (see PROGRESS.md and DEPLOYMENT.md).
 
 ## Academic Information
 
@@ -125,8 +150,6 @@ The-Fifth-Dimension-2027/
 
 ---
 
-**The Fifth Dimension 2027**
-
-Exploring possibilities beyond conventional dimensions of technology and innovation.
+**University Technology Festival**
 
 © 2027 Laraib Khalid. All rights reserved.

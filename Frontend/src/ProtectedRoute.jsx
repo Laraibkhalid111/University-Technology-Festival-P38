@@ -4,7 +4,7 @@ import { useAuth } from './AuthContext.jsx'
 // Shows a restricted view only to the allowed roles. This is for navigation only:
 // the server checks every request again and is the real authority.
 function ProtectedRoute({ roles, children }) {
-  const { status, user, message, refresh } = useAuth()
+  const { status, user, message, refresh, signedOut } = useAuth()
   const location = useLocation()
 
   if (status === 'loading') {
@@ -21,6 +21,8 @@ function ProtectedRoute({ roles, children }) {
   }
 
   if (!user) {
+    // After a deliberate Sign Out there is no page to return to.
+    if (signedOut) return <Navigate to="/sign-in" replace />
     return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search }} />
   }
 

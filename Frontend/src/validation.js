@@ -49,3 +49,11 @@ export const festivalDateTime = (label) =>
     },
     { message: `${label} must be a date and time to the minute.` },
   )
+
+// A whole number typed into a field, within an inclusive range. Sent to the server as a number.
+export const wholeNumber = (label, min, max, unit) =>
+  z.string().trim().min(1, `${label} is required.`)
+    .refine((value) => /^-?\d+$/.test(value), { message: `${label} must be a whole number.` })
+    .refine((value) => !/^-?\d+$/.test(value) || (Number(value) >= min && Number(value) <= max), {
+      message: `${label} must be from ${min} to ${max} ${unit}.`,
+    })

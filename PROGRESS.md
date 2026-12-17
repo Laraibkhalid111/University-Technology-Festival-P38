@@ -1,38 +1,44 @@
-# The Fifth Dimension 2027 | Task 1 tracker
+# University Technology Festival | Task 1 tracker
 
 Record command, result, date and commit for each check. Never include credentials.
 
 - [x] Phase 0: Requirements and architecture audit (2026-12-17, read-only, no code)
-- [x] Project setup and database (Phase 1, 2026-12-17, uncommitted)
-- [x] Authentication and access (Phase 2, 2026-12-17, uncommitted)
-- [ ] Clock and event rules (clock, calendar and date lock done in Phase 3, 2026-12-17, uncommitted; event rules are Phase 4)
-- [ ] Discovery and dashboards
-- [ ] Eleven functional views
-- [ ] Seed and production build
-- [ ] Live verification
+- [x] Project setup and database (Phase 1, 2026-12-17)
+- [x] Authentication and access (Phase 2, 2026-12-17)
+- [x] Clock and event rules (Phases 3–4, 2026-12-17)
+- [x] Discovery and dashboards (Phase 5, 2026-12-17, uncommitted)
+- [x] Eleven functional views and redesign (Phase 6, 2026-12-17, uncommitted)
+- [x] Seed and production build (local: seed CLI verified on a temporary database; build passes with no size warning)
+- [ ] Live database seeded: blocked. The SEED_* values in `Backend/.env` are blank and the final dates are not confirmed (A4). Atlas is still empty (read-only `seed --check`).
+- [ ] Live verification: needs the Render and Vercel deployment (DEPLOYMENT.md)
 - [ ] Private submission
 
-| Test | Status | Evidence or blocker |
-|---|---|---|
-| T01 | Partial | All 11 paths open directly with their exact heading; protected views redirect visitors to Sign In and deny other roles with a reason; menus match each role, including Sign Out (router.test.jsx). Page content and browser e2e (keyboard, mobile) come in Phase 5. |
-| T02 | Pending | — |
-| T03 | Pass (API) + Partial (UI) | auth.test.js: Register for A/B/C; missing fields, division D, blank and non-text values rejected; forged roles rejected and nothing created; duplicate email across roles and case/spaces → 409; 5 parallel registrations → exactly one account; Sign In for all 4 roles; wrong password and unknown email → same 401. UI: forms.test.jsx (labels, blank-field reasons, server reasons, role destinations). Browser e2e in Phase 5. |
-| T04 | Pass (API) + Partial (UI) | access.test.js: profile shows own details; Save persists name and university (trimmed); changes to email, password, division, role or another account id → 400 with the record unchanged. Open events on the dashboard come in Phase 4. |
-| T05 | Pending | — |
-| T06 | Partial | Users (API): Create User for Organizer and Judge, other roles rejected, duplicates rejected; trimmed mixed-case name/email search combined with the role filter; literal punctuation. Judge sees identity on Home and gets 403 on privileged APIs. Account totals by role (including zero roles) pass in festival.test.js and show on the Admin Dashboard. Event totals by state come in Phase 4. |
-| T07 | Partial | Anonymous → 401 and wrong role → 403 with a reason on every Phase 2 and Phase 3 endpoint (the 3 dashboards, festival setup, Save and Advance Clock); Sign Out revokes the session and a replayed copy of the cookie gets 401; expired, forged and unknown-session tokens rejected; cross-site writes blocked; restricted views close after Sign Out (router.test.jsx). Event ownership and draft privacy come in Phase 4. |
-| T08 | Pass (Phase 3 scope) | clock.test.js: month, year and leap-day rollover (2027, 2028, 2000, 2100); impossible dates, seconds, 24:00, offsets and the 2008 Karachi DST gap rejected; minute precision; same result under 4 server time zones. festival.test.js: equal, earlier and malformed advances → 400 with the clock unchanged; 5 concurrent advances end at the latest; clock unchanged after a reconnect and after moving system time to 2001 and 2030; non-admin advance → 401/403 (access.test.js). Browser: the clock survived a real Express restart; a New York-zone browser showed the same PKT time; Home and all 3 dashboards show the stored clock. |
-| T09 | Partial | festival.test.js: First Date edits allowed before the lock; an edit that would put an existing event's closing at or after the new first midnight → 409 (exact boundary tested on a raw events record); lockFestivalDates blocks First Date changes (409) and persists across a reconnect; title still saves; a failed transaction leaves the dates unlocked. Wiring the lock to the first Publish and the unpublish and restart cases come in Phase 4. |
-| T10 | Pending | — |
-| T11 | Pending | — |
-| T12 | Pending | — |
-| T13 | Pending | — |
-| T14 | Pending | — |
-| T15 | Pending | — |
-| T16 | Pending | — |
-| T17 | Pending | — |
-| T18 | Pending | — |
-| T19 | Pending | — |
+## Requirement-to-test traceability (Phase 7 final review, 2026-12-17)
+
+**Suites:**
+- **Backend:** `npm --prefix Backend test`, 383/383 passing in 10 files, on a temporary in-memory replica set.
+- **Frontend:** `npm --prefix Frontend test`, 129/129 passing in 8 files.
+- **Browser:** `final-check.mjs`. Real Express in production mode, serving the built app, on a temporary replica set seeded by `scripts/seed.js`. Headless Chrome at 1440, 834 and 390 px.
+
+"Live" means the deployed site, which is not verified yet.
+
+| Test | PDF page | Status | Evidence |
+|---|---|---|---|
+| T01 | 1,3 | Pass (local) | 11 paths open directly with their exact h1 (router.test.jsx). In the browser, all 11 views passed at 1440, 834 and 390 px: exact heading, no sideways scrolling, menu by keyboard and touch, skip link first in tab order. Every menu has Home and Events; role links and Sign Out work. Refreshing a deep link served the app (200); an unknown API route returned JSON 404. |
+| T02 | 1,3 | Pass (local) | catalog.test.js: title, three dates, P38, clock, total 7, deadlines D1, A10, A2. Fewer than three (F1 only) and zero after the clock passes. Strictly after the clock (E1 excluded at exactly 09:00). Browser: Home shows the same, and deadline cards link to Event Details. Both entry paths, Home and Events, open details with organizer and state. |
+| T03 | 1,3 | Pass | auth.test.js (A/B/C, missing or invalid data, forged roles, duplicates, parallel registration, all roles sign in, bad password). Browser: Register then Sign In as a participant. |
+| T04 | 1,3 | Pass | Participant Dashboard shows personal details, the clock and only A10 and A2 (API and browser). Profile Save persists name and university only (access.test.js). |
+| T05 | 1,2 | Pass (local fixture) | Organizer A has Draft 1, Upcoming 1, Open 2, Closed 1. B has Draft 1, Upcoming 2, Open 0, Closed 1 (API and browser). Create, Save, Publish and Unpublish are covered by events.test.js and the Phase 4 browser check. |
+| T06 | 1,3 | Pass (local fixture) | Admin sees Draft 2, Upcoming 3, Open 2, Closed 2, Total 9 (API and browser). Exact role totals. Create User and the judge checks are as in Phase 2. |
+| T07 | 1–3 | Pass | Every restricted endpoint: anonymous gets 401, wrong role gets 403. Other owners get 404. Public details hide drafts: `/api/events/A3` is 404 for visitors, the owner and the admin; the UI shows Event not found. Sign-out ends access; the redirect regression is covered. |
+| T08 | 2 | Pass | Phase 3 clock tests; a browser in the New York time zone shows PKT. |
+| T09 | 2 | Pass | Phase 3–4 lock tests. The seed's first publication locks the dates; `seed --check` reports "locked: yes". |
+| T10–T13 | 2 | Pass | Phase 4 validation tests (events.test.js). The fixture is created through the same `readEventFields` and `createEvent` and `publishEvent` path. |
+| T14 | 2 | Pass (local) | catalog.test.js: May 10 11:59 has B1 Open and A2 Upcoming; 12:00 has B1 Closed and A2 Open; 12:01 has D1 Open. After May 15, everything except F1 is Closed across catalog, details, Home, participant and admin dashboards. Browser: one advance to May 15 00:00, then after refresh Home, Events, F1 details and all dashboards agree. |
+| T15–T16 | 2 | Pass | Phase 4 overlap, concurrency and rollback tests. |
+| T17 | 1,3 | Pass (local) | Default order A10, A2, C1, B1, D1, E1, with F1 on page 2. Total 7 before pagination; page size 6. Every result field present. `"  LaB  "` with Workshop and Open gives A10 and A2. Searching code B1 matches nothing (titles only). `.*` and `(` are taken literally. Drafts are never listed. Invalid filters, sort, Draft state and page get 400 with a reason. UI: count, Clear Filters, filters kept on refresh, page reset on any change, empty state (catalog.test.jsx and browser). |
+| T18 | 3 | Pass (local) | Fee descending: B1, F1, C1, D1. Closing ascending: C1, B1, D1. Closing descending as expected. A10 before A2 on ties in every sort. Count 0 shows the empty state. |
+| T19 | 3 | Pending (human) | Local release gates done: clean tests, build, secret scan (no `.env` or credential URI in tracked files or history), production mode without `dist`, seed idempotency. Still needed: confirmed dates, Atlas seed, push, Render and Vercel deploy, live fresh-browser check, private submission (DEPLOYMENT.md). |
 
 ## Phase 0: Requirements and architecture audit (2026-12-17)
 
@@ -189,3 +195,202 @@ Not in Phase 3, because events do not exist yet: published totals and the next d
 Isolated tests used the sample values 20–22 May 2027 and 1 May 2027 09:00 PKT only; they are not stored anywhere. Startup builds model indexes, so Mongoose may have created an empty `festivals` collection on Atlas. No festival record was written there.
 
 Open items: A4 (live festival dates and release time) is still the owner's decision, and the first Atlas Administrator is still not created (`create-admin` with SEED_ADMIN_*).
+
+## Phase 4: Event management and P38 business logic (2026-12-17)
+
+Not committed. No dependencies added. DESIGN.md not modified.
+
+**Files**
+- Backend, new:
+  - models/organizer/Event.js
+  - utils/state.js, utils/overlap.js, utils/eventInput.js
+  - services/eventWrites.js
+  - controllers/organizer/eventController.js, controllers/admin/eventController.js
+  - routes/organizer/eventRoutes.js, routes/admin/eventRoutes.js
+  - tests/unit/overlap.test.js, tests/integration/events.test.js
+- Backend, changed:
+  - app.js
+  - controllers/admin/festivalController.js (event totals on the Admin Dashboard)
+  - tests/integration/access.test.js and festival.test.js
+- Backend, removed: controllers/organizer/dashboardController.js and routes/organizer/dashboardRoutes.js. Merged into eventController.js and eventRoutes.js, as ARCHITECTURE.md names them.
+- Frontend, new:
+  - EventForm.jsx, EventEditor.jsx, AdminEvents.jsx, EventTotals.jsx, StateBadge.jsx
+  - tests/events.test.jsx
+- Frontend, changed:
+  - ManageEvents.jsx, OrganizerDashboard.jsx, AdminDashboard.jsx, Navbar.jsx
+  - api.jsx, time.js, validation.js, styles.css
+  - the router, forms and festival tests
+
+**Business logic**
+- **Event record:**
+  - The code is unique, immutable and must match ^[A-Z0-9]+$. It is never trimmed or case-changed.
+  - ownerId is immutable and always the signed-in organizer.
+  - Title and Description are trimmed and must be nonblank. Format is Workshop or Competition.
+  - Capacity is a whole number from 1 to 22 entries. The Entry Fee is whole rupees from PKR 0 to 7,000. Fractions, exponents and other text are rejected, never rounded.
+  - Times are strict Pakistan YYYY-MM-DDTHH:mm, stored as epoch minutes. Every event, draft or not, must satisfy Opening < Closing < 00:00 on the first date.
+  - State is never stored.
+- **State:** derived from the stored clock only. Draft if unpublished; Upcoming before opening; Open from opening until just before closing; Closed from closing onward.
+- **Ownership:** organizer routes load records by owner ID and code, so other organizers' events (drafts included) answer 404. Administrators have read-only GET /admin/events and /admin/events/:code; there is no administrator route that changes an event.
+- **Lifecycle:**
+  - Create makes a draft, and is rejected before the festival is configured.
+  - Drafts can change any editable field, including rescheduling.
+  - Publish and Unpublish are allowed only before opening.
+  - Once a published event has opened, Save accepts only Title and Description.
+  - A published event edited before opening is revalidated in full.
+- **P38 constraint:**
+  - Load the owner's other published workshops across the whole calendar, excluding the edited code, and add the candidate once.
+  - Turn each window into an opening (+1) and a closing (-1). Sort by minute, with closings before openings at the same minute, and sweep; reject if more than 2 are open at once.
+  - This allows windows that touch, catches future overlaps, and accepts a long window over two windows that never meet.
+  - It runs on Publish, and on Save of a published Workshop when Format, Opening Time or Closing Time changes. Competitions and drafts take no place. The rejection names the instant and the codes involved.
+- **Transactions:**
+  - Every event write runs in withFestivalTransaction. Its first operation increases the festival revision, so festival and event writes are serialized, and MongoDB retries transient conflicts with fresh reads.
+  - Every rejection throws, rolling back all changes.
+  - The first successful Publish sets datesLocked in the same transaction. Unpublish never unlocks.
+  - A First Date change that would invalidate any existing event, drafts included, is rejected.
+- **Counts:** computed from records with the same state helper, in one snapshot read per response.
+
+**Frontend**
+- **Organizer Dashboard:** stored clock, festival dates, owned counts by state (Draft, Upcoming, Open, Closed, Total) and a Manage Events button.
+- **Manage Events:**
+  - Search by title or code, kept in the URL. Table of Code (link), Title, Format, State badge, Opening Time and Closing Time, which becomes stacked cards below 720 px.
+  - Create Event form. Editor with Save, plus a Publication panel offering Publish or Unpublish only when allowed, with the reason otherwise.
+  - Read-only fields after opening. Save sends only changed fields.
+  - Server reasons are shown as returned. Loading, empty and error states throughout.
+- **Admin Dashboard:** adds Events by state and a read-only Event inspection section (search, State filter, details panel), and reloads totals after Advance Clock.
+- **Fixed in this phase:** after Sign Out on a restricted page, the next account to sign in was sent to the previous account's page. Sign Out now leaves the page before ending the session. There is a regression test; the server never served the other account's data (404).
+
+**Checks (2026-12-17)**
+
+| Check | Command | Result |
+|---|---|---|
+| Backend tests | `npm --prefix Backend test` | 361/361 passed (9 files). events.test.js 68 tests, passed on 3 extra repeated runs |
+| Frontend tests | `npm --prefix Frontend test` | 108/108 passed (7 files) |
+| Production build | `npm --prefix Frontend run build` | Passed. CSS 21.2 kB and JS 544 kB; the chunk-size warning remains (split planned for Phase 5) |
+| Browser (temporary replica set, real Express and Vite, headless Chrome, 1280 px and 390 px, the second in a New York browser zone) | scratchpad events-check.mjs | See below. No horizontal overflow on any page |
+| Atlas, read-only (running dev site) | GET and unauthenticated requests | health ready; GET /api/home → `{"festival":null}`; event and admin endpoints without a session → 401; write without the header → 403 |
+
+Browser results:
+- Create Event errors and success.
+- W1 published.
+- W3 rejected with "From 2027-05-12 11:59 PKT, W1, W2, W3 would all be open."
+- Unpublishing W2 let W3 publish.
+- Search "  rOBO " → 1 row.
+- The other organizer got 404 on W1.
+- After advancing to 11:30: admin totals Draft 2 / Upcoming 1 / Open 2 / Closed 0, and dates Locked.
+- An open W1 showed read-only fields; a direct capacity change → 409; the title saved.
+
+Test mistakes corrected while writing tests (the code was right):
+- A one-minute overlap case where the windows did not actually overlap.
+- A title assertion after an earlier rename.
+- A clock exactly at a closing minute (correctly Closed).
+
+Atlas safety:
+- No test, event or lock was written to Atlas, and the live festival is still unconfigured.
+- The running dev server builds model indexes on start, so the `events` collection now has its unique code index there.
+
+**Left for Phase 5:**
+- Public catalog: search, filters, sorting, pagination, Event Details.
+- Home published total and the next three deadlines.
+- Open events on the Participant Dashboard.
+- Seed fixture and fixture-specific checks (T02, T05, T06, T14, T17, T18).
+- Splitting the JS bundle.
+
+Open items: A4 (live dates and release time), the first Atlas Administrator, and committing.
+
+## Phases 5–8: Discovery, redesign, seed, review and deployment preparation (2026-12-17)
+
+Not committed or pushed yet.
+
+**Rename.** The application is now *University Technology Festival* (P38) across the browser title, wordmark, package names, `.env.example` files, README, DESIGN.md and document headings. The database name `fifth_dimension` and the repository are unchanged.
+
+### Phase 5: public functionality
+
+- **Backend:**
+  - **`services/catalog.js`:** one snapshot read of the festival clock and all published events, so state, lists, details and counts always agree.
+  - **Endpoints:**
+    - `GET /api/events` accepts `q`, `format`, `state`, `sort` and `page` and returns `{items, total, page, pageSize: 6}`.
+    - `GET /api/events/:code` returns published events only; anything else is 404 "Event X was not found.".
+    - `GET /api/home` adds `publishedTotal` and up to 3 `deadlines`.
+    - `GET /api/participant/dashboard` adds `user` and `openEvents`.
+  - **Rules:**
+    - Search is a trimmed, case-insensitive, literal title substring.
+    - Format and State filters combine; the Draft state is rejected.
+    - Default order is Open, Closed, Upcoming, then closing time, then code compared as text.
+    - Fee and closing sorts in both directions replace the state grouping; ties go by code ascending.
+    - Deadlines are events closing strictly after the clock, earliest first, ties by code.
+  - **Public event view:** `toPublicEventView` drops `published` and the owner ID and adds the organizer's name.
+- **Frontend:**
+  - **Events:** the filter card, count, six cards per page with Previous and Next, Clear Filters and empty state. All options live in the URL, so refresh and Back keep them.
+  - **Event Details:** every field, the organizer, the state, capacity with its unit, and a registration-window bar driven by the stored clock. A not-found state handles drafts and unknown codes.
+  - **Home:** totals and linked deadlines.
+  - **Participant Dashboard:** personal details, the clock, Open events and the My Profile link.
+
+### Phase 6: redesign and final frontend
+
+- **DESIGN.md is rewritten** at the owner's request with *Ink, Parchment & Ember*: black, beige and burnt orange, with two colours adjusted for AA contrast.
+- **New CSS:**
+  - ink page-heading bands drawn with `border-image`, so there is no sideways scrolling;
+  - sticky header with an animated mobile menu;
+  - split-panel Sign In and Register;
+  - event cards, statistic tiles, skeletons, empty states and pill badges;
+  - entrance, lift and drop animations, all removed under reduced motion.
+- **New components:** `EventCard`, `EmptyState`, `AuthAside` and `format.js`; `PageHeader` gains a top slot; a footer was added.
+- **Code splitting:** every view except Home loads on demand through `React.lazy` with Suspense. The largest chunk went from 544 kB to 390 kB (125 kB gzipped), the forms libraries are a separate 119 kB chunk, and Vite no longer warns.
+
+### Phase 5–6 fixes found by tests and the browser
+
+- **Sign-out redirect bug came back.** Lazy views made React Router keep the old restricted page during the navigation transition, so the earlier redirect bug returned. Fixed in `AuthContext` and `ProtectedRoute`: a deliberate Sign Out never records a return path. The existing regression test caught it.
+- **Events search race.** Typing in Search and immediately changing a filter lost one of the two, because React Router's functional `setSearchParams` used stale parameters. Updates are now built from a ref holding the latest parameters, and a filter change applies pending search text at once. A regression test was added; the browser check confirmed the fix.
+- **Visual fixes:**
+  - a 1 px seam under the ink bands;
+  - the mobile header wrapping;
+  - tall Home figures on mobile;
+  - truncated sort labels;
+  - event tables scrolling sideways at tablet width (they now stack below 900 px).
+- **Two mistakes in my own new tests:**
+  - an expected deadline list after unpublishing D1 (correct: A10, A2, E1);
+  - a leftover no-op line.
+
+  The code was right in both cases.
+
+### Database preparation
+
+- **`seed/fixture.js`:** the RELEASE.md fixture written relative to the first date: 7 published events and 1 private draft per organizer. With 2027-05-20 it reproduces the table exactly (tested).
+- **`scripts/seed.js`** (`npm --prefix Backend run seed`) has three modes:
+  - `--check`: read-only report.
+  - `--accounts`: creates missing dedicated accounts from `SEED_*` and never alters existing ones.
+  - `--fixture --first-date YYYY-MM-DD --confirm-lock-dates`: only on an empty database. If the fixture is already complete it reports "Nothing was changed"; any other data is refused.
+
+  Every event goes through the normal validation, create and publish services.
+- **Verified on a temporary replica set:**
+  - the fixture without confirmation is refused;
+  - accounts are created, and a second run leaves them unchanged;
+  - the fixture gives Draft 2, Upcoming 3, Open 2, Closed 2, a 9.5-day clock gap, locked dates and "Submission data: ready";
+  - a second run changes nothing.
+- **Atlas, read-only `--check`:** 0 accounts, festival not configured, 0 events. Nothing was written. Accounts and fixture are blocked: the SEED_* values are blank, and the dates must not be locked before the owner confirms them.
+
+### Phase 8: deployment preparation
+
+- **`connection.js`:**
+  - Production no longer requires `Frontend/dist`. It serves the API only when the build is absent.
+  - The server listens on `0.0.0.0:$PORT`.
+  - Verified: health 200 with transactions, `/` returns 404, a foreign-origin write gets 403, and an allowed-origin sign-in reaches the 401 credential check.
+- **`Frontend/vercel.json`:** Vite build to `dist`, a `/api/*` proxy to Render (placeholder URL to replace) and the SPA fallback. Axios stays on relative `/api`, and the cookie stays first-party.
+- **`DEPLOYMENT.md`:** exact steps for GitHub, Atlas network access, Render, Vercel, APP_ORIGIN, the seed, fresh-browser verification and the private submission package.
+- **Secret scan:** only the blank `.env.example` files are tracked. No credential URI or assigned secret in the working tree or anywhere in git history.
+
+### Commands run (final)
+
+| Check | Result |
+|---|---|
+| `npm --prefix Backend test` | Pass: 10 files, 383 tests |
+| `npm --prefix Frontend test` | Pass: 8 files, 129 tests |
+| `npm --prefix Frontend run build` | Pass, no chunk warning (largest JS 389.6 kB, CSS 36.6 kB) |
+| Browser `final-check.mjs` (temporary DB, production server) | All 11 views at 1440, 834 and 390 px. Exact headings, no sideways scroll. The T02, T04, T05, T06, T14, T17 and T18 values in the traceability table. Reduced motion turns animations off. Console errors: only the intended 404 for draft A3. |
+| Render compatibility check | See Phase 8 above |
+| Atlas `seed --check` (read-only) | Empty database; nothing changed |
+
+### Remaining (owner)
+
+1. Confirm the final festival dates and release time (A4).
+2. Fill the SEED_* values in `Backend/.env`, then follow DEPLOYMENT.md sections 2–8. Commit and push are not done, pending your request.

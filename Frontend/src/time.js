@@ -45,3 +45,13 @@ export function formatDayRange(days) {
   }
   return `${first.day}–${last.day} ${last.month} ${last.year}`
 }
+
+const eventTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: FESTIVAL_TIME_ZONE, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+
+// Event times (epoch minutes) → "Wed 5 May 2027, 10:00" in Pakistan time.
+export function formatEventTime(minute) {
+  return eventTime.format(new Date(minute * 60000)).replace(/^(\w+),/, '$1')
+}

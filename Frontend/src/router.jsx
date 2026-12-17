@@ -1,18 +1,22 @@
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 import Home from './Home.jsx'
-import Events from './Events.jsx'
-import EventDetails from './EventDetails.jsx'
-import SignIn from './SignIn.jsx'
-import Register from './Register.jsx'
-import ParticipantDashboard from './ParticipantDashboard.jsx'
-import MyProfile from './MyProfile.jsx'
-import OrganizerDashboard from './OrganizerDashboard.jsx'
-import ManageEvents from './ManageEvents.jsx'
-import AdminDashboard from './AdminDashboard.jsx'
-import Users from './Users.jsx'
 import NotFound from './NotFound.jsx'
+
+// Every view except Home loads its own code on demand, which keeps the first download
+// small. The forms libraries, for example, load only with the views that use them.
+const Events = lazy(() => import('./Events.jsx'))
+const EventDetails = lazy(() => import('./EventDetails.jsx'))
+const SignIn = lazy(() => import('./SignIn.jsx'))
+const Register = lazy(() => import('./Register.jsx'))
+const ParticipantDashboard = lazy(() => import('./ParticipantDashboard.jsx'))
+const MyProfile = lazy(() => import('./MyProfile.jsx'))
+const OrganizerDashboard = lazy(() => import('./OrganizerDashboard.jsx'))
+const ManageEvents = lazy(() => import('./ManageEvents.jsx'))
+const AdminDashboard = lazy(() => import('./AdminDashboard.jsx'))
+const Users = lazy(() => import('./Users.jsx'))
 
 const only = (roles, element) => <ProtectedRoute roles={roles}>{element}</ProtectedRoute>
 

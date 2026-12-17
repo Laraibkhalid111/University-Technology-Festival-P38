@@ -4,7 +4,7 @@ Illustrative dates only. Confirm dates before first live publication because pub
 
 ## Reproducible fixture
 
-Use The Fifth Dimension 2027, P38, May 20–22 2027. All table dates are in May 2027 at Pakistan time. On a new database initialize May 01 09:00. Create dedicated Administrator, Organizer A and Organizer B with private environment inputs. Add a Judge and Participant for local checks. Give each event a meaningful description. Create drafts, publish through normal validation, then advance once to May 10 12:00. Leave this final clock for submission, more than seven days before the festival. Do not backdate the clock to replay a seed.
+Use University Technology Festival, P38, May 20–22 2027 (seed: `npm --prefix Backend run seed`, see DEPLOYMENT.md). All table dates are in May 2027 at Pakistan time. On a new database initialize May 01 09:00. Create dedicated Administrator, Organizer A and Organizer B with private environment inputs. Add a Judge and Participant for local checks. Give each event a meaningful description. Create drafts, publish through normal validation, then advance once to May 10 12:00. Leave this final clock for submission, more than seven days before the festival. Do not backdate the clock to replay a seed.
 
 | Code | Title | Owner | Format | Capacity | PKR | Opens | Closes | Result |
 |---|---|---|---|---:|---:|---|---|---|

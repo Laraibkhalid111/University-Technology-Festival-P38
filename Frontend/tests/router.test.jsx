@@ -6,6 +6,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // Test double for the server (tests only). Each test sets who /auth/me says is signed in.
 vi.mock('../src/api.jsx', async (importOriginal) => ({
   ...(await importOriginal()),
+  getOrganizerEvents: vi.fn(() => new Promise(() => {})),
+  getOrganizerEvent: vi.fn(() => new Promise(() => {})),
+  getAdminEvents: vi.fn(() => new Promise(() => {})),
+  getAdminEvent: vi.fn(() => new Promise(() => {})),
   getHome: vi.fn(() => new Promise(() => {})),
   getParticipantDashboard: vi.fn(() => new Promise(() => {})),
   getOrganizerDashboard: vi.fn(() => new Promise(() => {})),

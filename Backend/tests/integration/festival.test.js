@@ -27,7 +27,7 @@ beforeEach(clearTestDatabase);
 afterEach(() => vi.useRealTimers());
 
 // Illustrative sample values for isolated tests only (not business rules).
-const SAMPLE = { title: "  The Fifth Dimension 2027  ", firstDate: "2027-05-20", initialClock: "2027-05-01T09:00" };
+const SAMPLE = { title: "  University Technology Festival  ", firstDate: "2027-05-20", initialClock: "2027-05-01T09:00" };
 const minute = (text) => parseFestivalDateTime(text);
 
 async function adminWithFestival(overrides = {}) {
@@ -48,7 +48,7 @@ describe("festival setup (PUT /api/admin/festival)", () => {
     expect(response.status).toBe(201);
     expect(response.body.message).toBe("Festival saved.");
     expect(response.body.festival).toEqual({
-      title: "The Fifth Dimension 2027",
+      title: "University Technology Festival",
       profileId: "P38",
       firstDate: "2027-05-20",
       days: ["2027-05-20", "2027-05-21", "2027-05-22"],
@@ -57,7 +57,7 @@ describe("festival setup (PUT /api/admin/festival)", () => {
       datesLocked: false,
     });
     const stored = await storedFestival();
-    expect(stored).toMatchObject({ title: "The Fifth Dimension 2027", profileId: "P38", datesLocked: false });
+    expect(stored).toMatchObject({ title: "University Technology Festival", profileId: "P38", datesLocked: false });
     expect(stored.clockMinute).toBe(minute("2027-05-01T09:00"));
   });
 
@@ -77,7 +77,7 @@ describe("festival setup (PUT /api/admin/festival)", () => {
       .put("/api/admin/festival")
       .send({ title: "Other", firstDate: "2027-06-01", initialClock: "2027-05-30T10:00" });
     expect(response.status).toBe(409);
-    expect((await storedFestival()).title).toBe("The Fifth Dimension 2027");
+    expect((await storedFestival()).title).toBe("University Technology Festival");
     expect((await storedFestival()).firstDate).toBe("2027-05-20");
   });
 
@@ -159,7 +159,7 @@ describe("Save (PATCH /api/admin/festival)", () => {
     const response = await client.patch("/api/admin/festival").send({ title: "Kept?", firstDate: "2027-02-29" });
     expect(response.status).toBe(400);
     expect(response.body.fieldErrors.firstDate).toMatch(/real calendar date/);
-    expect(await storedFestival()).toMatchObject({ title: "The Fifth Dimension 2027", firstDate: "2027-05-20" });
+    expect(await storedFestival()).toMatchObject({ title: "University Technology Festival", firstDate: "2027-05-20" });
   });
 
   it("rejects a first date that would invalidate an existing event, at the exact midnight boundary", async () => {
@@ -314,14 +314,14 @@ describe("festival information on Home and dashboards", () => {
   it("Home is public and shows nothing invented before setup", async () => {
     const response = await browser(app).get("/api/home");
     expect(response.status).toBe(200);
-    expect(response.body).toEqual({ festival: null });
+    expect(response.body).toEqual({ festival: null, publishedTotal: 0, deadlines: [] });
   });
 
   it("Home and the participant and organizer dashboards show the same stored clock", async () => {
     const admin = await adminWithFestival();
     await admin.post("/api/admin/festival/advance-clock").send({ clock: "2027-05-12T16:45" });
     const expected = {
-      title: "The Fifth Dimension 2027",
+      title: "University Technology Festival",
       profileId: "P38",
       firstDate: "2027-05-20",
       days: ["2027-05-20", "2027-05-21", "2027-05-22"],
@@ -329,19 +329,19 @@ describe("festival information on Home and dashboards", () => {
       clockMinute: minute("2027-05-12T16:45"),
     };
 
-    expect((await browser(app).get("/api/home")).body).toEqual({ festival: expected });
+    expect((await browser(app).get("/api/home")).body).toEqual({ festival: expected, publishedTotal: 0, deadlines: [] });
     const { client: participant } = await signedInAs(app, "Participant");
-    expect((await participant.get("/api/participant/dashboard")).body).toEqual({ festival: expected });
+    expect((await participant.get("/api/participant/dashboard")).body).toMatchObject({ festival: expected, openEvents: [] });
     const { client: organizer } = await signedInAs(app, "Organizer");
-    expect((await organizer.get("/api/organizer/dashboard")).body).toEqual({ festival: expected });
+    expect((await organizer.get("/api/organizer/dashboard")).body.festival).toEqual(expected);
     expect((await admin.get("/api/admin/dashboard")).body.festival).toEqual({ ...expected, datesLocked: false });
   });
 
   it("dashboards report an unconfigured festival as null", async () => {
     const { client: participant } = await signedInAs(app, "Participant");
-    expect((await participant.get("/api/participant/dashboard")).body).toEqual({ festival: null });
+    expect((await participant.get("/api/participant/dashboard")).body).toMatchObject({ festival: null, openEvents: [] });
     const { client: organizer } = await signedInAs(app, "Organizer");
-    expect((await organizer.get("/api/organizer/dashboard")).body).toEqual({ festival: null });
+    expect((await organizer.get("/api/organizer/dashboard")).body.festival).toBeNull();
   });
 });
 
@@ -353,6 +353,7 @@ describe("account totals by role (Admin Dashboard)", () => {
     expect(response.body).toEqual({
       festival: null,
       accounts: { Participant: 0, Organizer: 0, Judge: 0, Administrator: 1, total: 1 },
+      events: { Draft: 0, Upcoming: 0, Open: 0, Closed: 0, total: 0 },
     });
 
     await createAccount("Participant", { email: "p1@example.com" });

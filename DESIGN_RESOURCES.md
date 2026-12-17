@@ -1,4 +1,4 @@
-# The Fifth Dimension 2027 · Design resources
+# University Technology Festival · Design resources
 
 A reference for the project owner and Claude Code. The owner’s `DESIGN.md` controls visual decisions. This collection leaves colors, typography, layout and motion open.
 

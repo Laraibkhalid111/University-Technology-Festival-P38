@@ -1,5 +1,6 @@
 import Festival, { FESTIVAL_ID, toAdminFestival } from "../../models/admin/Festival.js";
 import User, { ROLES } from "../../models/admin/User.js";
+import Event from "../../models/organizer/Event.js";
 import {
   advanceClock,
   configureFestival,
@@ -8,9 +9,10 @@ import {
 } from "../../services/festivalWrites.js";
 import { requiredFestivalDate, requiredFestivalDateTime } from "../../utils/festivalInput.js";
 import { FieldErrors, readBody, requiredText } from "../../utils/validation.js";
+import { countByState } from "../../utils/state.js";
 
-// ADMIN DASHBOARD: festival configuration, stored clock, date lock and account totals.
-// Festival-wide event totals are added with events (Phase 4).
+// ADMIN DASHBOARD: festival configuration, stored clock, date lock, account totals by
+// role and festival-wide event totals by state (drafts included).
 
 async function countAccountsByRole(session) {
   const rows = await User.aggregate([{ $group: { _id: "$role", count: { $sum: 1 } } }]).session(session);
@@ -28,6 +30,10 @@ export const getAdminDashboardController = async (req, res) => {
     return {
       festival: festival ? toAdminFestival(festival) : null,
       accounts: await countAccountsByRole(session),
+      events: countByState(
+        await Event.find({}).select("published openingMinute closingMinute").session(session),
+        festival?.clockMinute ?? 0
+      ),
     };
   });
   return res.status(200).json(data);

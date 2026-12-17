@@ -1,8 +1,8 @@
 {
-  "name": "fifth-dimension-backend",
+  "name": "university-technology-festival-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "The Fifth Dimension 2027 API (CSC336 P38 Task 1)",
+  "description": "University Technology Festival API (CSC336 P38 Task 1)",
   "type": "module",
   "main": "connection.js",
   "engines": {
@@ -12,7 +12,8 @@
     "dev": "node --watch connection.js",
     "start": "node connection.js",
     "test": "vitest run",
-    "create-admin": "node scripts/createAdmin.js"
+    "create-admin": "node scripts/createAdmin.js",
+    "seed": "node scripts/seed.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

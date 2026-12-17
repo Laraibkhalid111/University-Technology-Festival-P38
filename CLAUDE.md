@@ -1,4 +1,4 @@
-# The Fifth Dimension 2027
+# University Technology Festival
 
 Build the individual CSC336 P38 Task 1 MERN application. Work in this repo. First inspect the existing files, git status and package scripts. Preserve existing user work. Read REQUIREMENTS.md in full before coding. It reproduces all three assignment pages and controls assessed behavior. If an implementation suggestion conflicts, follow the assignment and record the difference.
 
