@@ -1,0 +1,83 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from './AuthContext.jsx'
+import ParticipantMenu from './ParticipantMenu.jsx'
+import OrganizerMenu from './OrganizerMenu.jsx'
+import AdminMenu from './AdminMenu.jsx'
+
+const ROLE_MENUS = {
+  Participant: ParticipantMenu,
+  Organizer: OrganizerMenu,
+  Administrator: AdminMenu,
+}
+
+// Every menu starts with Home and Events. Signed-in accounts get their role's
+// destinations and Sign Out; visitors get Sign In and Register.
+// On narrow screens the menu folds behind a "Menu" button.
+function Navbar() {
+  const { status, user, signOut } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [signingOut, setSigningOut] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const RoleMenu = user ? ROLE_MENUS[user.role] : null
+
+  // Close the mobile menu after moving to another page, and whenever a menu link is
+  // followed (including a link to the page already open).
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+
+  async function handleSignOut() {
+    setSigningOut(true)
+    try {
+      await signOut()
+    } finally {
+      setSigningOut(false)
+      navigate('/sign-in', { replace: true })
+    }
+  }
+
+  return (
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link className="wordmark" to="/">
+          The Fifth Dimension <span>2027</span>
+        </Link>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen ? 'true' : 'false'}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="menu-toggle__bars" aria-hidden="true" />
+          Menu
+        </button>
+        <nav id="main-navigation" className="site-nav" aria-label="Main" data-open={menuOpen ? 'true' : 'false'}
+          onClick={(event) => { if (event.target.closest('a')) setMenuOpen(false) }}>
+          <ul>
+            <li><NavLink to="/" end>Home</NavLink></li>
+            <li><NavLink to="/events" end>Events</NavLink></li>
+            {RoleMenu && <RoleMenu />}
+            {user && (
+              <li>
+                <button type="button" className="nav-signout" onClick={handleSignOut} disabled={signingOut}>
+                  Sign Out
+                </button>
+              </li>
+            )}
+            {!user && status !== 'loading' && (
+              <>
+                <li><NavLink to="/sign-in">Sign In</NavLink></li>
+                <li><NavLink to="/register">Register</NavLink></li>
+              </>
+            )}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default Navbar

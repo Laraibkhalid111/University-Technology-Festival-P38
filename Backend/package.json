@@ -1,0 +1,31 @@
+{
+  "name": "fifth-dimension-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Fifth Dimension 2027 API (CSC336 P38 Task 1)",
+  "type": "module",
+  "main": "connection.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --watch connection.js",
+    "start": "node connection.js",
+    "test": "vitest run",
+    "create-admin": "node scripts/createAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "luxon": "^3.7.2",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
