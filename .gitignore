@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment and secrets (keep only blank .env.example files)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private test data and seed inputs
+private/
+*.private.*
+seed-accounts*.json
+
+# Test and coverage output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Local tool settings
+.claude/settings.local.json
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
