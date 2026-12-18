@@ -5,6 +5,20 @@
 
 An inter-university technology and innovation festival management platform built using the MERN stack, designed to streamline event discovery, participant management, festival administration and event publication.
 
+Testing Credentials: 
+ 
+ADMIN_NAME= Laraib
+ADMIN_EMAIL= Laraib@P38.com
+ADMIN_PASSWORD= 123
+
+ORGANIZER_A_NAME=Organizer A
+ORGANIZER_A_EMAIL=organizerA@P38.com
+ORGANIZER_A_PASSWORD=1234
+
+ORGANIZER_B_NAME=Organizer B
+ORGANIZER_B_EMAIL=organizerB@P38.com
+ORGANIZER_B_PASSWORD=12345
+
 ## About the Project
 
 University Technology Festival is a full-stack web application developed for the CSC336 Web Technologies Terminal Examination — Profile P38.
