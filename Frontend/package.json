@@ -1,8 +1,8 @@
 {
-  "name": "university-technology-festival-frontend",
+  "name": "university-technology-festival-p38-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "University Technology Festival web client (CSC336 P38 Task 1)",
+  "description": "University Technology Festival P38 web client (CSC336 Task 1)",
   "type": "module",
   "engines": {
     "node": ">=22.12"

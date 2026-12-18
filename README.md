@@ -1,5 +1,5 @@
 
-# University Technology Festival
+# University Technology Festival P38
 
 > Discover workshops and competitions across three days of technology. Profile P38.
 
@@ -65,7 +65,7 @@ The platform provides a centralized environment for visitors, participants, orga
 The application follows a modular MERN architecture inspired by the Baby Bloom project, with separate frontend and backend directories.
 
 ```text
-The-Fifth-Dimension-2027/
+University Technology Festival P38/
 ├── Backend/
 │   ├── controllers/
 │   ├── models/
@@ -150,6 +150,6 @@ All eleven P38 views and rules are implemented and tested locally. Live deployme
 
 ---
 
-**University Technology Festival**
+**University Technology Festival P38**
 
 © 2027 Laraib Khalid. All rights reserved.
