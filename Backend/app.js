@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import healthRoutes from "./routes/public/healthRoutes.js";
 import authRoutes from "./routes/public/authRoutes.js";
 import profileRoutes from "./routes/participant/profileRoutes.js";
+import entryRoutes from "./routes/entryRoutes.js";
 import userRoutes from "./routes/admin/userRoutes.js";
 import festivalRoutes from "./routes/admin/festivalRoutes.js";
 import homeRoutes from "./routes/public/homeRoutes.js";
@@ -40,6 +41,7 @@ export function createApp({ config, frontendDist = null }) {
   api.use(publicEventRoutes);
   api.use(authRoutes);
   api.use(profileRoutes);
+  api.use(entryRoutes);
   api.use(userRoutes);
   api.use(festivalRoutes);
   api.use(adminEventRoutes);

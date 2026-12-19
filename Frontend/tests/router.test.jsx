@@ -97,6 +97,7 @@ describe('protected views', () => {
     ['/admin', 'Organizer'],
     ['/organizer/events', 'Participant'],
     ['/participant/profile', 'Administrator'],
+    ['/participant/teams', 'Organizer'],
     ['/participant', 'Judge'],
   ])('denies %s to a %s with a reason', async (path, role) => {
     signedInAs(role)
@@ -109,7 +110,7 @@ describe('protected views', () => {
 describe('menus', () => {
   const expected = {
     visitor: ['Home', 'Events', 'Sign In', 'Register'],
-    Participant: ['Home', 'Events', 'Participant Dashboard', 'My Profile', 'Sign Out'],
+    Participant: ['Home', 'Events', 'Participant Dashboard', 'My Profile', 'Teams', 'Registrations', 'Notices', 'Sign Out'],
     Organizer: ['Home', 'Events', 'Organizer Dashboard', 'Manage Events', 'Sign Out'],
     Administrator: ['Home', 'Events', 'Admin Dashboard', 'Users', 'Sign Out'],
     Judge: ['Home', 'Events', 'Sign Out'],

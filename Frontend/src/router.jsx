@@ -13,6 +13,9 @@ const SignIn = lazy(() => import('./SignIn.jsx'))
 const Register = lazy(() => import('./Register.jsx'))
 const ParticipantDashboard = lazy(() => import('./ParticipantDashboard.jsx'))
 const MyProfile = lazy(() => import('./MyProfile.jsx'))
+const Teams = lazy(() => import('./Teams.jsx'))
+const Entries = lazy(() => import('./Entries.jsx'))
+const Notices = lazy(() => import('./Notices.jsx'))
 const OrganizerDashboard = lazy(() => import('./OrganizerDashboard.jsx'))
 const ManageEvents = lazy(() => import('./ManageEvents.jsx'))
 const AdminDashboard = lazy(() => import('./AdminDashboard.jsx'))
@@ -20,7 +23,7 @@ const Users = lazy(() => import('./Users.jsx'))
 
 const only = (roles, element) => <ProtectedRoute roles={roles}>{element}</ProtectedRoute>
 
-// The 11 P38 views, each directly reachable by URL so refresh keeps the current view.
+// Each view is directly reachable by URL so refresh keeps the current view.
 // Restricted views are guarded here for navigation; the server enforces every request.
 export const routes = [
   {
@@ -34,6 +37,10 @@ export const routes = [
       { path: 'register', element: <Register /> },
       { path: 'participant', element: only(['Participant'], <ParticipantDashboard />) },
       { path: 'participant/profile', element: only(['Participant'], <MyProfile />) },
+      { path: 'participant/teams', element: only(['Participant'], <Teams />) },
+      { path: 'participant/entries', element: only(['Participant'], <Entries />) },
+      { path: 'participant/notices', element: only(['Participant'], <Notices />) },
+      { path: 'organizer/events/:code/entries', element: only(['Organizer'], <Entries organizer />) },
       { path: 'organizer', element: only(['Organizer'], <OrganizerDashboard />) },
       { path: 'organizer/events', element: only(['Organizer'], <ManageEvents />) },
       { path: 'admin', element: only(['Administrator'], <AdminDashboard />) },

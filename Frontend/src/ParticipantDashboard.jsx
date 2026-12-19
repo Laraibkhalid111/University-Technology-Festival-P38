@@ -31,6 +31,7 @@ function ParticipantDashboard() {
               <dt>Role</dt><dd>{user.role}</dd>
             </dl>
             <div className="actions">
+              <Link className="button button--primary" to="/participant/entries">Registrations</Link>
               <Link className="button button--secondary" to="/participant/profile">My Profile <span className="button__arrow" aria-hidden="true">→</span></Link>
             </div>
           </section>

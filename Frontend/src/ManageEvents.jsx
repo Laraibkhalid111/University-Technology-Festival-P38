@@ -142,7 +142,10 @@ function ManageEvents() {
                         {event.code}
                       </Link>
                     </td>
-                    <td data-label="Title" className="table__wrap">{event.title}</td>
+                    <td data-label="Title" className="table__wrap">{event.title}
+                      <div><Link className="button button--secondary" to={`/organizer/events/${event.code}/entries`}
+                        aria-label={`Inspect entries for ${event.code}`}>Inspect entries</Link></div>
+                    </td>
                     <td data-label="Format">{event.format}</td>
                     <td data-label="State"><StateBadge state={event.state} /></td>
                     <td data-label="Opening Time" className="mono">{formatEventTime(event.openingMinute)}</td>

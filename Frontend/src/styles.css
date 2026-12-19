@@ -404,7 +404,7 @@ code,
 .menu-toggle[aria-expanded='true'] .menu-toggle__bars::before { transform: rotate(45deg); }
 .menu-toggle[aria-expanded='true'] .menu-toggle__bars::after { transform: rotate(-45deg); }
 
-@media (max-width: 899.98px) {
+@media (max-width: 1199.98px) {
   .site-header__inner {
     flex-wrap: wrap;
     padding: var(--space-3) var(--space-4);
@@ -969,6 +969,44 @@ code,
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
+}
+
+.team-view {
+  overflow-wrap: anywhere;
+}
+
+.entry-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.entry-counts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.team-view .card {
+  min-width: 0;
+}
+
+.team-view .card + .card:not(.dashboard-grid > *) {
+  margin-block-start: var(--space-4);
+}
+
+.team-view .button {
+  white-space: normal;
+  max-width: 100%;
+}
+
+.team-view > :is(.card, .section-title) {
+  margin-block-start: var(--space-5);
+}
+
+.team-view .field > button {
+  margin-block-start: var(--space-3);
 }
 
 .details dt,

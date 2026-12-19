@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { processClosings } from "./entryTransitions.js";
 
 import Festival, { FESTIVAL_ID } from "../models/admin/Festival.js";
 import { HttpError } from "../middleware/errors.js";
@@ -96,6 +97,7 @@ export async function advanceClock(clockMinute) {
       const reason = `Festival Clock must be later than the current festival clock (${current} PKT).`;
       throw new HttpError(400, reason, { clock: reason });
     }
+    await processClosings(festival.clockMinute, clockMinute, session);
     festival.clockMinute = clockMinute;
     await festival.save({ session });
     return festival;
