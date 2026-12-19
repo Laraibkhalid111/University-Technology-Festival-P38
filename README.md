@@ -19,6 +19,14 @@ ORGANIZER_B_NAME=Organizer B
 ORGANIZER_B_EMAIL=organizerB@P38.com
 ORGANIZER_B_PASSWORD=12345
 
+User: participant
+Email: participant@gmail.com
+Password: 123
+
+Name: participant2
+Email: participant2@gmail.com
+Password: 123
+
 ## About the Project
 
 University Technology Festival is a full-stack web application developed for the CSC336 Web Technologies Terminal Examination — Profile P38.
