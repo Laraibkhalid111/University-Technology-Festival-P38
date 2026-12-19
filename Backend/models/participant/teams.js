@@ -25,11 +25,15 @@ invitation.index({ team: 1, recipient: 1 }, {
 const notice = new Schema({
   ...competition, recipient: ref("User"), minute,
   team: { type: Schema.Types.ObjectId, ref: "Team" }, teamName: String,
-  invitation: { type: Schema.Types.ObjectId, ref: "Invitation", required() { return !this.entry; } },
-  entry: { type: Schema.Types.ObjectId, ref: "Entry", required() { return !this.invitation; } },
+  invitation: { type: Schema.Types.ObjectId, ref: "Invitation", required() { return !this.entry && !this.allocationAudit && !this.cancellationAudit && !this.publication && !this.appeal; } },
+  entry: { type: Schema.Types.ObjectId, ref: "Entry", required() { return !this.invitation && !this.allocationAudit && !this.cancellationAudit && !this.publication && !this.appeal; } },
+  allocationAudit: { type: Schema.Types.ObjectId, ref: "Audit" },
+  cancellationAudit: { type: Schema.Types.ObjectId, ref: "Audit" },
+  publication: { type: Schema.Types.ObjectId, ref: "Publication" },
+  appeal: { type: Schema.Types.ObjectId, ref: "Appeal" },
   reason: String, action: text, read: { type: Boolean, default: false },
 });
-for (const source of ["invitation", "entry"]) {
+for (const source of ["invitation", "entry", "allocationAudit", "cancellationAudit", "publication", "appeal"]) {
   notice.index({ [source]: 1, action: 1, recipient: 1 }, {
     unique: true, partialFilterExpression: { [source]: { $exists: true } },
   });

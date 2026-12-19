@@ -3,7 +3,7 @@ import { getAdminEvent, getAdminEvents, getErrorMessage } from './api.jsx'
 import StateBadge from './StateBadge.jsx'
 import { formatEventTime } from './time.js'
 
-const STATES = ['Draft', 'Upcoming', 'Open', 'Closed']
+const STATES = ['Draft', 'Upcoming', 'Open', 'Closed', 'Canceled']
 
 // Administrator inspection of every event, drafts included. Read-only: nothing here
 // changes an event.

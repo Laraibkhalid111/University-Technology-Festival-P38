@@ -37,6 +37,8 @@ function Home() {
             {data && !festival && <p className="hero__empty">The festival has not been configured yet.</p>}
             <div className="actions">
               <Link className="button button--accent" to="/events">Browse Events <span className="button__arrow" aria-hidden="true">→</span></Link>
+              <Link className="button button--light" to="/results">Competition Results</Link>
+              {user?.role === 'Judge' && <Link className="button button--light" to="/judge">Assigned Competitions</Link>}
               <Link className="button button--light" to="/register">Register</Link>
               <Link className="button button--quiet" to="/sign-in">Sign In</Link>
             </div>

@@ -8,6 +8,7 @@ import FestivalClock from './FestivalClock.jsx'
 import FestivalSettingsForm from './FestivalSettingsForm.jsx'
 import FestivalSetupForm from './FestivalSetupForm.jsx'
 import LoadState from './LoadState.jsx'
+import { Link } from 'react-router-dom'
 import PageHeader from './PageHeader.jsx'
 import { useLoad } from './useLoad.js'
 
@@ -26,6 +27,8 @@ function AdminDashboard() {
   return (
     <section aria-labelledby="page-heading">
       <PageHeader eyebrow="Administrator" title="Admin Dashboard" />
+      <div className="actions"><Link className="button button--secondary" to="/admin/finance">Finance and Cancellation</Link>
+        <Link className="button button--secondary" to="/admin/appeals">Appeal Review</Link></div>
       <LoadState loading={loading && !data} error={error} onRetry={reload} />
       {setupMessage && <p role="status" className="banner banner--success">{setupMessage}</p>}
 

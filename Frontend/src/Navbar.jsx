@@ -63,6 +63,7 @@ function Navbar() {
           <ul>
             <li><NavLink to="/" end>Home</NavLink></li>
             <li><NavLink to="/events" end>Events</NavLink></li>
+            <li><NavLink to="/program">Program</NavLink></li>
             {RoleMenu && <RoleMenu />}
             {user && (
               <li>

@@ -9,11 +9,12 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "node --watch connection.js",
+    "dev": "node --watch connection.js --local",
     "start": "node connection.js",
     "test": "vitest run",
     "create-admin": "node scripts/createAdmin.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "backfill:invoices": "node scripts/backfillInvoices.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -5,6 +5,7 @@ import EmptyState from './EmptyState.jsx'
 import LoadState from './LoadState.jsx'
 import PageHeader from './PageHeader.jsx'
 import StateBadge from './StateBadge.jsx'
+import SessionTime from './SessionTime.jsx'
 import { formatCapacity, formatFee } from './format.js'
 import { formatEventTime } from './time.js'
 import { useLoad } from './useLoad.js'
@@ -13,6 +14,7 @@ const STATE_NOTES = {
   Upcoming: 'Registration has not opened yet at the current festival time.',
   Open: 'Registration is open at the current festival time.',
   Closed: 'Registration has closed at the current festival time.',
+  Canceled: 'This event was canceled and will not take place.',
 }
 
 // How far the stored festival clock is through the registration window (0 to 1).
@@ -78,6 +80,8 @@ function EventDetails() {
                 <div><dt>Title</dt><dd>{event.title}</dd></div>
                 <div><dt>Format</dt><dd>{event.format}</dd></div>
                 <div><dt>Capacity</dt><dd>{formatCapacity(event.capacity, event.entryUnit)}</dd></div>
+                {data.remainingPlaces !== undefined && <div><dt>Remaining places</dt><dd>{data.remainingPlaces} {event.entryUnit}</dd></div>}
+                <div><dt>Session</dt><dd>{event.state === 'Canceled' ? 'Canceled' : <SessionTime allocation={data.allocation} />}</dd></div>
                 <div><dt>Entry Fee</dt><dd className="mono">{formatFee(event.fee)} per entry</dd></div>
                 <div><dt>Opening Time</dt><dd className="mono">{formatEventTime(event.openingMinute)} PKT</dd></div>
                 <div><dt>Closing Time</dt><dd className="mono">{formatEventTime(event.closingMinute)} PKT</dd></div>
@@ -93,6 +97,7 @@ function EventDetails() {
               <p className="field__hint">{STATE_NOTES[event.state]} Times are Pakistan time.</p>
               <div className="actions">
                 <Link className="button button--secondary" to="/events"><span aria-hidden="true">←</span> Events</Link>
+                {event.state === 'Open' && <Link className="button button--secondary" to={'/participant/entries#event-' + event.code}>Registration options</Link>}
               </div>
             </div>
           </aside>

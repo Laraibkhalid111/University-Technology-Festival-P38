@@ -29,7 +29,10 @@ function SignIn() {
       // Return to the page that asked for sign-in when it belongs to this role.
       const home = HOME_BY_ROLE[user.role]
       const from = location.state?.from
-      const target = from && home !== '/' && from.startsWith(home) ? from : home
+      const protectedPrefix = user.role === 'Judge' ? '/judge' : home
+      const requestedOwnPage = from && protectedPrefix !== '/' && (from === protectedPrefix ||
+        from.startsWith(protectedPrefix + '/') || from.startsWith(protectedPrefix + '?'))
+      const target = requestedOwnPage ? from : home
       navigate(target, { replace: true })
     } catch (error) {
       showServerFieldErrors(getFieldErrors(error), setError, ['email', 'password'])

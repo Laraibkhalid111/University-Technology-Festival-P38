@@ -15,6 +15,31 @@ const wholeNumberIn = ({ min, max }) => ({
   message: `Must be a whole number from ${min} to ${max}.`,
 });
 
+const allocation = new mongoose.Schema({
+  venue: { type: mongoose.Schema.Types.ObjectId, ref: "Venue", required: true },
+  day: { type: String, required: true },
+  start: { type: String, required: true },
+  end: { type: String, required: true },
+}, { _id: false });
+
+const { ObjectId } = mongoose.Schema.Types;
+const attendanceMember = new mongoose.Schema({
+  user: { type: ObjectId, ref: "User", required: true },
+  decision: { type: String, enum: ["Present", "Absent"] },
+}, { _id: false });
+const attendanceEntry = new mongoose.Schema({
+  entry: { type: ObjectId, ref: "Entry", required: true },
+  captain: { type: ObjectId, ref: "User" },
+  teamName: String,
+  members: [attendanceMember],
+}, { _id: false });
+const attendance = new mongoose.Schema({
+  openedMinute: { type: Number, required: true },
+  finalizedMinute: Number,
+  roster: [attendanceEntry],
+}, { _id: false });
+const cancellation = new mongoose.Schema({ minute: { type: Number, required: true } }, { _id: false });
+
 const eventSchema = new mongoose.Schema(
   {
     code: {
@@ -35,12 +60,20 @@ const eventSchema = new mongoose.Schema(
     openingMinute: { type: Number, required: true, validate: { validator: Number.isInteger } },
     closingMinute: { type: Number, required: true, validate: { validator: Number.isInteger } },
     published: { type: Boolean, required: true, default: false },
+    allocation,
+    attendance,
+    judgesLockedMinute: Number,
+    cancellation,
+    allocationVersion: { type: Number, default: 0, min: 0 },
+    judgeIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   },
   { timestamps: true }
 );
 
 // Supports the workshop constraint lookup (one organizer's published workshops).
 eventSchema.index({ ownerId: 1, format: 1, published: 1 });
+eventSchema.index({ "allocation.day": 1, "allocation.start": 1, "allocation.end": 1 });
+eventSchema.index({ "allocation.venue": 1 });
 
 // The event as the organizer and administrator see it. State is derived from the clock.
 export function toEventView(event, clockMinute) {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   getErrorMessage, getOrganizerEvent, submitPublishEvent, submitUnpublishEvent, submitUpdateEvent,
 } from './api.jsx'
@@ -74,6 +75,8 @@ function EventEditor({ code, onChanged, onClose }) {
           <span className="mono">{event.code}</span> <span className="event-panel__title">{event.title}</span>
         </h2>
         <StateBadge state={event.state} />
+        <Link to={'/organizer/events/' + code + '/attendance'}>Attendance</Link>
+        {event.format === 'Competition' && event.state !== 'Canceled' && <Link to={'/organizer/events/' + code + '/results'}>Result Publication</Link>}
       </header>
 
       <div aria-live="polite">
@@ -83,9 +86,12 @@ function EventEditor({ code, onChanged, onClose }) {
       </div>
 
       <div className="event-panel__body">
-        <EventForm mode="edit" event={event} firstDate={festival?.firstDate} onSubmit={save} onCancel={onClose} />
+        {event.state !== 'Canceled' && <EventForm mode="edit" event={event} firstDate={festival?.firstDate} onSubmit={save} onCancel={onClose} />}
 
         <aside className="publication" aria-labelledby="publication-heading">
+          {event.state !== 'Canceled' && <Link className="button button--secondary button--block" to={'/organizer/events/' + encodeURIComponent(code) + '/schedule'}>
+            Manage Schedule
+          </Link>}
           <h3 id="publication-heading">Publication</h3>
           <dl className="publication__times">
             <dt>Opening Time</dt><dd className="mono">{formatEventTime(event.openingMinute)}</dd>

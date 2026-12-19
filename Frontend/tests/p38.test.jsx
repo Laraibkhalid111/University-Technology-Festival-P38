@@ -47,11 +47,15 @@ async function teams(changes = {}) {
 
 it('U01 sends individual workshop request without team', async () => {
   await participant(workshop); await click('Request place')
-  expect(post).toHaveBeenCalledWith('/participant/events/W/entries', {})
+  expect(post).toHaveBeenCalledWith('/participant/events/W/entries', {}, expect.objectContaining({
+    headers: { 'Idempotency-Key': expect.any(String) },
+  }))
 })
 it('U02 sends only the eligible captain team identifier', async () => {
   await participant(); await click('Register team · Orbit')
-  expect(post).toHaveBeenCalledWith('/participant/events/T/entries', { teamId: 't' })
+  expect(post).toHaveBeenCalledWith('/participant/events/T/entries', { teamId: 't' }, expect.objectContaining({
+    headers: { 'Idempotency-Key': expect.any(String) },
+  }))
   expect((await screen.findByText('T · Confirmed')).getAttribute('role')).toBe('status')
 })
 it('U03 allows waiting with zero allowance and announces actual decision', async () => {
@@ -105,7 +109,9 @@ it('U11 history shows former captain and roster rather than live team', async ()
 it('U12 waiting captain withdraws by original entry ID', async () => {
   await participant({ status: 'Waiting' }, { history: [entry] })
   await click('Withdraw')
-  expect(post).toHaveBeenCalledWith('/entries/original/withdraw', {})
+  expect(post).toHaveBeenCalledWith('/entries/original/withdraw', {}, expect.objectContaining({
+    headers: { 'Idempotency-Key': expect.any(String) },
+  }))
 })
 it('U13 accepted member sees history without withdrawal authority', async () => {
   await participant({ status: 'Waiting' }, { history: [entry], actor: 'b' })
@@ -144,7 +150,9 @@ it('U19 owner submits withdrawal reason to correct record', async () => {
   await organizer()
   await userEvent.type(screen.getByLabelText('Withdrawal reason'), 'Room change')
   await click('Withdraw')
-  expect(post).toHaveBeenCalledWith('/entries/original/withdraw', { reason: 'Room change' })
+  expect(post).toHaveBeenCalledWith('/entries/original/withdraw', { reason: 'Room change' }, expect.objectContaining({
+    headers: { 'Idempotency-Key': expect.any(String) },
+  }))
 })
 it('U20 inaccessible owner report shows no controls or roster', async () => {
   get.mockRejectedValueOnce({ response: { data: { message: 'Not your event' } } })

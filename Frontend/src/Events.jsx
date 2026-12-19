@@ -6,7 +6,7 @@ import EventCard, { EventCardSkeletons } from './EventCard.jsx'
 import PageHeader from './PageHeader.jsx'
 
 const FORMATS = ['Workshop', 'Competition']
-const STATES = ['Open', 'Closed', 'Upcoming']
+const STATES = ['Open', 'Closed', 'Upcoming', 'Canceled']
 const SORTS = [
   ['', 'Default order'],
   ['fee-asc', 'Fee: lowest first'],

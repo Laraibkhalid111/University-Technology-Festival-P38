@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api, getErrorMessage, getMe, submitSignIn, submitSignOut } from './api.jsx'
 
-// Where each role lands after Sign In. Judges have no dashboard: Home shows their identity.
+// Default destinations after sign-in. A requested role-protected page can override these.
 export const HOME_BY_ROLE = {
   Participant: '/participant',
   Organizer: '/organizer',
