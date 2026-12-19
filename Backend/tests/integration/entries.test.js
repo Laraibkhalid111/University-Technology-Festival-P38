@@ -61,6 +61,40 @@ async function reserve(i, count, close = 60) {
 }
 const teamAction = (i, team, action, body = {}) => client(i).post("/api/participant/teams/" + team + "/" + action).send(body);
 
+it("handles eight simultaneous applicants and settles all released places in priority order", async () => {
+  await event("BURST", 3);
+  const receipts = await Promise.all(Array.from({ length: 8 }, (_, i) => enter(i, "BURST")));
+  const confirmed = receipts.filter(entry => entry.status === "Confirmed");
+  expect(confirmed).toHaveLength(3);
+  const before = await report("BURST");
+  expect(before.queueSize).toBe(5);
+  const rank = division => ["A", "C", "B"].indexOf(division);
+  const waiting = receipts.filter(entry => entry.status === "Waiting").sort((a, b) =>
+    rank(a.division) - rank(b.division) || a.sequence - b.sequence);
+  expect(before.claims.map(entry => entry._id)).toEqual(waiting.map(entry => entry._id));
+  await Promise.all(confirmed.map(entry => withdraw(8, entry, "Capacity test").expect(200)));
+  const after = await report("BURST");
+  expect(after.occupancy).toBe(3);
+  expect(after.claims.map(entry => entry._id)).toEqual(waiting.slice(3).map(entry => entry._id));
+  expect(after.entries.filter(entry => entry.status === "Confirmed").map(entry => entry._id).sort())
+    .toEqual(waiting.slice(0, 3).map(entry => entry._id).sort());
+  expect(await Notice.countDocuments({ code: "BURST" })).toBe(14);
+});
+
+it("accepts a four-person team at the opening minute and rejects withdrawal at the exact closing minute", async () => {
+  await event("EDGE", 1, "Competition", 1);
+  const team = await roster("EDGE", [0, 1, 2, 3]);
+  const entry = await enter(0, "EDGE", team);
+  expect(entry.status).toBe("Confirmed");
+  expect(entry.confirmedMinute).toBe(now);
+  await advance("09:01");
+  await withdraw(0, entry).expect(409);
+  await withdraw(8, entry, "At closing time").expect(409);
+  expect((await report("EDGE")).occupancy).toBe(1);
+  expect(await Notice.countDocuments({ code: "EDGE" })).toBe(4);
+  for (const member of [0, 1, 2, 3]) expect((await mine(member)).remainingAllowance).toBe(3);
+});
+
 it("rejects unauthenticated, wrong-role, draft, future and closed requests without effects", async () => {
   await event("D", 1, "Workshop", 60, { published: false });
   await event("U", 1, "Workshop", 60, { openingMinute: now + 1 });
