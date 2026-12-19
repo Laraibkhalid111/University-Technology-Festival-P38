@@ -1,11 +1,12 @@
 // Central error handling. Every API failure is JSON: { message, fieldErrors? }.
 
 export class HttpError extends Error {
-  constructor(status, message, fieldErrors) {
+  constructor(status, message, fieldErrors, details) {
     super(message);
     this.name = "HttpError";
     this.status = status;
     this.fieldErrors = fieldErrors;
+    this.details = details;
   }
 }
 
@@ -26,6 +27,7 @@ export function errorHandler(error, req, res, next) {
     if (error.fieldErrors) {
       body.fieldErrors = error.fieldErrors;
     }
+    if (error.details) body.details = error.details;
     return res.status(error.status).json(body);
   }
 

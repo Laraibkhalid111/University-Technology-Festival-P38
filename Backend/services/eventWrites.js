@@ -1,4 +1,6 @@
 import Event from "../models/organizer/Event.js";
+import Venue from "../models/admin/Venue.js";
+import { requireSeats } from "./commitments.js";
 import { HttpError } from "../middleware/errors.js";
 import { firstDateMidnightMinute, formatFestivalMinute } from "../utils/clock.js";
 import { ALWAYS_EDITABLE, LABELS } from "../utils/eventInput.js";
@@ -35,6 +37,7 @@ async function assertWorkshopLimit(event, session) {
     ownerId: event.ownerId,
     format: "Workshop",
     published: true,
+    cancellation: { $exists: false },
     code: { $ne: event.code },
   })
     .select("code openingMinute closingMinute")
@@ -52,6 +55,7 @@ async function assertWorkshopLimit(event, session) {
 async function findOwnedEvent(ownerId, code, session) {
   const event = await Event.findOne({ code, ownerId }).session(session);
   if (!event) throw new HttpError(404, `Event ${code} was not found among your events.`);
+  if (event.cancellation) throw new HttpError(409, "A canceled event cannot be reopened or edited.");
   return event;
 }
 
@@ -92,7 +96,19 @@ export async function updateEvent(ownerId, code, values) {
       }
     }
 
+    const formatChanged = values.format !== undefined && values.format !== event.format;
     event.set(values);
+    if (formatChanged && event.format === "Workshop") {
+      if (event.judgeIds.length) event.allocationVersion++;
+      event.judgeIds = [];
+    }
+    if (event.allocation && (formatChanged || "capacity" in values)) {
+      const venue = await Venue.findById(event.allocation.venue).session(session).orFail();
+      requireSeats(event, venue);
+      if (event.format === "Competition" && event.judgeIds.length !== 3) {
+        throw new HttpError(409, "A scheduled competition requires three distinct judges.");
+      }
+    }
     assertSchedule(event, festival);
     const affectsWindows = ["format", "openingMinute", "closingMinute"].some((key) => key in values);
     if (event.published && event.format === "Workshop" && affectsWindows) {

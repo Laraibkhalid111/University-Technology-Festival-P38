@@ -97,7 +97,7 @@ export function changeTeam(actor, action, key, body = {}) {
 export function overview(actor) {
   return readSnapshot(async (session) => {
     const festival = await getFestival(session);
-    const open = festival ? await Event.find({ format: "Competition", published: true,
+    const open = festival ? await Event.find({ format: "Competition", published: true, cancellation: { $exists: false },
       openingMinute: { $lte: festival.clockMinute }, closingMinute: { $gt: festival.clockMinute },
     }).select("code title").session(session) : [];
     const teams = await Team.find({ members: actor }).populate("members", "name").session(session).lean();

@@ -1,6 +1,10 @@
 import Festival, { FESTIVAL_ID } from "../models/admin/Festival.js";
-import Event, { EVENT_FORMATS, toPublicEventView } from "../models/organizer/Event.js";
+import Event, { ENTRY_UNITS, EVENT_FORMATS, toPublicEventView } from "../models/organizer/Event.js";
+import Entry from "../models/participant/Entry.js";
+import Venue from "../models/admin/Venue.js";
+import { allocationView } from "./commitments.js";
 import { HttpError } from "../middleware/errors.js";
+import { eventState } from "../utils/state.js";
 import { readSnapshot } from "./festivalWrites.js";
 
 // Public discovery (P38 page 3). Only published events are ever read here. State comes
@@ -8,9 +12,9 @@ import { readSnapshot } from "./festivalWrites.js";
 // details, Home and dashboards always agree.
 
 export const PAGE_SIZE = 6;
-export const PUBLIC_STATES = ["Open", "Closed", "Upcoming"];
+export const PUBLIC_STATES = ["Open", "Closed", "Upcoming", "Canceled"];
 // Default catalog order: Open, then Closed, then Upcoming.
-const STATE_RANK = { Open: 0, Closed: 1, Upcoming: 2 };
+const STATE_RANK = { Open: 0, Closed: 1, Upcoming: 2, Canceled: 3 };
 export const SORTS = ["fee-asc", "fee-desc", "closing-asc", "closing-desc"];
 
 // Codes are compared as text (code-unit order), so A10 comes before A2.
@@ -101,9 +105,35 @@ export async function listCatalog(options) {
 
 // EVENT DETAILS: published events only. Drafts are reported as not found.
 export async function getPublishedEvent(code) {
-  const { festival, events } = await readPublished({ code });
-  if (events.length === 0) throw new HttpError(404, `Event ${code} was not found.`);
-  return { event: toPublicEventView(events[0], festival?.clockMinute ?? 0), clockMinute: festival?.clockMinute ?? null };
+  return readSnapshot(async session => {
+    const festival = await Festival.findById(FESTIVAL_ID).session(session);
+    const event = await Event.findOne({ code, published: true }).populate("ownerId", "name").session(session);
+    if (!event) throw new HttpError(404, `Event ${code} was not found.`);
+    const venue = event.allocation && await Venue.findById(event.allocation.venue).session(session);
+    const occupied = await Entry.countDocuments({ event: event._id, status: "Confirmed" }).session(session);
+    return { event: toPublicEventView(event, festival?.clockMinute ?? 0), clockMinute: festival?.clockMinute ?? null,
+      allocation: allocationView(event.allocation, venue), remainingPlaces: event.cancellation ? 0 : event.capacity - occupied,
+      ...(event.cancellation && { cancellation: event.cancellation }) };
+  });
+}
+
+export function readProgram() {
+  return readSnapshot(async session => {
+    const festival = await Festival.findById(FESTIVAL_ID).session(session);
+    const events = await Event.find({ published: true }).sort({ code: 1 }).session(session);
+    const venues = await Venue.find({ _id: { $in: events.flatMap(event => event.allocation ? [event.allocation.venue] : []) } }).session(session);
+    const counts = await Entry.aggregate([
+      { $match: { status: "Confirmed" } }, { $group: { _id: "$event", count: { $sum: 1 } } },
+    ]).session(session);
+    const occupied = new Map(counts.map(({ _id, count }) => [String(_id), count]));
+    return { festival, items: events.map(event => ({
+      code: event.code, title: event.title, format: event.format, entryUnit: ENTRY_UNITS[event.format],
+      state: eventState(event, festival?.clockMinute ?? 0),
+      remainingPlaces: event.cancellation ? 0 : event.capacity - (occupied.get(event.id) ?? 0),
+      ...(event.cancellation && { cancellation: event.cancellation }),
+      allocation: allocationView(event.allocation, event.allocation && venues.find(venue => venue._id.equals(event.allocation.venue))),
+    })) };
+  });
 }
 
 // HOME: the published total and up to three events closing strictly after the clock,
@@ -113,7 +143,7 @@ export async function readHomeEvents(festival, session) {
   const events = await Event.find({ published: true }).populate("ownerId", "name").session(session);
   const clock = festival.clockMinute;
   const deadlines = events
-    .filter((event) => event.closingMinute > clock)
+    .filter((event) => !event.cancellation && event.closingMinute > clock)
     .map((event) => toPublicEventView(event, clock))
     .sort(byClosingThenCode)
     .slice(0, 3);
@@ -126,6 +156,7 @@ export async function readOpenEvents(festival, session) {
   const clock = festival.clockMinute;
   const events = await Event.find({
     published: true,
+    cancellation: { $exists: false },
     openingMinute: { $lte: clock },
     closingMinute: { $gt: clock },
   })

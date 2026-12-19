@@ -109,11 +109,11 @@ describe('protected views', () => {
 
 describe('menus', () => {
   const expected = {
-    visitor: ['Home', 'Events', 'Sign In', 'Register'],
-    Participant: ['Home', 'Events', 'Participant Dashboard', 'My Profile', 'Teams', 'Registrations', 'Notices', 'Sign Out'],
-    Organizer: ['Home', 'Events', 'Organizer Dashboard', 'Manage Events', 'Sign Out'],
-    Administrator: ['Home', 'Events', 'Admin Dashboard', 'Users', 'Sign Out'],
-    Judge: ['Home', 'Events', 'Sign Out'],
+    visitor: ['Home', 'Events', 'Program', 'Sign In', 'Register'],
+    Participant: ['Home', 'Events', 'Program', 'Participant Dashboard', 'My Profile', 'Teams', 'Registrations', 'Notices', 'Sign Out'],
+    Organizer: ['Home', 'Events', 'Program', 'Organizer Dashboard', 'Manage Events', 'Sign Out'],
+    Administrator: ['Home', 'Events', 'Program', 'Admin Dashboard', 'Users', 'Venues', 'Sign Out'],
+    Judge: ['Home', 'Events', 'Program', 'Sign Out'],
   }
 
   it.each(Object.entries(expected))('shows the %s menu', async (who, items) => {

@@ -1,5 +1,4 @@
-// Prepares the live database for submission without duplicating, overwriting or deleting
-// anything. Reads private values from Backend/.env and never prints passwords or URIs.
+// Prepares the isolated Task 3 database without duplicating or overwriting records.
 //
 //   npm run seed -- --check
 //       Read-only readiness report. Changes nothing.
@@ -19,14 +18,14 @@ import Festival, { FESTIVAL_ID } from "../models/admin/Festival.js";
 import User from "../models/admin/User.js";
 import Event from "../models/organizer/Event.js";
 import { assertTransactionSupport } from "../utils/database.js";
-import { readConfig } from "../utils/env.js";
+import { localDatabaseOptions, localDatabaseUri } from "../utils/localDatabase.js";
 import { formatFestivalMinute, firstDateMidnightMinute } from "../utils/clock.js";
 import { hashPassword } from "../utils/passwords.js";
 import { countByState } from "../utils/state.js";
 import { FieldErrors, requiredEmail, requiredPassword, requiredText } from "../utils/validation.js";
 import { FIXTURE_TITLE, seedFixture } from "../seed/fixture.js";
 
-dotenv.config({ quiet: true });
+dotenv.config({ path: ".env.task3.local", quiet: true });
 
 const ACCOUNTS = [
   { prefix: "SEED_ADMIN", role: "Administrator", label: "Administrator" },
@@ -40,7 +39,7 @@ function readSeedAccount({ prefix, role, label }) {
   const email = requiredEmail(process.env[`${prefix}_EMAIL`], errors);
   const password = requiredPassword(process.env[`${prefix}_PASSWORD`], errors);
   if (Object.keys(errors.errors).length > 0) {
-    throw new Error(`Fill in ${prefix}_NAME, ${prefix}_EMAIL and ${prefix}_PASSWORD in Backend/.env for ${label}.`);
+    throw new Error(`Fill in ${prefix}_NAME, ${prefix}_EMAIL and ${prefix}_PASSWORD in Backend/.env.task3.local for ${label}.`);
   }
   return { name, email, password, role, label };
 }
@@ -73,7 +72,7 @@ async function report() {
   for (const spec of ACCOUNTS) {
     const email = String(process.env[`${spec.prefix}_EMAIL`] ?? "").trim().toLowerCase();
     if (!email) {
-      console.log(`${spec.label}: ${spec.prefix}_EMAIL is blank in Backend/.env.`);
+      console.log(`${spec.label}: ${spec.prefix}_EMAIL is blank in Backend/.env.task3.local.`);
       continue;
     }
     const user = await User.findOne({ email }).lean();
@@ -110,7 +109,7 @@ async function main() {
   if (mode.length !== 1) {
     throw new Error("Choose one mode: --check, --accounts or --fixture (see the comment at the top of scripts/seed.js).");
   }
-  const config = readConfig();
+  const uri = localDatabaseUri(process.env.TASK3_LOCAL_MONGODB_URI);
 
   let accounts = [];
   if (!args.has("--check")) accounts = ACCOUNTS.map(readSeedAccount);
@@ -123,7 +122,7 @@ async function main() {
     }
   }
 
-  await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 15000 });
+  await mongoose.connect(uri, localDatabaseOptions);
   try {
     await assertTransactionSupport(mongoose.connection);
     await Promise.all(Object.values(mongoose.connection.models).map((model) => model.init()));

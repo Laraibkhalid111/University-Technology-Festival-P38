@@ -12,6 +12,9 @@ import homeRoutes from "./routes/public/homeRoutes.js";
 import publicEventRoutes from "./routes/public/eventRoutes.js";
 import organizerEventRoutes from "./routes/organizer/eventRoutes.js";
 import adminEventRoutes from "./routes/admin/eventRoutes.js";
+import schedulingRoutes from "./routes/schedulingRoutes.js";
+import phaseTwoRoutes from "./routes/phaseTwoRoutes.js";
+import phaseThreeRoutes from "./routes/phaseThreeRoutes.js";
 import { requireTrustedOrigin } from "./middleware/auth.js";
 import { apiNotFound, errorHandler } from "./middleware/errors.js";
 
@@ -46,6 +49,9 @@ export function createApp({ config, frontendDist = null }) {
   api.use(festivalRoutes);
   api.use(adminEventRoutes);
   api.use(organizerEventRoutes);
+  api.use(schedulingRoutes);
+  api.use(phaseTwoRoutes);
+  api.use(phaseThreeRoutes);
   api.use(apiNotFound);
   app.use("/api", api);
 

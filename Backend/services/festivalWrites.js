@@ -3,7 +3,7 @@ import { processClosings } from "./entryTransitions.js";
 
 import Festival, { FESTIVAL_ID } from "../models/admin/Festival.js";
 import { HttpError } from "../middleware/errors.js";
-import { firstDateMidnightMinute, formatFestivalMinute } from "../utils/clock.js";
+import { festivalDays, firstDateMidnightMinute, formatFestivalMinute } from "../utils/clock.js";
 import { isDuplicateKeyError } from "../utils/validation.js";
 
 // Every change to the festival goes through here. Writes run in MongoDB transactions:
@@ -21,7 +21,7 @@ export async function getFestival(session = null) {
 
 // Runs work(festival, session) inside a transaction that holds the festival revision.
 // Phase 4 event writes use the same function, so they serialize with festival edits.
-export async function withFestivalTransaction(work) {
+export async function withFestivalTransaction(work, { allowUnconfigured = false } = {}) {
   const session = await mongoose.startSession();
   try {
     let result;
@@ -31,7 +31,7 @@ export async function withFestivalTransaction(work) {
         { $inc: { revision: 1 } },
         { returnDocument: "after", session }
       );
-      if (!festival) {
+      if (!festival && !allowUnconfigured) {
         throw new HttpError(409, NOT_CONFIGURED_MESSAGE);
       }
       result = await work(festival, session);
@@ -69,6 +69,10 @@ async function assertEventsFitFirstDate(firstDate, session) {
       { firstDate: "Choose a later first date or reschedule the affected events first." }
     );
   }
+  const allocated = await mongoose.connection.collection("events").findOne({
+    "allocation.day": { $exists: true, $nin: festivalDays(firstDate) },
+  }, { session, projection: { code: 1 } });
+  if (allocated) throw new HttpError(409, "The proposed dates exclude the allocation for " + allocated.code + ".");
 }
 
 // Save: the title can always change; the first date only while the dates are unlocked.

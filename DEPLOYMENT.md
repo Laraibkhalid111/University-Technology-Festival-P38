@@ -1,5 +1,7 @@
 # Deployment: University Technology Festival (P38)
 
+> **Task 3 assessment freeze:** The legacy Task 1 setup below is historical context, not authorization to run its production commands. Do not push, deploy, rotate production credentials or change Atlas access. The [Task 3 verification report](TASK-3-FINAL-VERIFICATION.md) contains the gated future deployment and rollback sequence.
+
 **Architecture:**
 - **Frontend:** Vercel (`Frontend/`), with Vite as the build tool.
 - **Backend:** Render (`Backend/`), running Express.
