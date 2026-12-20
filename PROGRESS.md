@@ -394,3 +394,89 @@ Not committed or pushed yet.
 
 1. Confirm the final festival dates and release time (A4).
 2. Fill the SEED_* values in `Backend/.env`, then follow DEPLOYMENT.md sections 2–8. Commit and push are not done, pending your request.
+
+## Task 3 edge-case verification (2026-12-20, branch `task-3-release`, uncommitted)
+
+New suite `Backend/tests/integration/edgeCases.test.js` (X01–X20) combines rules the phase suites test separately. It tests through real Express routes on the temporary in-memory replica set; no live database was touched. No application code changed: every probe passed as written.
+
+| ID | PDF | Edge case |
+|---|---|---|
+| X01 | p1 | Promoted claim invoiced at promotion minute (exact midpoint → no discount); withdrawn entry keeps its original invoice |
+| X02 | p1 | `allocation: null`, `{}`, missing or null venue cannot unschedule an event |
+| X03 | p1 | Rejected move: only clashing event code and kind, no user, entry or venue IDs; no version bump, audit or notice; back-to-back succeeds and notifies |
+| X04 | p1 | Day before or after the three festival days rejected; 17:30–18:00 on day 3 accepted |
+| X05 | p1 | Competition 4 teams needs 20 seats (19 refused); canceled event's released venue can shrink |
+| X06 | p1 | Raising an allocated event's capacity beyond venue seats refused |
+| X07 | p2 | Cancellation lifts a time conflict, promotes the skipped claim elsewhere, admits no one to the canceled event; program shows Canceled with 0 places |
+| X08 | p2 | Canceled after close: no attendance, schedule, edit, unpublish or payment; audit has before and after values |
+| X09 | p2 | Cancel racing a paid voluntary withdrawal always ends at a 1001 (full) entitlement |
+| X10 | p2 | Cancel racing a payment leaves no pending payment |
+| X11 | p2 | Canceled competition leaves judge views; same judges reusable at the same time |
+| X12 | p2 | Refund amounts 0, −1, 0.5, "10", null, missing → 400; no entitlement → 409; exact remainder then +1 refused |
+| X13 | p2 | Malformed or too-long transaction ID → 400; same ID by another actor → TRANSACTION_ID_REUSED |
+| X14 | p2 | Reference stays unique after its payment is voided by withdrawal; re-entry has its own empty statement |
+| X15 | p3 | Report counts Confirmed, Withdrawn, Expired; invalid organizer → 400; history needs exactly one of entry or reference |
+| X16 | p2 | Attendance: record before open 409, open twice 409, non-roster 404, bad decision or ID 400; final cannot be revised; workshops have no eligibility |
+| X17 | p2 | No entry after close; opening fixes the submitted roster |
+| X18 | p3 | Versions "0", "01", "-1", "abc", "1e2" → 400; unpublished competition → 404 and not listed |
+| X19 | p3 | Full journey: drafts stay private, draft never replaces a submission; 73.37 total and 70.67, 50.33, 90.00 averages (half-up); only captain can appeal |
+| X20 | p3 | Accepting certified 70 over a 70.33 average publishes v2; v1 preserved; judge records unchanged; second appeal refused |
+
+### Commands run
+
+| Check | Result |
+|---|---|
+| `npx vitest run` (Backend) | Pass: 19 files, 561 tests (541 before + 20 new) |
+| `npx vitest run` (Frontend) | Pass: 10 files, 167 tests |
+| `npm run build` (Frontend) | Pass |
+
+Not run in this session: browser journeys (`tests/browser/*.mjs`) and live deployment checks.
+
+## Final production-readiness verification (2026-12-20, branch `task-3-release`, uncommitted)
+
+### Pagination fix (Events)
+
+- **Bug:** "Page X of Y" and the "X / Y" status came from the address, which changes as soon as Next or Previous is clicked. The cards came from the previous response until the new one arrived.
+- **Reproduced:**
+  - In real Chrome, with the page-2 response held back for 1.5 s, the deployed build showed "Page 2 of 2" over page 1's six cards.
+  - In Vitest, the new test failed before the fix.
+- **Fix** (`Frontend/src/Events.jsx`):
+  - The page number and the Previous/Next targets now use `data.page`, the page the cards on screen came from.
+  - A response that arrives after its request was aborted is ignored.
+- **After the fix:** with the same delay, the fixed build kept "Page 1 of 2" while loading and showed "Page 2 of 2" with page 2's card when it arrived.
+- **Regression test:** added in `Frontend/tests/catalog.test.jsx`.
+- **Not deployed.** Production still serves the old build.
+
+### Live checks (read-only; no production data changed)
+
+- **Frontend:** the live site serves the `origin/main` build (`d5cdc8d`; its frontend code is identical to `9919754`).
+  - All 30 referenced assets match a local build of `origin/main`.
+  - `index-Dj2redpG.js` and the Events chunk are byte-identical.
+- **Backend:** health is ready, the database is connected and transactions are on.
+  - Task 3 routes are live: `/api/results/ZZZ9?version=01` returns 400 "Invalid publication version.".
+  - The exact backend commit cannot be read: there is no version endpoint, and Render was not accessed.
+- **Accounts:** all 8 assessment accounts sign in through the production `/api` proxy: administrator, two organizers, two participants and Judge1–3.
+  - Every role-specific GET returns 200.
+  - A route belonging to another role returns 403.
+  - After sign-out, `/auth/me` returns 401.
+  - Sign-in writes only a Session record, which sign-out revokes.
+- **Production data:** 0 venues, payments, entries, audit rows and appeals, and no judge assignments.
+- **Catalog:** order, paging, filters, sorting, the hidden draft, Home deadlines and the submission fixture all match Task 1.
+
+### Isolated staging runs (in-memory replica set and production build; no live database)
+
+| Check | Result |
+|---|---|
+| `npx vitest run` (Backend) | Pass: 19 files, 561 tests |
+| `npx vitest run` (Frontend) | Pass: 10 files, 168 tests (167 + pagination regression) |
+| `npm run build` (Frontend) | Pass |
+| Chrome `tests/browser/p38.mjs` (Day 2) | Pass |
+| Chrome `tests/browser/scheduling.mjs` (B01) | Pass |
+| Chrome `tests/browser/phaseTwo.mjs` (B02) | Pass |
+| Chrome `tests/browser/phaseThree.mjs` (B03) | Pass |
+
+For the browser runs, `playwright-core` was installed in a temporary folder outside the repository and given through `NODE_PATH`. The runs used `TEST_MONGODB_URI=""` and `MONGOMS_RUNTIME_DOWNLOAD=false`. No project dependency changed.
+
+### Additional issue found (not changed)
+
+`README.md` on `origin/main` contains plaintext passwords for every assessment account, and the GitHub repository is **public**. This conflicts with the PDF's "Keep passwords … out of GitHub" and its "private GitHub repository". The owner must decide on the remedy.

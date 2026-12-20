@@ -79,7 +79,10 @@ function Events() {
     const controller = new AbortController()
     setResult((current) => ({ ...current, error: '', loading: true }))
     getEvents({ q, format, state, sort, page }, controller.signal)
-      .then((response) => setResult({ data: response.data, error: '', loading: false }))
+      .then((response) => {
+        if (controller.signal.aborted) return
+        setResult({ data: response.data, error: '', loading: false })
+      })
       .catch((error) => {
         if (controller.signal.aborted) return
         setResult({ data: null, error: getErrorMessage(error, 'Could not load events.'), loading: false })
@@ -90,6 +93,9 @@ function Events() {
   const { data, error, loading } = result
   const filtered = FILTER_KEYS.some((key) => params.get(key))
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1
+  // The page the cards on screen belong to. The address changes first, so until the
+  // requested page arrives the number stays with the cards that are still shown.
+  const shownPage = data ? Math.min(data.page, pages) : 1
 
   function clearFilters() {
     clearTimeout(searchTimer.current)
@@ -148,7 +154,7 @@ function Events() {
             <><strong>{data.total}</strong>{data.total === 1 ? 'matching event' : 'matching events'}</>
           ) : (loading ? 'Loading events…' : '')}
         </p>
-        {data && data.total > 0 && <p className="result-count">Page {Math.min(page, pages)} of {pages}</p>}
+        {data && data.total > 0 && <p className="result-count">Page {shownPage} of {pages}</p>}
       </div>
 
       {error && (
@@ -185,11 +191,11 @@ function Events() {
 
       {data && pages > 1 && (
         <nav className="pagination" aria-label="Pages">
-          <button type="button" className="button button--secondary" onClick={() => goTo(page - 1)} disabled={page <= 1 || loading}>
+          <button type="button" className="button button--secondary" onClick={() => goTo(shownPage - 1)} disabled={shownPage <= 1 || loading}>
             <span aria-hidden="true">←</span> Previous
           </button>
-          <p className="pagination__status">{Math.min(page, pages)} / {pages}</p>
-          <button type="button" className="button button--secondary" onClick={() => goTo(page + 1)} disabled={page >= pages || loading}>
+          <p className="pagination__status">{shownPage} / {pages}</p>
+          <button type="button" className="button button--secondary" onClick={() => goTo(shownPage + 1)} disabled={shownPage >= pages || loading}>
             Next <span aria-hidden="true">→</span>
           </button>
         </nav>
