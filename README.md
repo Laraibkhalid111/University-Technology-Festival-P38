@@ -27,6 +27,19 @@ Name: participant2
 Email: participant2@gmail.com
 Password: 123
 
+Judge : Judge1
+email: Judge1@gmail.com
+password: 123
+
+Judge : Judge2
+email: Judge2@gmail.com
+password: 123
+
+Judge : Judge3
+email: Judge3@gmail.com
+password: 123
+
+
 ## About the Project
 
 University Technology Festival is a full-stack web application developed for the CSC336 Web Technologies Terminal Examination — Profile P38.
