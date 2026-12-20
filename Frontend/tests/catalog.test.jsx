@@ -66,6 +66,29 @@ describe('Events', () => {
     expect(getEvents).toHaveBeenLastCalledWith({ q: '', format: '', state: '', sort: '', page: 2 }, expect.anything())
   })
 
+  it('keeps the page number with the cards it describes until the next page arrives', async () => {
+    let deliver
+    getEvents.mockResolvedValueOnce(page(six, 7))
+      .mockImplementationOnce(() => new Promise((resolve) => { deliver = resolve }))
+    renderAt('/events')
+    await screen.findByRole('link', { name: 'Event A10' })
+    expect(screen.getByText('Page 1 of 2')).toBeTruthy()
+    expect(screen.getByText('1 / 2')).toBeTruthy()
+
+    await userEvent.click(screen.getByRole('button', { name: /Next/ }))
+    await waitFor(() => expect(getEvents).toHaveBeenCalledTimes(2))
+    // Page 2 is requested but not yet delivered: page 1's cards and number stay together.
+    expect(screen.getByRole('link', { name: 'Event A10' })).toBeTruthy()
+    expect(screen.getByText('Page 1 of 2')).toBeTruthy()
+    expect(screen.getByText('1 / 2')).toBeTruthy()
+
+    deliver(page([event('F1', 'Cloud Lab')], 7, 2))
+    await screen.findByRole('link', { name: 'Cloud Lab' })
+    expect(screen.queryByRole('link', { name: 'Event A10' })).toBeNull()
+    expect(screen.getByText('Page 2 of 2')).toBeTruthy()
+    expect(screen.getByText('2 / 2')).toBeTruthy()
+  })
+
   it('uses the P38 labels, resets to page one on any change and clears filters', async () => {
     getEvents.mockResolvedValue(page(six, 7))
     const router = renderAt('/events?page=2')
