@@ -2,11 +2,11 @@
 
 **Direction: Stripe-style, built with Aceternity UI.** A clean financial-product look for a university technology festival:
 - White surfaces with hairline rules carry the content.
-- Navy panels hold the festival clock and the sign-in brand.
+- Navy panels hold the festival clock, the sign-in brand and each event card's header.
 - One indigo accent marks actions, links and the active state.
 - A soft indigo, violet and pink aurora opens the Home page.
 
-Premium comes from a tight sans-serif, generous space, quiet shadows and very few colours. Motion is decorative only and always optional.
+Premium comes from a sharp sans-serif with a matching monospace, generous space, quiet shadows and very few colours. Motion is decorative only and always optional.
 
 The owner chose this direction on 2026-12-23. It replaces *Ink, Parchment & Ember* (approved 2026-12-17). The extracted Stripe reference, with its evidence, is in `DESIGN-STRIPE.md`. The owner may edit this file at any time, and every later change follows it.
 
@@ -35,7 +35,7 @@ The token names are unchanged from the previous design, so every component keeps
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0A2540` | Navy: clock panel, sign-in aside, Total statistic |
+| `--ink` | `#0A2540` | Navy: clock panel, sign-in aside, event-card header, Total statistic |
 | `--ink-raised` | `#163556` | Raised panels on navy |
 | `--ink-line` | `#2B4A6E` | Hairlines and outlines on navy |
 | `--ink-soft` | `#C9D6E3` | Body text on navy |
@@ -50,7 +50,7 @@ The token names are unchanged from the previous design, so every component keeps
 | `--accent` | `#533AFD` | Indigo: primary buttons, focus ring, active marks |
 | `--accent-hover` | `#4330E0` | Primary button hover |
 | `--accent-text` | `#4B32F0` | Links, eyebrows, active navigation and secondary-button text |
-| `--accent-bright` | `#A5A2FF` | Accent text and focus ring on navy |
+| `--accent-bright` | `#A5A2FF` | Accent text and focus ring on navy, event codes on card headers |
 | `--accent-soft` | `#EEEBFF` | Indigo tint: hover highlight, selected row, info banner |
 | `--accent-line` | `#B9B9F9` | Secondary-button outline, event-card hover border (decorative; the label identifies the control) |
 | `--danger` / `--danger-soft` | `#C0123C` / `#FDE8EC` | Errors, rejected actions |
@@ -69,11 +69,11 @@ Fonts are self-hosted from npm under the SIL Open Font License. They make no CDN
 
 | Token | Font | Used for |
 |---|---|---|
-| `--font-display` | Inter Variable, then SF Pro Display, system UI | h1, hero title, wordmark, section and card titles, statistics |
-| `--font-sans` | Inter Variable, then SF Pro Display, system UI | Interface and body text |
+| `--font-display` | Geist Variable, then SF Pro Display, system UI | h1, hero title, wordmark, section and card titles, statistics |
+| `--font-sans` | Geist Variable, then SF Pro Display, system UI | Interface and body text |
 | `--font-mono` | Geist Mono Variable, then ui-monospace | Codes, times, fees, eyebrows, table headers, badges |
 
-Stripe's own typeface, Söhne, is proprietary. Inter is the open substitute.
+Stripe's own typeface, Söhne, is proprietary. Geist is the open substitute, chosen on 2026-12-23 over Inter, Plus Jakarta Sans and Space Grotesk. It pairs with Geist Mono from the same family. The comparison is in the canvas "Festival fonts, cards and motion".
 
 - **Headings:** h1 and the hero title use weight 500 with tight tracking (−0.025em, and −0.035em for the hero).
 - **Line height:** the base size is 16 px, with 1.6 for body text and 1.12 for headings.
@@ -164,7 +164,7 @@ The sources come from the registry at `ui.aceternity.com/registry/<name>.json`. 
 | Navigation | `.site-nav` | Text links in `--text`, hover on `--surface-sunken`. The active page (`aria-current="page"`) is indigo, with an indigo underline that grows in. Sign Out is outlined. |
 | Menu button | `.menu-toggle` | Shown below 1200 px. A button with `aria-expanded` and `aria-controls`, labelled "Menu". Its bars become a cross when open, and the menu drops in and closes after navigating. |
 | Card | `.card` | White, 1 px hairline border, 8 px radius, Stripe shadow. `.card--glow` adds the Glowing Effect. |
-| Event card | `.event-card` | Mono code and badge, the title link (the whole card is clickable), then Format, Entry Fee and Closing Time. On hover or focus it lifts 3 px with an indigo-line border; the Card Hover Effect tints the space behind it. |
+| Event card | `.event-card` | A navy header band holds the mono code in bright indigo and the state badge. Then come the title link (the whole card is clickable), Format, Entry Fee and Closing Time. On hover or focus it lifts 3 px with an indigo-line border; the Card Hover Effect tints the space behind it. |
 | Button | `.button` | 6 px radius, weight 500, at least 44 px tall. Disabled: 55% opacity. Variants:<br>• `--primary` and `--accent`: indigo, white text, indigo glow on hover.<br>• `--secondary` and `--light`: white with an indigo-line outline and indigo text.<br>• `--quiet`: indigo text, with an indigo tint on hover. |
 | Field | `.field` | Aceternity Label and Input, then the hint and error. Focus: indigo border and ring. Invalid: danger border and tint. Read-only: dashed border on sunken. |
 | Banner | `.banner--error`, `--success`, `--info` | Tinted box with a 4 px left bar; drops in. |

@@ -551,3 +551,39 @@ The preview's throwaway credentials file (in gitignored `Backend/private/`) was 
 - Backend tests: no backend change.
 - The `tests/browser/*.mjs` flows.
 - Live site: nothing deployed or pushed.
+
+## Release: Stripe-style UI to production (2026-12-23)
+
+The owner authorized the push and deploy. The release is frontend only: no backend, database, migration or account changes.
+
+- **Commits:**
+  - `fc6469b` was made on `ui-stripe-aceternity`.
+  - It was merged into `main` as `df927a4e2b0fc56542386b907853d13827b8514b`, with no rebase or force push.
+  - `main` was pushed as `1a02d9c..df927a4`.
+- **Deploy:** Vercel's GitHub integration deployed `main` automatically. The new build was live within about 30 s of the push.
+- **Before the release:** the live site served `index-CjP75S6Z.js`, the previous `main` build, and `/api/health` returned 200.
+- **After the release:**
+  - The live `index.html` asset references are identical to the local production build (`index-BWLF519j.js`).
+  - All 51 built assets return 200.
+  - `/api/health` returns 200, and `/events`, `/sign-in` and `/admin` return 200.
+- **Live screenshots** (public pages, no sign-in): Home and Events show the new design with production data.
+- **Not done:**
+  - Signed-in pages on the live site were not checked, because no assessment accounts were used.
+  - No production data was changed.
+- **Rollback:** redeploy the previous Vercel deployment (commit `1a02d9c`), or revert merge `df927a4` with `git revert -m 1` and push.
+
+## Fonts and event cards (2026-12-23, `main`, uncommitted)
+
+The owner asked for the best choice from the design canvas "Festival fonts, cards and motion".
+
+- **Font:** Geist + Geist Mono replace Inter + Geist Mono. `@fontsource-variable/geist` was added and `@fontsource-variable/inter` removed.
+- **Event card:** "Navy header" style. `.event-card__top` is a navy band, and the code is in `--accent-bright`, a pair already in the AA tests.
+- **Animations:** five of the six on the canvas already ship. The count-up was left out: it briefly shows wrong totals, and rule 5 allows decorative components from Aceternity only.
+- **Docs:** `DESIGN.md` and `DESIGN-STRIPE.md` are updated.
+
+### Checks run
+
+- `npx vitest run`: 10 files, 168 tests pass.
+- `npm run build`: passes.
+- **Isolated in-memory preview:** Events at 1440 px; Events and Home at 360 px through DevTools emulation. There is no horizontal overflow.
+- **Not run:** nothing is pushed or deployed.
