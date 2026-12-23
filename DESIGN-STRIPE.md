@@ -70,4 +70,4 @@ Aceternity's support code:
 ## Unresolved
 
 - **Native controls:** `<select>`, `<textarea>` and checkboxes stay native, because Aceternity has no equivalents.
-- **Typeface:** Stripe's Söhne is replaced by Inter.
+- **Typeface:** Stripe's Söhne is replaced by Geist (Inter until 2026-12-23).

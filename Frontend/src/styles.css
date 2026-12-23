@@ -3,8 +3,8 @@
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
-  --font-display: 'Inter Variable', 'SF Pro Display', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'SF Pro Display', system-ui, sans-serif;
+  --font-display: 'Geist Variable', 'SF Pro Display', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'SF Pro Display', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 
   --text-xs: 0.78rem;
@@ -2373,6 +2373,18 @@ h3 {
 /* Aceternity Glowing Effect: a pointer-following gradient edge on summary cards. */
 .card--glow {
   position: relative;
+}
+
+/* Event card: the code and state sit on a navy band, like the clock panel. */
+.event-card__top {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-3) var(--space-5);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  background: var(--ink);
+}
+
+.event-card__code {
+  color: var(--accent-bright);
 }
 
 /* Aceternity Input: its pointer glow surrounds the existing field. */
