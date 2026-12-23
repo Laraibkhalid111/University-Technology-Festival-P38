@@ -5,6 +5,8 @@ import { formatEventTime } from './time.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import SessionTime from './SessionTime.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const load = () => api.get('/judge/competitions')
 const criteria = { design: 'Design', execution: 'Execution', impact: 'Impact' }
@@ -28,8 +30,8 @@ function EvaluationForm({ event, team, reload }) {
       <fieldset className="stack" disabled={action.busy}>
         <legend>Your evaluation</legend>
         {Object.entries(criteria).map(([key, label]) => <div className="field" key={key}>
-          <label htmlFor={team.entry + '-' + key}>{label}</label>
-          <input type="number" name={key} id={team.entry + '-' + key} min="0" max="100" step="1" defaultValue={values[key]} required />
+          <Label htmlFor={team.entry + '-' + key}>{label}</Label>
+          <Input type="number" name={key} id={team.entry + '-' + key} min="0" max="100" step="1" defaultValue={values[key]} required />
         </div>)}
         <div className="actions">
           <button className="button button--primary">{current ? 'Submit revision' : 'Submit evaluation'}</button>

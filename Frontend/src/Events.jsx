@@ -3,7 +3,10 @@ import { useSearchParams } from 'react-router-dom'
 import { getErrorMessage, getEvents } from './api.jsx'
 import EmptyState from './EmptyState.jsx'
 import EventCard, { EventCardSkeletons } from './EventCard.jsx'
+import { HoverEffect } from './HoverEffect.jsx'
 import PageHeader from './PageHeader.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const FORMATS = ['Workshop', 'Competition']
 const STATES = ['Open', 'Closed', 'Upcoming', 'Canceled']
@@ -118,26 +121,26 @@ function Events() {
         if (search !== q) update({ q: search })
       }}>
         <div className="field field--search">
-          <label htmlFor={`${ids}-q`}>Search</label>
-          <input id={`${ids}-q`} type="search" value={search} placeholder="Event title" autoComplete="off"
+          <Label htmlFor={`${ids}-q`}>Search</Label>
+          <Input id={`${ids}-q`} type="search" value={search} placeholder="Event title" autoComplete="off"
             onChange={(event) => setSearch(event.target.value)} />
         </div>
         <div className="field">
-          <label htmlFor={`${ids}-format`}>Format</label>
+          <Label htmlFor={`${ids}-format`}>Format</Label>
           <select id={`${ids}-format`} value={format} onChange={(event) => update({ format: event.target.value })}>
             <option value="">All formats</option>
             {FORMATS.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </div>
         <div className="field">
-          <label htmlFor={`${ids}-state`}>State</label>
+          <Label htmlFor={`${ids}-state`}>State</Label>
           <select id={`${ids}-state`} value={state} onChange={(event) => update({ state: event.target.value })}>
             <option value="">All states</option>
             {STATES.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </div>
         <div className="field">
-          <label htmlFor={`${ids}-sort`}>Sort</label>
+          <Label htmlFor={`${ids}-sort`}>Sort</Label>
           <select id={`${ids}-sort`} value={sort} onChange={(event) => update({ sort: event.target.value })}>
             {SORTS.map(([value, label]) => <option key={value || 'default'} value={value}>{label}</option>)}
           </select>
@@ -182,11 +185,8 @@ function Events() {
       )}
 
       {data && data.items.length > 0 && (
-        <ul className="event-grid" aria-busy={loading ? 'true' : 'false'} style={{ opacity: loading ? 0.6 : 1 }}>
-          {data.items.map((event) => (
-            <li key={event.code}><EventCard event={event} /></li>
-          ))}
-        </ul>
+        <HoverEffect className="event-grid" aria-busy={loading ? 'true' : 'false'} style={{ opacity: loading ? 0.6 : 1 }}
+          items={data.items} getKey={(event) => event.code} renderItem={(event) => <EventCard event={event} />} />
       )}
 
       {data && pages > 1 && (

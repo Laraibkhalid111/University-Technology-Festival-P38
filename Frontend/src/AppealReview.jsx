@@ -5,6 +5,8 @@ import { usePhaseTwoAction } from './usePhaseTwoAction.js'
 import { Ranking } from './Results.jsx'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const load = () => api.get('/admin/appeals')
 
@@ -26,15 +28,15 @@ function Review({ item, reload }) {
       <p>Disputed average: {item.current.disputedSum}/3 ({item.current.averages[item.criterion]})</p>
       <Ranking rows={item.current.rows} />
       <form className="form" onSubmit={submit}>
-        <div className="field"><label htmlFor={'decision-' + item._id}>Decision</label>
+        <div className="field"><Label htmlFor={'decision-' + item._id}>Decision</Label>
           <select id={'decision-' + item._id} value={decision} onChange={e => setDecision(e.target.value)}>
             <option value="Rejected">Reject</option><option value="Accepted">Accept</option>
           </select>
         </div>
-        {decision === 'Accepted' && <div className="field"><label htmlFor={'score-' + item._id}>Certified score</label>
-          <input id={'score-' + item._id} name="score" type="number" min="0" max="100" step="1" required />
+        {decision === 'Accepted' && <div className="field"><Label htmlFor={'score-' + item._id}>Certified score</Label>
+          <Input id={'score-' + item._id} name="score" type="number" min="0" max="100" step="1" required />
         </div>}
-        <div className="field"><label htmlFor={'reasons-' + item._id}>Ruling reasons</label>
+        <div className="field"><Label htmlFor={'reasons-' + item._id}>Ruling reasons</Label>
           <textarea name="reasons" id={'reasons-' + item._id} required />
         </div>
         <div className="actions">

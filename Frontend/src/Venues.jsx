@@ -6,6 +6,8 @@ import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import SessionTime from './SessionTime.jsx'
 import { formatEventTime } from './time.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const loadVenues = () => api.get('/admin/venues')
 
@@ -34,12 +36,12 @@ function VenueForm({ item, onSaved }) {
   }
   return <form className="card form stack" onSubmit={submit}>
     <h3 className="card__title">{item?.name ?? 'Add venue'}</h3>
-    <div className="field"><label htmlFor={prefix + '-code'}>Venue code</label>
-      <input id={prefix + '-code'} name="code" defaultValue={item?.code} required /></div>
-    <div className="field"><label htmlFor={prefix + '-name'}>Venue name</label>
-      <input id={prefix + '-name'} name="name" defaultValue={item?.name} required /></div>
-    <div className="field"><label htmlFor={prefix + '-seats'}>Seat count</label>
-      <input id={prefix + '-seats'} name="seats" type="number" min="1" step="1" defaultValue={item?.seats} required /></div>
+    <div className="field"><Label htmlFor={prefix + '-code'}>Venue code</Label>
+      <Input id={prefix + '-code'} name="code" defaultValue={item?.code} required /></div>
+    <div className="field"><Label htmlFor={prefix + '-name'}>Venue name</Label>
+      <Input id={prefix + '-name'} name="name" defaultValue={item?.name} required /></div>
+    <div className="field"><Label htmlFor={prefix + '-seats'}>Seat count</Label>
+      <Input id={prefix + '-seats'} name="seats" type="number" min="1" step="1" defaultValue={item?.seats} required /></div>
     <div className="actions"><button className="button button--primary" disabled={busy}>{item ? 'Save venue' : 'Add venue'}</button></div>
     {result && <p role={result.error ? 'alert' : 'status'}>{result.message}</p>}
   </form>
@@ -56,8 +58,8 @@ function AllocationAudit() {
   return <section className="section stack">
     <h2 className="section-title">Allocation history</h2>
     <form className="toolbar" onSubmit={filter}>
-      <div className="field"><label htmlFor="audit-code">Event code</label><input id="audit-code" name="event" /></div>
-      <div className="field"><label htmlFor="audit-action">Action</label>
+      <div className="field"><Label htmlFor="audit-code">Event code</Label><Input id="audit-code" name="event" /></div>
+      <div className="field"><Label htmlFor="audit-action">Action</Label>
         <select id="audit-action" name="action">
           <option value="">All actions</option><option>Allocated</option><option>Moved</option><option>Judges assigned</option>
         </select>

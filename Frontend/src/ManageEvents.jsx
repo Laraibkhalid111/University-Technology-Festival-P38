@@ -6,6 +6,8 @@ import EventForm from './EventForm.jsx'
 import PageHeader from './PageHeader.jsx'
 import StateBadge from './StateBadge.jsx'
 import { formatEventTime } from './time.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 // Manage Events: the organizer's own events, searched by title or code, with Create
 // Event, Save, Publish and Unpublish. Search and the open event live in the URL, so a
@@ -102,8 +104,8 @@ function ManageEvents() {
 
         <form role="search" className="toolbar toolbar--single" onSubmit={(event) => event.preventDefault()}>
           <div className="field">
-            <label htmlFor="events-search">Search</label>
-            <input id="events-search" type="search" value={q} aria-describedby="events-search-hint"
+            <Label htmlFor="events-search">Search</Label>
+            <Input id="events-search" type="search" value={q} aria-describedby="events-search-hint"
               onChange={(event) => setParams({ q: event.target.value })} />
             <p id="events-search-hint" className="field__hint">Title or code</p>
           </div>

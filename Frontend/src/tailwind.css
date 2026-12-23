@@ -1,0 +1,22 @@
+/* Tailwind for the Aceternity UI components only. Preflight is left out on purpose so the
+   existing element styles in styles.css keep working unchanged. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@source './';
+
+/* Aceternity Aurora Background keyframes, from its install instructions. */
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+/* Dark-mode variants in the Aceternity sources follow a .dark class, which this app never sets. */
+@custom-variant dark (&:where(.dark, .dark *));

@@ -6,6 +6,8 @@ import { getErrorMessage, getFieldErrors, submitFestivalUpdate } from './api.jsx
 import FieldError from './FieldError.jsx'
 import { formatDay } from './time.js'
 import { festivalDate, requiredText, showServerFieldErrors } from './validation.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const settingsSchema = z.object({
   title: requiredText('Festival Title'),
@@ -62,14 +64,14 @@ function FestivalSettingsForm({ festival, onSaved }) {
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
         {saved && <p role="status" className="banner banner--success">{saved}</p>}
         <div className="field">
-          <label htmlFor="settings-title">Festival Title</label>
-          <input id="settings-title" type="text" aria-invalid={errors.title ? 'true' : 'false'}
+          <Label htmlFor="settings-title">Festival Title</Label>
+          <Input id="settings-title" type="text" aria-invalid={errors.title ? 'true' : 'false'}
             aria-describedby={errors.title ? 'settings-title-error' : undefined} {...register('title')} />
           <FieldError id="settings-title-error" error={errors.title} />
         </div>
         <div className="field">
-          <label htmlFor="settings-firstDate">First Date</label>
-          <input id="settings-firstDate" type="date" readOnly={locked}
+          <Label htmlFor="settings-firstDate">First Date</Label>
+          <Input id="settings-firstDate" type="date" readOnly={locked}
             aria-invalid={errors.firstDate ? 'true' : 'false'}
             aria-describedby={['settings-firstDate-hint', errors.firstDate && 'settings-firstDate-error'].filter(Boolean).join(' ')}
             {...register('firstDate')} />

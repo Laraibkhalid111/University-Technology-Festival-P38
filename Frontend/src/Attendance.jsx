@@ -5,6 +5,7 @@ import { useLoad } from './useLoad.js'
 import { usePhaseTwoAction } from './usePhaseTwoAction.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
+import { Label } from './AceLabel.jsx'
 
 export default function Attendance() {
   const { code } = useParams()
@@ -31,7 +32,7 @@ export default function Attendance() {
         <h2 className="card__title">{entry.teamName || entry.members[0]?.name}</h2>
         <p>{entry.settled ? 'Fully settled' : 'Unsettled: members cannot be marked present.'}</p>
         {entry.members.map(member => <div className="field" key={member.user}>
-          <label htmlFor={'attendee-' + member.user}>{member.name}{member.user === entry.captain ? ' (Captain)' : ''}</label>
+          <Label htmlFor={'attendee-' + member.user}>{member.name}{member.user === entry.captain ? ' (Captain)' : ''}</Label>
           <select id={'attendee-' + member.user} value={member.decision ?? ''} disabled={final || action.busy}
             onChange={event => save('record', { member: member.user, decision: event.target.value })}>
             <option value="" disabled>Not recorded</option>

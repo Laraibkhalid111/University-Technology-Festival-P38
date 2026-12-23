@@ -1,9 +1,12 @@
+import { CardGlow } from './GlowingEffect.jsx'
+
 const ROLES = ['Participant', 'Organizer', 'Judge', 'Administrator']
 
 // Account totals by role, counted by the server from stored accounts.
 function AccountTotals({ accounts }) {
   return (
-    <section className="card" aria-labelledby="accounts-heading">
+    <section className="card card--glow" aria-labelledby="accounts-heading">
+      <CardGlow />
       <h2 id="accounts-heading" className="card__title">Accounts by role</h2>
       <dl className="stats">
         {ROLES.map((role) => (

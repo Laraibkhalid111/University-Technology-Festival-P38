@@ -1,9 +1,10 @@
-/* University Technology Festival · Ink, Parchment & Ember. Specification: DESIGN.md (project root). */
+/* University Technology Festival · Stripe-style restyle requested by the owner (reference: DESIGN-STRIPE.md).
+   Token names are unchanged from DESIGN.md; values are Stripe-derived and pass the AA checks in tests/design.test.js. */
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
-  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+  --font-display: 'Inter Variable', 'SF Pro Display', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'SF Pro Display', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 
   --text-xs: 0.78rem;
@@ -14,33 +15,33 @@
   --text-2xl: clamp(2.5rem, 5.5vw, 3.75rem);
   --text-hero: clamp(2.75rem, 7.5vw, 5.25rem);
 
-  --ink: #151412;
-  --ink-raised: #24221F;
-  --ink-line: #3A3632;
-  --ink-soft: #D9CEBC;
-  --ink-muted: #A89D8C;
-  --page: #F3EBDD;
-  --surface: #FFFCF6;
-  --surface-sunken: #F8F2E7;
-  --border: #DCD1C0;
-  --border-strong: #8C8070;
-  --text: #25221E;
-  --muted: #6B6157;
-  --accent: #B54A25;
-  --accent-hover: #9C3D1C;
-  --accent-text: #9C3D1C;
-  --accent-bright: #D97745;
-  --accent-soft: #F7E4D8;
-  --danger: #A3262A;
-  --danger-soft: #FBE8E5;
-  --success: #2C6A3F;
-  --success-soft: #E3EEDC;
-  --warning: #80560A;
-  --warning-soft: #F6E8C8;
-  --neutral: #5A5248;
-  --neutral-soft: #ECE4D7;
-  --draft: #8E3A1B;
-  --draft-soft: #F6E1D5;
+  --ink: #0A2540;
+  --ink-raised: #163556;
+  --ink-line: #2B4A6E;
+  --ink-soft: #C9D6E3;
+  --ink-muted: #9FB3C8;
+  --page: #F6F9FC;
+  --surface: #FFFFFF;
+  --surface-sunken: #F1F5F9;
+  --border: #E3E8EE;
+  --border-strong: #8590A2;
+  --text: #061B31;
+  --muted: #50617A;
+  --accent: #533AFD;
+  --accent-hover: #4330E0;
+  --accent-text: #4B32F0;
+  --accent-bright: #A5A2FF;
+  --accent-soft: #EEEBFF;
+  --danger: #C0123C;
+  --danger-soft: #FDE8EC;
+  --success: #0E6245;
+  --success-soft: #DDF5EA;
+  --warning: #8A4B00;
+  --warning-soft: #FCEFD6;
+  --neutral: #4F5B6B;
+  --neutral-soft: #EBEEF2;
+  --draft: #7A3FB8;
+  --draft-soft: #F3EAFD;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -52,17 +53,19 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow: 0 1px 2px rgb(21 20 18 / 5%), 0 10px 30px -12px rgb(21 20 18 / 14%);
-  --shadow-lift: 0 2px 4px rgb(21 20 18 / 6%), 0 18px 40px -16px rgb(21 20 18 / 28%);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  /* Stripe shadows, as extracted from stripe.com. */
+  --shadow: 0 1px 2px rgb(0 0 0 / 3%), 0 4px 24px rgb(0 0 0 / 6%);
+  --shadow-lift: 0 30px 45px -30px rgb(50 50 93 / 25%), 0 18px 36px -18px rgb(0 0 0 / 10%);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --content: 1180px;
   --form: 480px;
   --main-top: var(--space-7);
   --focus-ring: 3px solid var(--accent);
+  --accent-line: #B9B9F9;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
@@ -726,7 +729,7 @@ code,
 .button--primary:hover {
   background: var(--ink-raised);
   color: var(--surface);
-  box-shadow: 0 6px 18px -8px rgb(21 20 18 / 55%);
+  box-shadow: 0 6px 18px -8px rgb(10 37 64 / 45%);
 }
 
 .button--accent {
@@ -737,7 +740,7 @@ code,
 .button--accent:hover {
   background: var(--accent-hover);
   color: var(--surface);
-  box-shadow: 0 8px 22px -10px rgb(181 74 37 / 70%);
+  box-shadow: 0 8px 22px -10px rgb(83 58 253 / 55%);
 }
 
 .button--secondary {
@@ -873,7 +876,7 @@ code,
 .field [aria-invalid='true'] {
   border-color: var(--danger);
   box-shadow: 0 0 0 1px var(--danger);
-  background: #FFF8F6;
+  background: #FFF7F8;
 }
 
 /* Fields that cannot change right now: visibly fixed, still readable and focusable. */
@@ -1650,7 +1653,7 @@ code,
   height: 140px;
   border: 1px solid var(--ink-line);
   border-radius: 50%;
-  box-shadow: 0 0 0 22px rgb(217 119 69 / 6%), 0 0 0 44px rgb(217 119 69 / 3%);
+  box-shadow: 0 0 0 22px rgb(165 162 255 / 6%), 0 0 0 44px rgb(165 162 255 / 3%);
   pointer-events: none;
 }
 
@@ -2065,7 +2068,7 @@ code,
   height: 320px;
   border: 1px solid var(--ink-line);
   border-radius: 50%;
-  box-shadow: 0 0 0 40px rgb(217 119 69 / 5%), 0 0 0 80px rgb(217 119 69 / 3%);
+  box-shadow: 0 0 0 40px rgb(165 162 255 / 5%), 0 0 0 80px rgb(165 162 255 / 3%);
 }
 
 .auth__brand {
@@ -2122,6 +2125,273 @@ code,
   .auth > .card {
     padding: var(--space-5);
   }
+}
+
+/* ── Stripe-style layer ─────────────────────────────────────────────────── */
+/* Stripe's look: a white, blurred sticky header, white heading bands with hairline rules,
+   indigo actions with small radii and a navy panel for the festival clock. These rules
+   override the ink bands above; wording and markup are unchanged. */
+#root {
+  overflow-x: clip;
+}
+
+h1 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Header */
+.site-header {
+  background: rgb(255 255 255 / 88%);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.wordmark,
+.wordmark:hover {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.wordmark em {
+  color: var(--accent-text);
+}
+
+.wordmark__tag {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.site-nav a,
+.site-nav button {
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.site-nav a::after {
+  background: var(--accent);
+}
+
+.site-nav a:hover,
+.site-nav button:hover {
+  color: var(--ink);
+  background: var(--surface-sunken);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--accent-text);
+}
+
+.site-nav .nav-signout {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.site-nav .nav-signout:hover {
+  border-color: var(--accent);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--accent);
+}
+
+.menu-toggle {
+  border-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+@media (max-width: 1199.98px) {
+  .site-nav ul {
+    border-top-color: var(--border);
+  }
+}
+
+/* Heading bands: white, edge to edge, with a hairline under them. */
+.band,
+.site-main > section > .page-header,
+.site-main > .page-header {
+  background: var(--surface);
+  border-image: linear-gradient(to bottom, var(--surface) calc(100% - 1px), var(--border) 0) fill 0 / 0 / 0 100vmax;
+}
+
+.page-header {
+  color: var(--muted);
+}
+
+.page-header h1 {
+  color: var(--ink);
+}
+
+.page-header .eyebrow {
+  color: var(--accent-text);
+}
+
+.page-header .lead {
+  color: var(--muted);
+}
+
+.page-header__title {
+  color: var(--text);
+}
+
+.breadcrumb li + li::before {
+  color: var(--border-strong);
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--ink);
+}
+
+.breadcrumb [aria-current='page'] {
+  color: var(--accent-text);
+}
+
+.band :focus-visible,
+.page-header :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Buttons: indigo primary, white secondary with an indigo hairline, 6px radius. */
+.button {
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+.button--primary,
+.button--accent {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.button--primary:hover,
+.button--accent:hover {
+  background: var(--accent-hover);
+  color: var(--surface);
+  box-shadow: 0 8px 22px -10px rgb(83 58 253 / 55%);
+}
+
+.button--secondary,
+.button--light {
+  background: var(--surface);
+  border-color: var(--accent-line);
+  color: var(--accent-text);
+}
+
+.button--secondary:hover,
+.button--light:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.band .button--quiet,
+.page-header .button--quiet {
+  color: var(--accent-text);
+}
+
+.band .button--quiet:hover,
+.page-header .button--quiet:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+/* Home hero: the Aceternity Aurora Background bleeds to the window edges, like Stripe's
+   gradient ribbon. The text stays on the left, clear of the colour. */
+.hero {
+  padding: 0;
+  color: var(--muted);
+}
+
+.hero__aurora {
+  margin-inline: calc(50% - 50vw);
+  padding: var(--space-9) calc(50vw - 50%) var(--space-8);
+}
+
+.hero__aurora > .hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  color: var(--accent-text);
+}
+
+.hero__title {
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.hero__title em {
+  color: var(--accent-text);
+  font-style: normal;
+}
+
+.hero__facts span:first-child {
+  color: var(--muted);
+}
+
+.hero__facts strong {
+  color: var(--ink);
+}
+
+.hero__empty {
+  color: var(--muted);
+}
+
+.band .clock,
+.hero .clock {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Event grids: the Aceternity Card Hover Effect slides an indigo tint behind the card. */
+.hover-effect__glow {
+  background: var(--accent-soft);
+}
+
+.event-card:hover,
+.event-card:focus-within {
+  border-color: var(--accent-line);
+}
+
+/* Aceternity Glowing Effect: a pointer-following gradient edge on summary cards. */
+.card--glow {
+  position: relative;
+}
+
+/* Aceternity Input: its pointer glow surrounds the existing field. */
+.ace-input {
+  margin: -2px;
+}
+
+.ace-input input {
+  display: block;
+}
+
+.figure {
+  border-top-width: 1px;
+  border-top-color: var(--border);
+}
+
+.figure dd {
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 /* ── Motion preferences ─────────────────────────────────────────────────── */

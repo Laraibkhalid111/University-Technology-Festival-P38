@@ -7,6 +7,8 @@ import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import { useLoad } from './useLoad.js'
 import { usePhaseTwoAction } from './usePhaseTwoAction.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 export function StatementDetails({ data }) {
   const invoice = data.invoice
@@ -67,8 +69,8 @@ export default function Statement() {
     {data?.canPay && <form className="card form stack" onSubmit={submit}>
       <h2 className="card__title">Simulated payment</h2>
       <p>Submit the full balance of {formatFee(data.balance)}. No real payment is taken.</p>
-      <div className="field"><label htmlFor="payment-reference">Payment reference</label>
-        <input id="payment-reference" name="reference" required /></div>
+      <div className="field"><Label htmlFor="payment-reference">Payment reference</Label>
+        <Input id="payment-reference" name="reference" required /></div>
       <div className="actions"><button className="button button--primary" disabled={action.busy}>Submit payment</button></div>
     </form>}
   </section>

@@ -5,6 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { getErrorMessage, getFieldErrors, submitFestivalSetup } from './api.jsx'
 import FieldError from './FieldError.jsx'
 import { festivalDate, festivalDateTime, requiredText, showServerFieldErrors } from './validation.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const setupSchema = z.object({
   title: requiredText('Festival Title'),
@@ -44,21 +46,21 @@ function FestivalSetupForm({ onSaved, onConflict }) {
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
         <div className="field">
-          <label htmlFor="setup-title">Festival Title</label>
-          <input id="setup-title" type="text" aria-invalid={errors.title ? 'true' : 'false'}
+          <Label htmlFor="setup-title">Festival Title</Label>
+          <Input id="setup-title" type="text" aria-invalid={errors.title ? 'true' : 'false'}
             aria-describedby={describe('title')} {...register('title')} />
           <FieldError id="setup-title-error" error={errors.title} />
         </div>
         <div className="field">
-          <label htmlFor="setup-firstDate">First Date</label>
-          <input id="setup-firstDate" type="date" aria-invalid={errors.firstDate ? 'true' : 'false'}
+          <Label htmlFor="setup-firstDate">First Date</Label>
+          <Input id="setup-firstDate" type="date" aria-invalid={errors.firstDate ? 'true' : 'false'}
             aria-describedby={describe('firstDate', 'setup-firstDate-hint')} {...register('firstDate')} />
           <p id="setup-firstDate-hint" className="field__hint">Day one of three, in Pakistan.</p>
           <FieldError id="setup-firstDate-error" error={errors.firstDate} />
         </div>
         <div className="field">
-          <label htmlFor="setup-initialClock">Initial Festival Clock</label>
-          <input id="setup-initialClock" type="datetime-local" step="60"
+          <Label htmlFor="setup-initialClock">Initial Festival Clock</Label>
+          <Input id="setup-initialClock" type="datetime-local" step="60"
             aria-invalid={errors.initialClock ? 'true' : 'false'}
             aria-describedby={describe('initialClock', 'setup-initialClock-hint')} {...register('initialClock')} />
           <p id="setup-initialClock-hint" className="field__hint">Pakistan time (PKT), to the minute.</p>

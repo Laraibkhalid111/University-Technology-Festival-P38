@@ -7,6 +7,8 @@ import { useLoad } from './useLoad.js'
 import { usePhaseTwoAction } from './usePhaseTwoAction.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const loadPending = () => api.get('/admin/payments')
 const fields = event => Object.fromEntries(new FormData(event.currentTarget))
@@ -72,8 +74,8 @@ export default function FinanceAdmin() {
       {pending.data?.items.length === 0 && <p>No pending payments.</p>}
       {pending.data?.items.map(item => <form className="form stack" key={item._id} onSubmit={event => decision(event, item._id)}>
         <p>{item.reference} · {formatFee(item.amount)} · Entry <code>{item.entry}</code></p>
-        <div className="field"><label htmlFor={'reject-' + item._id}>Rejection reason</label>
-          <input id={'reject-' + item._id} name="reason" /></div>
+        <div className="field"><Label htmlFor={'reject-' + item._id}>Rejection reason</Label>
+          <Input id={'reject-' + item._id} name="reason" /></div>
         <div className="actions">
           <button className={baseButton} value="verify" disabled={action.busy}>Verify</button>
           <button className={baseButton} value="reject" disabled={action.busy}>Reject</button>
@@ -83,28 +85,28 @@ export default function FinanceAdmin() {
     <section className="card stack">
       <h2 className="card__title">Financial history</h2>
       <form className="toolbar" onSubmit={event => { event.preventDefault(); const form = fields(event); search({ [form.mode]: form.value }) }}>
-        <div className="field"><label htmlFor="lookup-method">Search by</label>
+        <div className="field"><Label htmlFor="lookup-method">Search by</Label>
           <select id="lookup-method" name="mode"><option value="entry">Entry ID</option><option value="reference">Payment reference</option></select></div>
-        <div className="field"><label htmlFor="lookup-value">Entry ID or payment reference</label>
-          <input id="lookup-value" name="value" required /></div>
+        <div className="field"><Label htmlFor="lookup-value">Entry ID or payment reference</Label>
+          <Input id="lookup-value" name="value" required /></div>
         <button className={baseButton}>Find statement</button>
       </form>
       {lookupError && <p role="alert">{lookupError}</p>}
       {statement && <StatementDetails data={statement} />}
       {statement?.refundDue > 0 && <form className="form" onSubmit={refund}>
-        <div className="field"><label htmlFor="installment-amount">Refund installment amount</label>
-          <input type="number" min="1" step="1" id="installment-amount" name="amount" required /></div>
+        <div className="field"><Label htmlFor="installment-amount">Refund installment amount</Label>
+          <Input type="number" min="1" step="1" id="installment-amount" name="amount" required /></div>
         <div className="actions"><button className={baseButton} disabled={action.busy}>Record refund</button></div>
       </form>}
     </section>
     <section className="card stack">
       <h2 className="card__title">Financial report</h2>
       <form className="toolbar" onSubmit={event => { event.preventDefault(); setFilters(fields(event)) }}>
-        <div className="field"><label htmlFor="report-organizer">Organizer</label>
+        <div className="field"><Label htmlFor="report-organizer">Organizer</Label>
           <select id="report-organizer" name="organizer"><option value="">All organizers</option>
             {report.data?.organizers.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
           </select></div>
-        <div className="field"><label htmlFor="report-event">Event</label>
+        <div className="field"><Label htmlFor="report-event">Event</Label>
           <select id="report-event" name="event"><option value="">All events</option>
             {report.data?.events.map(e => <option key={e.code} value={e.code}>{e.code} · {e.title}</option>)}
           </select></div>
@@ -122,7 +124,7 @@ export default function FinanceAdmin() {
     <form className="card form stack" onSubmit={cancel}>
       <h2 className="card__title">Cancel a published event</h2>
       <p>Cancellation is permanent. It is only available before attendance opens.</p>
-      <div className="field"><label htmlFor="cancel-code">Event to cancel</label>
+      <div className="field"><Label htmlFor="cancel-code">Event to cancel</Label>
         <select name="code" id="cancel-code" required defaultValue=""><option value="" disabled>Select event</option>
           {report.data?.events.filter(event => event.canCancel).map(e => <option key={e.code} value={e.code}>{e.code} · {e.title}</option>)}
         </select></div>
@@ -131,8 +133,8 @@ export default function FinanceAdmin() {
     <section className="card stack">
       <h2 className="card__title">Audit history</h2>
       <form className="toolbar" onSubmit={event => { event.preventDefault(); setAuditFilters(fields(event)) }}>
-        <div className="field"><label htmlFor="audit-event">Audit event code</label><input name="event" id="audit-event" /></div>
-        <div className="field"><label htmlFor="audit-action">Audit action</label><input name="action" id="audit-action" /></div>
+        <div className="field"><Label htmlFor="audit-event">Audit event code</Label><Input name="event" id="audit-event" /></div>
+        <div className="field"><Label htmlFor="audit-action">Audit action</Label><Input name="action" id="audit-action" /></div>
         <button className={baseButton}>Filter audit</button>
       </form>
       <LoadState loading={audit.loading} error={audit.error} onRetry={audit.reload} />

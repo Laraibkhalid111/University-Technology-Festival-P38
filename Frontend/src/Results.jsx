@@ -5,6 +5,7 @@ import { formatEventTime } from './time.js'
 import { useLoad } from './useLoad.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
+import { Label } from './AceLabel.jsx'
 
 const load = () => api.get('/results')
 
@@ -40,7 +41,7 @@ export default function Results() {
     <Link to="/results">All competition results</Link>
     <LoadState loading={loading} error={error} onRetry={reload} />
     {data && <article className="card stack">
-      <div className="field"><label htmlFor="publication-version">Publication version</label>
+      <div className="field"><Label htmlFor="publication-version">Publication version</Label>
         <select id="publication-version" value={data.version} onChange={e => setParams({ version: e.target.value })}>
           {data.versions.map(item => <option value={item.version} key={item.version}>Version {item.version}</option>)}
         </select>

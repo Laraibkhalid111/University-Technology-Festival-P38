@@ -9,6 +9,7 @@ import SessionTime from './SessionTime.jsx'
 import { formatCapacity, formatFee } from './format.js'
 import { formatEventTime } from './time.js'
 import { useLoad } from './useLoad.js'
+import { CardGlow } from './GlowingEffect.jsx'
 
 const STATE_NOTES = {
   Upcoming: 'Registration has not opened yet at the current festival time.',
@@ -64,7 +65,8 @@ function EventDetails() {
 
       {event && (
         <div className="detail-layout">
-          <article className="card" aria-labelledby="description-heading">
+          <article className="card card--glow" aria-labelledby="description-heading">
+            <CardGlow />
             <h2 id="description-heading" className="card__title">Description</h2>
             <p className="prose">{event.description}</p>
             <p className="card__footer">
@@ -73,7 +75,8 @@ function EventDetails() {
           </article>
 
           <aside className="detail-layout__aside" aria-labelledby="registration-heading">
-            <div className="card">
+            <div className="card card--glow">
+              <CardGlow />
               <h2 id="registration-heading" className="card__title">Registration</h2>
               <dl className="facts">
                 <div><dt>Code</dt><dd className="mono">{event.code}</dd></div>
