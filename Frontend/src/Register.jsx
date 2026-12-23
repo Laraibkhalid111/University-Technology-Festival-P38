@@ -5,6 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors, submitRegister } from './api.jsx'
 import AuthAside from './AuthAside.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { choice, email, password, requiredText, showServerFieldErrors } from './validation.js'
@@ -51,31 +53,31 @@ function Register() {
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
         <div className="field">
-          <label htmlFor="register-name">Name</label>
-          <input id="register-name" type="text" autoComplete="name"
+          <Label htmlFor="register-name">Name</Label>
+          <Input id="register-name" type="text" autoComplete="name"
             aria-invalid={invalid('name')} aria-describedby={describedBy('name')} {...register('name')} />
           <FieldError id="register-name-error" error={errors.name} />
         </div>
         <div className="field">
-          <label htmlFor="register-email">Email</label>
-          <input id="register-email" type="email" autoComplete="email"
+          <Label htmlFor="register-email">Email</Label>
+          <Input id="register-email" type="email" autoComplete="email"
             aria-invalid={invalid('email')} aria-describedby={describedBy('email')} {...register('email')} />
           <FieldError id="register-email-error" error={errors.email} />
         </div>
         <div className="field">
-          <label htmlFor="register-password">Password</label>
-          <input id="register-password" type="password" autoComplete="new-password"
+          <Label htmlFor="register-password">Password</Label>
+          <Input id="register-password" type="password" autoComplete="new-password"
             aria-invalid={invalid('password')} aria-describedby={describedBy('password')} {...register('password')} />
           <FieldError id="register-password-error" error={errors.password} />
         </div>
         <div className="field">
-          <label htmlFor="register-university">University</label>
-          <input id="register-university" type="text" autoComplete="organization"
+          <Label htmlFor="register-university">University</Label>
+          <Input id="register-university" type="text" autoComplete="organization"
             aria-invalid={invalid('university')} aria-describedby={describedBy('university')} {...register('university')} />
           <FieldError id="register-university-error" error={errors.university} />
         </div>
         <div className="field">
-          <label htmlFor="register-division">Academic Division</label>
+          <Label htmlFor="register-division">Academic Division</Label>
           <select id="register-division"
             aria-invalid={invalid('division')} aria-describedby={describedBy('division')} {...register('division')}>
             <option value="">Choose a division</option>

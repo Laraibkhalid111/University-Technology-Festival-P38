@@ -5,6 +5,7 @@ import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import SessionTime from './SessionTime.jsx'
 import StateBadge from './StateBadge.jsx'
+import { Label } from './AceLabel.jsx'
 
 const load = () => api.get('/program')
 
@@ -46,13 +47,13 @@ export default function Program() {
     {data && !data.festival && <p>No festival dates have been configured yet.</p>}
     {!!days.length && <>
       <div className="toolbar">
-        <div className="field"><label htmlFor="program-day">Festival day</label>
+        <div className="field"><Label htmlFor="program-day">Festival day</Label>
           <select id="program-day" value={day} onChange={event => choose('day', event.target.value)}>
             <option value="">All days</option>
             {days.map(date => <option key={date}>{date}</option>)}
           </select>
         </div>
-        <div className="field"><label htmlFor="program-venue">Venue</label>
+        <div className="field"><Label htmlFor="program-venue">Venue</Label>
           <select id="program-venue" value={venue} onChange={event => choose('venue', event.target.value)}>
             <option value="">All venues</option>
             {venues.map(item => <option value={item.code} key={item.code}>{item.name} ({item.code})</option>)}

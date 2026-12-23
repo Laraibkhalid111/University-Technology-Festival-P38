@@ -1,13 +1,14 @@
 # University Technology Festival · Design system
 
-**Direction: Ink, Parchment & Ember.** A premium, editorial identity for a university technology festival:
-- Bold black bands open every page.
-- Warm beige surfaces carry the content.
-- A restrained burnt-orange accent marks actions, codes and the active state.
+**Direction: Stripe-style, built with Aceternity UI.** A clean financial-product look for a university technology festival:
+- White surfaces with hairline rules carry the content.
+- Navy panels hold the festival clock and the sign-in brand.
+- One indigo accent marks actions, links and the active state.
+- A soft indigo, violet and pink aurora opens the Home page.
 
-Premium comes from sharp serif display type, generous space and very few colours. There are no gradients used as decoration, no stock imagery and no visual effects without a purpose.
+Premium comes from a tight sans-serif, generous space, quiet shadows and very few colours. Motion is decorative only and always optional.
 
-The owner approved this palette on 2026-12-17; it replaces the earlier *Midnight & Aurora* direction. The owner may edit this file at any time, and every later change follows it.
+The owner chose this direction on 2026-12-23. It replaces *Ink, Parchment & Ember* (approved 2026-12-17). The extracted Stripe reference, with its evidence, is in `DESIGN-STRIPE.md`. The owner may edit this file at any time, and every later change follows it.
 
 The tokens are implemented in `Frontend/src/styles.css`. If this file and the CSS disagree, this file wins and the CSS is fixed.
 
@@ -20,39 +21,43 @@ The tokens are implemented in `Frontend/src/styles.css`. If this file and the CS
 2. **Event codes, times and fees** always use the monospace font, so A10 and A2 are easy to tell apart.
 3. **Contrast:** every text and background pair meets WCAG AA, which is 4.5:1 for normal text and 3:1 for large text and UI outlines. `Frontend/tests/design.test.js` reads the tokens from the CSS and checks every pair the components use.
 4. **Every action works by keyboard, by touch and at 320 px wide.** Touch targets are at least 44 × 44 px.
-5. **Assets:** the identity uses no logos, images or third-party UI kits. The brand is a typographic wordmark: *University Technology* in serif with *Festival* in ember italic, plus a monospace `P38` tag. The tag is hidden below 480 px.
-6. **Motion:** purposeful and short. Every animation and transition is removed under `prefers-reduced-motion: reduce`.
+5. **Components and assets:**
+   - Interactive and decorative components come only from **Aceternity UI**. They are ported to JavaScript in the flat `Frontend/src` folder and keep a note of every change from the original.
+   - No other UI kit, logo, stock image or Stripe asset is used.
+   - The brand is a typographic wordmark: *University Technology* with *Festival* in indigo italic, plus a monospace `P38` tag. The tag is hidden below 480 px.
+6. **Motion:** purposeful and short. Every CSS animation and transition is removed under `prefers-reduced-motion: reduce`. Motion-driven components follow the same setting, through `reducedMotion="user"` or by switching themselves off.
 
 ## Colour
 
-The proposed palette was adopted. Two values were adjusted to keep AA contrast:
-- **Muted text:** `#71675C` became `#6B6157`, so it stays readable on sunken surfaces.
-- **Accent as text:** `#B54A25` reaches only 4.47:1 on the beige page. Text in the accent colour uses `--accent-text` instead.
+The token names are unchanged from the previous design, so every component keeps its meaning. The values are Stripe-derived:
+- **Primary:** `#533AFD`, text `#061B31` and the shadows come from stripe.com.
+- **Navy:** `#0A2540` is Stripe's familiar dark navy.
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#151412` | Header, page-heading bands, primary buttons, clock panel |
-| `--ink-raised` | `#24221F` | Raised panels on ink, hover on ink |
-| `--ink-line` | `#3A3632` | Hairlines and outlines on ink |
-| `--ink-soft` | `#D9CEBC` | Body text and navigation on ink |
-| `--ink-muted` | `#A89D8C` | Secondary text on ink |
-| `--page` | `#F3EBDD` | Warm beige page background |
-| `--surface` | `#FFFCF6` | Cards, inputs, tables; text on ink and accent |
-| `--surface-sunken` | `#F8F2E7` | Table headers, stat tiles, read-only fields |
-| `--border` | `#DCD1C0` | Card, table and divider borders |
-| `--border-strong` | `#8C8070` | Input borders (3:1 or more on surface and page) |
-| `--text` | `#25221E` | Body text |
-| `--muted` | `#6B6157` | Hints and secondary text |
-| `--accent` | `#B54A25` | Burnt orange: accent buttons, focus ring, active marks, progress |
-| `--accent-hover` | `#9C3D1C` | Accent button hover |
-| `--accent-text` | `#9C3D1C` | Links, eyebrows and codes on light surfaces |
-| `--accent-bright` | `#D97745` | Secondary orange: accent text and focus ring on ink |
-| `--accent-soft` | `#F7E4D8` | Accent tint (selected row, info banner) |
-| `--danger` / `--danger-soft` | `#A3262A` / `#FBE8E5` | Errors, rejected actions |
-| `--success` / `--success-soft` | `#2C6A3F` / `#E3EEDC` | Saved, created, **Open** |
-| `--warning` / `--warning-soft` | `#80560A` / `#F6E8C8` | **Upcoming** |
-| `--neutral` / `--neutral-soft` | `#5A5248` / `#ECE4D7` | **Closed** |
-| `--draft` / `--draft-soft` | `#8E3A1B` / `#F6E1D5` | **Draft** |
+| `--ink` | `#0A2540` | Navy: clock panel, sign-in aside, Total statistic |
+| `--ink-raised` | `#163556` | Raised panels on navy |
+| `--ink-line` | `#2B4A6E` | Hairlines and outlines on navy |
+| `--ink-soft` | `#C9D6E3` | Body text on navy |
+| `--ink-muted` | `#9FB3C8` | Secondary text on navy |
+| `--page` | `#F6F9FC` | Page background (Stripe's pale grey) |
+| `--surface` | `#FFFFFF` | Header, heading bands, cards, inputs, tables; text on navy and indigo |
+| `--surface-sunken` | `#F1F5F9` | Table headers, stat tiles, read-only fields, navigation hover |
+| `--border` | `#E3E8EE` | Hairlines: header, bands, cards, tables |
+| `--border-strong` | `#8590A2` | Input borders (3:1 or more on surface and page) |
+| `--text` | `#061B31` | Body text |
+| `--muted` | `#50617A` | Leads, hints and secondary text |
+| `--accent` | `#533AFD` | Indigo: primary buttons, focus ring, active marks |
+| `--accent-hover` | `#4330E0` | Primary button hover |
+| `--accent-text` | `#4B32F0` | Links, eyebrows, active navigation and secondary-button text |
+| `--accent-bright` | `#A5A2FF` | Accent text and focus ring on navy |
+| `--accent-soft` | `#EEEBFF` | Indigo tint: hover highlight, selected row, info banner |
+| `--accent-line` | `#B9B9F9` | Secondary-button outline, event-card hover border (decorative; the label identifies the control) |
+| `--danger` / `--danger-soft` | `#C0123C` / `#FDE8EC` | Errors, rejected actions |
+| `--success` / `--success-soft` | `#0E6245` / `#DDF5EA` | Saved, created, **Open** |
+| `--warning` / `--warning-soft` | `#8A4B00` / `#FCEFD6` | **Upcoming** |
+| `--neutral` / `--neutral-soft` | `#4F5B6B` / `#EBEEF2` | **Closed** |
+| `--draft` / `--draft-soft` | `#7A3FB8` / `#F3EAFD` | **Draft** |
 
 **State badges** are pill-shaped, in uppercase monospace, with a leading dot. The badge always shows the state's word, so colour is never the only signal:
 - **Open:** the dot pulses gently.
@@ -60,15 +65,18 @@ The proposed palette was adopted. Two values were adjusted to keep AA contrast:
 
 ## Typography
 
-Fonts are self-hosted from npm under the SIL Open Font License. They make no CDN requests and use `font-display: swap`.
+Fonts are self-hosted from npm under the SIL Open Font License. They make no CDN requests.
 
 | Token | Font | Used for |
 |---|---|---|
-| `--font-display` | Instrument Serif, then Georgia, serif | h1, hero title, wordmark, section titles, card titles, statistics |
-| `--font-sans` | Geist Variable, then system UI fonts | Interface and body text, h2–h3 |
+| `--font-display` | Inter Variable, then SF Pro Display, system UI | h1, hero title, wordmark, section and card titles, statistics |
+| `--font-sans` | Inter Variable, then SF Pro Display, system UI | Interface and body text |
 | `--font-mono` | Geist Mono Variable, then ui-monospace | Codes, times, fees, eyebrows, table headers, badges |
 
-The base size is 16 px. Line height is 1.6 for body text and 1.12 for headings.
+Stripe's own typeface, Söhne, is proprietary. Inter is the open substitute.
+
+- **Headings:** h1 and the hero title use weight 500 with tight tracking (−0.025em, and −0.035em for the hero).
+- **Line height:** the base size is 16 px, with 1.6 for body text and 1.12 for headings.
 
 | Token | Size | Use |
 |---|---|---|
@@ -77,75 +85,103 @@ The base size is 16 px. Line height is 1.6 for body text and 1.12 for headings.
 | `--text-md` | 1rem | Body, inputs, buttons |
 | `--text-lg` | 1.25rem | h3, card titles |
 | `--text-xl` | 1.5rem | h2 |
-| `--text-2xl` | clamp(2.5rem, 5.5vw, 3.75rem) | h1 (Instrument Serif 400) |
+| `--text-2xl` | clamp(2.5rem, 5.5vw, 3.75rem) | h1 |
 | `--text-hero` | clamp(2.75rem, 7.5vw, 5.25rem) | Home festival title |
 
 ## Space, shape and depth
 
 - **Spacing:** a 4 px scale, `--space-1` to `--space-9`: 4, 8, 12, 16, 24, 32, 48, 64 and 96 px.
 - **Radii:**
-  - `--radius-sm` is 6 px.
-  - `--radius-md` is 10 px, for inputs and tiles.
-  - `--radius-lg` is 16 px, for cards.
-  - Buttons and badges are pills.
-- **Shadows:**
-  - `--shadow` is a soft, warm shadow for cards.
-  - `--shadow-lift` is used on hover and for the authentication panel.
+  - `--radius-sm` is 4 px, for navigation items.
+  - `--radius-md` is 6 px, for buttons, inputs and tiles.
+  - `--radius-lg` is 8 px, for cards.
+  - Badges stay pills.
+- **Shadows** (Stripe's, as extracted):
+  - `--shadow` is `0 1px 2px rgb(0 0 0 / 3%), 0 4px 24px rgb(0 0 0 / 6%)`, for cards.
+  - `--shadow-lift` is `0 30px 45px -30px rgb(50 50 93 / 25%), 0 18px 36px -18px rgb(0 0 0 / 10%)`, for hover, the clock and the authentication panel.
 - **Widths:**
   - Content is at most 1180 px (`--content`).
   - Form cards are at most 480 px.
   - Text is at most 68 characters per line.
 - **Breakpoints:**
-  - **900 px:** navigation folds into the Menu button, event tables become stacked cards, and the hero and detail layouts become one column.
+  - **1200 px:** navigation folds into the Menu button.
+  - **900 px:** event tables become stacked cards, and the hero and detail layouts become one column.
   - **720 px:** card padding tightens and definition lists stack.
   - **480 px:** the wordmark tag is hidden and the Home figures sit in two columns.
 
 ## Layout patterns
 
-- **Page-heading band:** every view starts with a full-width ink band holding:
-  - an eyebrow in the ember colour;
-  - the exact P38 heading in the display serif;
-  - an optional lead.
+- **Header:**
+  - A sticky white bar at 88% opacity with a background blur and a hairline below.
+  - The wordmark is on the left and the navigation on the right.
+- **Page-heading band:** every view starts with a full-width white band holding:
+  - an indigo monospace eyebrow;
+  - the exact P38 heading;
+  - an optional muted lead.
 
-  The band reaches the edges through `border-image`, so it never causes sideways scrolling. Inside cards (Sign In, Register, Access denied) the heading is plain.
+  A hairline closes the band. It reaches the edges through `border-image`, so it never causes sideways scrolling. Inside cards (Sign In, Register, Access denied) the heading is plain.
 - **Home:**
-  - **Ink hero:** the h1 *Home* is set as a small label, the festival title as the hero, then dates and Profile ID, Browse Events (accent), Register and Sign In, and the festival clock panel.
-  - **Figures row:** published total and the three days.
-  - **Next registration deadlines:** up to three event cards.
+  - **Hero:** the Aceternity Aurora Background bleeds to the window edges. The h1 *Home* is set as a small indigo label, then the festival title, the dates and Profile ID, the actions and the navy festival clock.
+  - **Figures row:** the published total and the three days, above hairlines.
+  - **Next registration deadlines:** up to three event cards with the Aceternity Card Hover Effect.
 - **Events:**
   - A filter card holds Search, Format, State, Sort and Clear Filters.
-  - The result bar shows the count in display serif and the page number.
-  - A responsive grid of event cards, with Previous and Next pagination.
+  - The result bar shows the count and the page number.
+  - A responsive grid of event cards with the Card Hover Effect, and Previous and Next pagination.
 - **Event Details:**
   - A breadcrumb in the band, the title and a state badge.
-  - A two-column layout: the description card, plus a sticky Registration card listing every field and a registration-window bar driven by the stored clock.
-- **Dashboards:** a clock panel, statistic tiles with display-serif numbers and an ink Total tile, cards and tables.
-- **Sign In and Register:** a split panel, with an ink brand aside beside the form card. Below 820 px the aside shrinks to the wordmark.
+  - A two-column layout: the description card, plus a sticky Registration card. Both have the Aceternity Glowing Effect.
+- **Dashboards:**
+  - A navy clock panel, then summary cards with the Glowing Effect: festival, accounts by role, event totals and personal details.
+  - Statistic tiles, tables and forms.
+- **Sign In and Register:** a split panel, with a navy brand aside beside the form card. Below 820 px the aside shrinks to the wordmark.
+
+## Aceternity UI components
+
+The sources come from the registry at `ui.aceternity.com/registry/<name>.json`. Each file's header lists its changes.
+
+| Component | File | Used in | Notes |
+|---|---|---|---|
+| Aurora Background | `AuroraBackground.jsx` | Home hero | Indigo, violet and pink stops. Uses a `<div>`, because the layout already has `<main>`. Its CSS animation stops under reduced motion. |
+| Card Hover Effect | `HoverEffect.jsx` | Events grid, Home deadlines | Renders any item; the `EventCard` link is unchanged. Keyboard focus shows the highlight. Uses LazyMotion and `reducedMotion="user"`. |
+| Glowing Effect | `GlowingEffect.jsx` (`CardGlow`) | Summary cards with `.card--glow` | A conic gradient edge follows the pointer. It ignores the pointer, is hidden from assistive technology, and switches off under reduced motion. |
+| Input | `AceInput.jsx` | Every text-like field (text, email, password, search, number, date, time) | A pointer glow around the field. The field keeps the `.field input` border, focus ring and `aria-invalid` styles. The ref is forwarded, so `register()` works unchanged. |
+| Label | `AceLabel.jsx` | Every field label | Renders a native `<label>`, so `htmlFor` association is unchanged. |
+
+**Support files:**
+- `cn.js`: Aceternity's class helper.
+- `tailwind.css`: Tailwind theme and utilities without preflight, plus the aurora keyframes.
+- `motionFeatures.js`: Motion features, loaded lazily.
+
+**Native controls:** checkboxes, `<select>` and `<textarea>` stay native and styled by `styles.css`, because Aceternity has no equivalents.
 
 ## Components
 
 | Component | Class | Anatomy and states |
 |---|---|---|
 | Skip link | `.skip-link` | First focusable element; visible only on focus; jumps to `#main-content`. |
-| Header | `.site-header` | Sticky ink bar with the wordmark and navigation. |
-| Navigation | `.site-nav` | Links in `--ink-soft`. On hover they turn surface-coloured on `--ink-raised`. The active page (`aria-current="page"`) gets an ember underline that grows in. Sign Out is an outlined pill. |
-| Menu button | `.menu-toggle` | Shown below 900 px. A button with `aria-expanded` and `aria-controls`, labelled "Menu". Its bars become a cross when open, and the menu drops in and closes after navigating. |
-| Card | `.card` | Surface, 1 px border, 16 px radius, soft shadow. |
-| Event card | `.event-card` | Mono code and badge, serif title link (the whole card is clickable), then Format, Entry Fee and Closing Time. On hover or focus it lifts 3 px with an ember border and an arrow appears. |
-| Button | `.button` | Pill, at least 44 px tall. Variants: `--primary` (ink), `--accent` (burnt orange), `--secondary` (outline), `--light` (outline on ink), `--quiet` (text). Press: scale 0.98. Disabled: 55% opacity. |
-| Field | `.field` | Label, control, hint and error. Focus: ember border with a soft ring. Invalid: danger border and tint. Read-only: dashed border on sunken. |
+| Header | `.site-header` | Sticky white blurred bar with a hairline, the wordmark and the navigation. |
+| Navigation | `.site-nav` | Text links in `--text`, hover on `--surface-sunken`. The active page (`aria-current="page"`) is indigo, with an indigo underline that grows in. Sign Out is outlined. |
+| Menu button | `.menu-toggle` | Shown below 1200 px. A button with `aria-expanded` and `aria-controls`, labelled "Menu". Its bars become a cross when open, and the menu drops in and closes after navigating. |
+| Card | `.card` | White, 1 px hairline border, 8 px radius, Stripe shadow. `.card--glow` adds the Glowing Effect. |
+| Event card | `.event-card` | Mono code and badge, the title link (the whole card is clickable), then Format, Entry Fee and Closing Time. On hover or focus it lifts 3 px with an indigo-line border; the Card Hover Effect tints the space behind it. |
+| Button | `.button` | 6 px radius, weight 500, at least 44 px tall. Disabled: 55% opacity. Variants:<br>• `--primary` and `--accent`: indigo, white text, indigo glow on hover.<br>• `--secondary` and `--light`: white with an indigo-line outline and indigo text.<br>• `--quiet`: indigo text, with an indigo tint on hover. |
+| Field | `.field` | Aceternity Label and Input, then the hint and error. Focus: indigo border and ring. Invalid: danger border and tint. Read-only: dashed border on sunken. |
 | Banner | `.banner--error`, `--success`, `--info` | Tinted box with a 4 px left bar; drops in. |
-| Table | `.table-wrap > .table` | Mono uppercase header on sunken; row hover; the selected row is tinted with an ember bar. `.table--stack` becomes cards below 900 px. |
-| Statistic | `.stats > .stat` | Sunken tile with a label or badge and a large serif number. `.stat--total` is ink. |
-| Clock | `.clock` | Ink panel with an ember label, large mono time, serif date and faint concentric rings. |
-| Skeleton | `.skeleton`, `.event-card--skeleton` | Warm shimmer placeholders while results load. |
-| Empty state | `.empty` | Dashed sunken box with a serif title, explanation and optional action. |
-| Loading | `.loading` | Line with a small ember spinner; `role="status"`. |
+| Table | `.table-wrap > .table` | Mono uppercase header on sunken; row hover; the selected row is tinted with an indigo bar. `.table--stack` becomes cards below 900 px. |
+| Statistic | `.stats > .stat` | Sunken tile with a label or badge and a large number. `.stat--total` is navy. |
+| Clock | `.clock` | Navy panel with the lift shadow, an indigo-bright label, a large mono time, the date and faint concentric rings. |
+| Skeleton | `.skeleton`, `.event-card--skeleton` | Shimmer placeholders while results load. |
+| Empty state | `.empty` | Dashed sunken box with a title, an explanation and an optional action. |
+| Loading | `.loading` | Line with a small indigo spinner; `role="status"`. |
 
 ## Motion
 
 | Motion | Where | Timing |
 |---|---|---|
+| Aurora drift | Home hero background | 60 s loop |
+| Hover highlight | Event grids (Card Hover Effect) | 150 ms in, 150 ms out after 200 ms |
+| Pointer glow | Inputs and `.card--glow` cards | Follows the pointer; Glowing Effect eases over 2 s |
 | Rise (fade and 10 px up) | Page header items, cards, statistics, event cards; staggered by 50–60 ms | 520 ms, ease-out |
 | Lift | Event cards and statistic tiles on hover or focus | 180–220 ms |
 | Drop in | Mobile menu, banners, field errors | 200–240 ms |
@@ -153,13 +189,17 @@ The base size is 16 px. Line height is 1.6 for body text and 1.12 for headings.
 | Shimmer | Skeletons | 1.4 s loop |
 | Pulse | Open badge dot | 1.8 s loop |
 
-Under `prefers-reduced-motion: reduce`, every animation and transition is set to none. The design test and the browser check both verify this.
+Under `prefers-reduced-motion: reduce`:
+- Every CSS animation and transition is set to none.
+- The Card Hover Effect follows Motion's `reducedMotion="user"`.
+- The Glowing Effect turns itself off.
 
 ## Accessibility checklist for every view
 
 - One h1 per view with the exact P38 screen name; h2 for sections.
 - Every input has a visible `<label>`. Hints and errors are linked with `aria-describedby`.
 - Errors explain what to fix, and the server's reason is shown as it is.
-- Focus order follows the visual order, and the focus ring is never removed: ember on light, bright ember on ink.
+- Focus order follows the visual order, and the focus ring is never removed: indigo on light, bright indigo on navy.
+- Decorative Aceternity layers are `aria-hidden` and ignore the pointer.
 - Result counts sit inside `aria-live="polite"`.
-- Test at 390, 834 and 1440 px wide, and with the keyboard only.
+- Test at 320, 390, 834 and 1440 px wide, and with the keyboard only.

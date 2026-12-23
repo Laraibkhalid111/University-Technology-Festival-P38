@@ -8,6 +8,8 @@ import LoadState from './LoadState.jsx'
 import SessionTime from './SessionTime.jsx'
 import { useIdempotentWrite } from './useIdempotentWrite.js'
 import { formatFee } from './format.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const active = status => ['Confirmed', 'Waiting'].includes(status)
 const date = minute => <code>{formatEventTime(minute)} PKT</code>
@@ -71,8 +73,8 @@ function Record({ entry, canWithdraw, organizer, run, disabled, position }) {
     {!organizer && <Link to={'/participant/entries/' + entry._id + '/statement'}>Financial statement</Link>}
     {!organizer && entry.team && <Link to={'/participant/entries/' + entry._id + '/results'}>Competition result</Link>}
     {canWithdraw && <form className="form" onSubmit={withdraw}>
-      {organizer && <div className="field"><label htmlFor={reasonId}>Withdrawal reason</label>
-        <input id={reasonId} name="reason" required pattern=".*\S.*" /></div>}
+      {organizer && <div className="field"><Label htmlFor={reasonId}>Withdrawal reason</Label>
+        <Input id={reasonId} name="reason" required pattern=".*\S.*" /></div>}
       <div className="actions"><button className="button button--secondary" disabled={disabled}>Withdraw</button></div>
     </form>}
   </article>

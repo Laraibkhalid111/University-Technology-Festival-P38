@@ -7,6 +7,8 @@ import { getErrorMessage, getFieldErrors, getUsers, submitCreateUser } from './a
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { choice, email, password, requiredText, showServerFieldErrors } from './validation.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const ROLES = ['Participant', 'Organizer', 'Judge', 'Administrator']
 const CREATABLE_ROLES = ['Organizer', 'Judge']
@@ -91,14 +93,14 @@ function Users() {
       <h2 id="find-heading">Find users</h2>
       <form role="search" className="toolbar" onSubmit={(event) => event.preventDefault()}>
         <div className="field">
-          <label htmlFor="users-search">Search</label>
-          <input id="users-search" type="search" value={q}
+          <Label htmlFor="users-search">Search</Label>
+          <Input id="users-search" type="search" value={q}
             aria-describedby="users-search-hint"
             onChange={(event) => updateParam('q', event.target.value)} />
           <p id="users-search-hint" className="field__hint">Name or email</p>
         </div>
         <div className="field">
-          <label htmlFor="users-role">Role</label>
+          <Label htmlFor="users-role">Role</Label>
           <select id="users-role" value={role} onChange={(event) => updateParam('role', event.target.value)}>
             <option value="">All roles</option>
             {ROLES.map((option) => (
@@ -140,25 +142,25 @@ function Users() {
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
         {created && <p role="status" className="banner banner--success">{created}</p>}
         <div className="field">
-          <label htmlFor="create-name">Name</label>
-          <input id="create-name" type="text" autoComplete="off"
+          <Label htmlFor="create-name">Name</Label>
+          <Input id="create-name" type="text" autoComplete="off"
             aria-invalid={invalid('name')} aria-describedby={describedBy('name')} {...register('name')} />
           <FieldError id="create-name-error" error={errors.name} />
         </div>
         <div className="field">
-          <label htmlFor="create-email">Email</label>
-          <input id="create-email" type="email" autoComplete="off"
+          <Label htmlFor="create-email">Email</Label>
+          <Input id="create-email" type="email" autoComplete="off"
             aria-invalid={invalid('email')} aria-describedby={describedBy('email')} {...register('email')} />
           <FieldError id="create-email-error" error={errors.email} />
         </div>
         <div className="field">
-          <label htmlFor="create-password">Password</label>
-          <input id="create-password" type="password" autoComplete="new-password"
+          <Label htmlFor="create-password">Password</Label>
+          <Input id="create-password" type="password" autoComplete="new-password"
             aria-invalid={invalid('password')} aria-describedby={describedBy('password')} {...register('password')} />
           <FieldError id="create-password-error" error={errors.password} />
         </div>
         <div className="field">
-          <label htmlFor="create-role">Role</label>
+          <Label htmlFor="create-role">Role</Label>
           <select id="create-role"
             aria-invalid={invalid('role')} aria-describedby={describedBy('role')} {...register('role')}>
             <option value="">Choose a role</option>

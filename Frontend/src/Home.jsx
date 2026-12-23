@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
+import { AuroraBackground } from './AuroraBackground.jsx'
 import { getHome } from './api.jsx'
 import { useAuth } from './AuthContext.jsx'
 import EmptyState from './EmptyState.jsx'
 import EventCard, { EventCardSkeletons } from './EventCard.jsx'
 import FestivalClock from './FestivalClock.jsx'
+import { HoverEffect } from './HoverEffect.jsx'
 import LoadState from './LoadState.jsx'
 import { formatDay, formatDayRange } from './time.js'
 import { useLoad } from './useLoad.js'
@@ -20,6 +22,7 @@ function Home() {
   return (
     <section aria-labelledby="page-heading">
       <header className="hero band">
+        <AuroraBackground className="hero__aurora">
         <div className="hero__grid">
           <div className="hero__content">
             <h1 id="page-heading">Home</h1>
@@ -45,6 +48,7 @@ function Home() {
           </div>
           {festival && <FestivalClock festival={festival} />}
         </div>
+        </AuroraBackground>
       </header>
 
       <LoadState loading={false} error={error} onRetry={reload} />
@@ -79,11 +83,8 @@ function Home() {
           </EmptyState>
         )}
         {data && data.deadlines.length > 0 && (
-          <ol className="event-grid deadline-list">
-            {data.deadlines.map((event) => (
-              <li key={event.code}><EventCard event={event} /></li>
-            ))}
-          </ol>
+          <HoverEffect as="ol" className="event-grid deadline-list" items={data.deadlines}
+            getKey={(event) => event.code} renderItem={(event) => <EventCard event={event} />} />
         )}
       </section>
 

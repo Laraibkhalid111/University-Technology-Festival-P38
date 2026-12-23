@@ -5,6 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { getErrorMessage, getFieldErrors } from './api.jsx'
 import FieldError from './FieldError.jsx'
 import { choice, festivalDateTime, requiredText, showServerFieldErrors, wholeNumber } from './validation.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const FORMATS = ['Workshop', 'Competition']
 const FIELDS = ['code', 'title', 'description', 'format', 'capacity', 'fee', 'openingTime', 'closingTime']
@@ -121,15 +123,15 @@ function EventForm({ mode, event, firstDate, onSubmit, onCancel }) {
       )}
       <div className="fields-row">
         <div className="field">
-          <label htmlFor={id('code')}>Code</label>
-          <input type="text" className="mono" autoComplete="off" spellCheck="false" {...common('code', true)} />
+          <Label htmlFor={id('code')}>Code</Label>
+          <Input type="text" className="mono" autoComplete="off" spellCheck="false" {...common('code', true)} />
           {hint('code', mode === 'create' ? 'Uppercase letters A–Z and digits 0–9. It cannot change later.' : 'The code cannot change.')}
           <FieldError id={`${id('code')}-error`} error={errors.code} />
         </div>
         <div className="field">
-          <label htmlFor={id('format')}>Format</label>
+          <Label htmlFor={id('format')}>Format</Label>
           {locked('format') ? (
-            <input type="text" {...common('format')} />
+            <Input type="text" {...common('format')} />
           ) : (
             <select {...common('format')}>
               <option value="">Choose a format</option>
@@ -140,39 +142,39 @@ function EventForm({ mode, event, firstDate, onSubmit, onCancel }) {
         </div>
       </div>
       <div className="field">
-        <label htmlFor={id('title')}>Title</label>
-        <input type="text" {...common('title')} />
+        <Label htmlFor={id('title')}>Title</Label>
+        <Input type="text" {...common('title')} />
         <FieldError id={`${id('title')}-error`} error={errors.title} />
       </div>
       <div className="field">
-        <label htmlFor={id('description')}>Description</label>
+        <Label htmlFor={id('description')}>Description</Label>
         <textarea rows={4} {...common('description')} />
         <FieldError id={`${id('description')}-error`} error={errors.description} />
       </div>
       <div className="fields-row">
         <div className="field">
-          <label htmlFor={id('capacity')}>Capacity</label>
-          <input type="text" inputMode="numeric" className="mono" {...common('capacity', true)} />
+          <Label htmlFor={id('capacity')}>Capacity</Label>
+          <Input type="text" inputMode="numeric" className="mono" {...common('capacity', true)} />
           {hint('capacity', `Whole entries from 1 to 22 (${unit}).`)}
           <FieldError id={`${id('capacity')}-error`} error={errors.capacity} />
         </div>
         <div className="field">
-          <label htmlFor={id('fee')}>Entry Fee</label>
-          <input type="text" inputMode="numeric" className="mono" {...common('fee', true)} />
+          <Label htmlFor={id('fee')}>Entry Fee</Label>
+          <Input type="text" inputMode="numeric" className="mono" {...common('fee', true)} />
           {hint('fee', 'Whole rupees per entry, PKR 0 to 7,000.')}
           <FieldError id={`${id('fee')}-error`} error={errors.fee} />
         </div>
       </div>
       <div className="fields-row">
         <div className="field">
-          <label htmlFor={id('openingTime')}>Opening Time</label>
-          <input type="datetime-local" step="60" className="mono" {...common('openingTime', true)} />
+          <Label htmlFor={id('openingTime')}>Opening Time</Label>
+          <Input type="datetime-local" step="60" className="mono" {...common('openingTime', true)} />
           {hint('openingTime', 'Pakistan time (PKT), to the minute.')}
           <FieldError id={`${id('openingTime')}-error`} error={errors.openingTime} />
         </div>
         <div className="field">
-          <label htmlFor={id('closingTime')}>Closing Time</label>
-          <input type="datetime-local" step="60" className="mono" {...common('closingTime', true)} />
+          <Label htmlFor={id('closingTime')}>Closing Time</Label>
+          <Input type="datetime-local" step="60" className="mono" {...common('closingTime', true)} />
           {hint('closingTime', firstDate ? `PKT. Must be before 00:00 on ${firstDate}.` : 'Pakistan time (PKT), to the minute.')}
           <FieldError id={`${id('closingTime')}-error`} error={errors.closingTime} />
         </div>

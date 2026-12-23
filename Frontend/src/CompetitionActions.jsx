@@ -6,6 +6,7 @@ import { useLoad } from './useLoad.js'
 import { usePhaseTwoAction } from './usePhaseTwoAction.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
+import { Label } from './AceLabel.jsx'
 
 const criteria = ['Design', 'Execution', 'Impact']
 
@@ -64,12 +65,12 @@ export function MemberResults() {
         <p>{data.appeal.ruling ? data.appeal.ruling.decision + ' · ' + data.appeal.ruling.reasons : 'Awaiting review'}</p>
       </section>}
       {data.canAppeal && <form className="form" onSubmit={submit}>
-        <div className="field"><label htmlFor="appeal-criterion">Criterion</label>
+        <div className="field"><Label htmlFor="appeal-criterion">Criterion</Label>
           <select id="appeal-criterion" name="criterion" required defaultValue=""><option value="" disabled>Select a criterion</option>
             {criteria.map(label => <option key={label} value={label.toLowerCase()}>{label}</option>)}
           </select>
         </div>
-        <div className="field"><label htmlFor="appeal-grounds">Written grounds</label>
+        <div className="field"><Label htmlFor="appeal-grounds">Written grounds</Label>
           <textarea id="appeal-grounds" name="grounds" required />
         </div>
         <div className="actions"><button className="button button--primary" disabled={action.busy}>Submit appeal</button></div>

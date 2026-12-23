@@ -6,6 +6,7 @@ import FestivalClock from './FestivalClock.jsx'
 import LoadState from './LoadState.jsx'
 import PageHeader from './PageHeader.jsx'
 import { useLoad } from './useLoad.js'
+import { CardGlow } from './GlowingEffect.jsx'
 
 // Participant Dashboard: personal details, the stored festival clock and the published
 // events that are Open at that clock, with links to Event Details and My Profile.
@@ -21,7 +22,8 @@ function ParticipantDashboard() {
 
       {data && (
         <div className="dashboard-grid">
-          <section className="card" aria-labelledby="details-heading">
+          <section className="card card--glow" aria-labelledby="details-heading">
+            <CardGlow />
             <h2 id="details-heading" className="card__title">Personal details</h2>
             <dl className="details">
               <dt>Name</dt><dd>{user.name}</dd>

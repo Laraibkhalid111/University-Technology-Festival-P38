@@ -6,6 +6,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors } from './api.jsx'
 import { HOME_BY_ROLE, useAuth } from './AuthContext.jsx'
 import AuthAside from './AuthAside.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { email, password, showServerFieldErrors } from './validation.js'
@@ -49,8 +51,8 @@ function SignIn() {
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {formError && <p role="alert" className="banner banner--error">{formError}</p>}
         <div className="field">
-          <label htmlFor="signin-email">Email</label>
-          <input
+          <Label htmlFor="signin-email">Email</Label>
+          <Input
             id="signin-email"
             type="email"
             autoComplete="email"
@@ -61,8 +63,8 @@ function SignIn() {
           <FieldError id="signin-email-error" error={errors.email} />
         </div>
         <div className="field">
-          <label htmlFor="signin-password">Password</label>
-          <input
+          <Label htmlFor="signin-password">Password</Label>
+          <Input
             id="signin-password"
             type="password"
             autoComplete="current-password"

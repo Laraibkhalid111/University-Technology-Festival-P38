@@ -6,6 +6,8 @@ import { useIdempotentWrite } from './useIdempotentWrite.js'
 import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import SessionTime from './SessionTime.jsx'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 function ScheduleForm({ schedule, save, busy }) {
   const allocation = schedule.allocation
@@ -30,32 +32,32 @@ function ScheduleForm({ schedule, save, busy }) {
       <legend>Session</legend>
       <p>Current allocation: <SessionTime allocation={allocation} /></p>
       <p>The venue must seat at least {schedule.requiredSeats}. Times are Pakistan time.</p>
-      <div className="field"><label htmlFor="schedule-venue">Venue</label>
+      <div className="field"><Label htmlFor="schedule-venue">Venue</Label>
         <select id="schedule-venue" name="venueId" required defaultValue={allocation?.venueId ?? ''}>
           <option value="">Select venue</option>
           {schedule.venues.map(venue => <option key={venue.id} value={venue.id}>{venue.name} ({venue.code}) · {venue.seats} seats</option>)}
         </select>
       </div>
-      <div className="field"><label htmlFor="schedule-day">Festival day</label>
+      <div className="field"><Label htmlFor="schedule-day">Festival day</Label>
         <select id="schedule-day" name="day" required defaultValue={allocation?.day ?? ''}>
           <option value="">Select day</option>
           {schedule.days.map(day => <option key={day}>{day}</option>)}
         </select>
       </div>
-      <div className="field"><label htmlFor="schedule-start">Start time</label>
-        <input id="schedule-start" name="start" type="time" min="09:00" max="18:00" step="1800" required defaultValue={allocation?.start} />
+      <div className="field"><Label htmlFor="schedule-start">Start time</Label>
+        <Input id="schedule-start" name="start" type="time" min="09:00" max="18:00" step="1800" required defaultValue={allocation?.start} />
       </div>
-      <div className="field"><label htmlFor="schedule-end">End time</label>
-        <input id="schedule-end" name="end" type="time" min="09:00" max="18:00" step="1800" required defaultValue={allocation?.end} />
+      <div className="field"><Label htmlFor="schedule-end">End time</Label>
+        <Input id="schedule-end" name="end" type="time" min="09:00" max="18:00" step="1800" required defaultValue={allocation?.end} />
       </div>
     </fieldset>
     {competition && <fieldset className="stack" disabled={busy || schedule.judgesLocked}>
       <legend>Assigned judges</legend>
       <p>{schedule.judgesLocked ? 'Judge assignments are locked after the first submitted evaluation.' : 'Select three distinct judges to schedule a competition.'}</p>
-      {schedule.judges.map(judge => <label key={judge.id}>
+      {schedule.judges.map(judge => <Label key={judge.id}>
         <input type="checkbox" checked={judges.includes(judge.id)} onChange={() => toggleJudge(judge.id)}
           disabled={judges.length === 3 && !judges.includes(judge.id)} /> {judge.name}
-      </label>)}
+      </Label>)}
     </fieldset>}
     <div className="actions">
       <button className="button button--primary" disabled={busy}>{allocation ? 'Save allocation' : 'Allocate event'}</button>

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { getAdminEvent, getAdminEvents, getErrorMessage } from './api.jsx'
 import StateBadge from './StateBadge.jsx'
 import { formatEventTime } from './time.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const STATES = ['Draft', 'Upcoming', 'Open', 'Closed', 'Canceled']
 
@@ -49,13 +51,13 @@ function AdminEvents({ refreshKey }) {
 
       <form role="search" className="toolbar" onSubmit={(event) => event.preventDefault()}>
         <div className="field">
-          <label htmlFor="admin-events-search">Search</label>
-          <input id="admin-events-search" type="search" value={q} aria-describedby="admin-events-search-hint"
+          <Label htmlFor="admin-events-search">Search</Label>
+          <Input id="admin-events-search" type="search" value={q} aria-describedby="admin-events-search-hint"
             onChange={(event) => setQ(event.target.value)} />
           <p id="admin-events-search-hint" className="field__hint">Title or code</p>
         </div>
         <div className="field">
-          <label htmlFor="admin-events-state">State</label>
+          <Label htmlFor="admin-events-state">State</Label>
           <select id="admin-events-state" value={state} onChange={(event) => setState(event.target.value)}>
             <option value="">All states</option>
             {STATES.map((option) => <option key={option} value={option}>{option}</option>)}

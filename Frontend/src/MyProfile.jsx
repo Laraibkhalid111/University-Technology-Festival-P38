@@ -7,6 +7,8 @@ import { useAuth } from './AuthContext.jsx'
 import FieldError from './FieldError.jsx'
 import PageHeader from './PageHeader.jsx'
 import { requiredText, showServerFieldErrors } from './validation.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const profileSchema = z.object({
   name: requiredText('Name'),
@@ -81,15 +83,15 @@ function MyProfile() {
             {formError && <p role="alert" className="banner banner--error">{formError}</p>}
             {saved && <p role="status" className="banner banner--success">{saved}</p>}
             <div className="field">
-              <label htmlFor="profile-name">Name</label>
-              <input id="profile-name" type="text" autoComplete="name"
+              <Label htmlFor="profile-name">Name</Label>
+              <Input id="profile-name" type="text" autoComplete="name"
                 aria-invalid={errors.name ? 'true' : 'false'}
                 aria-describedby={errors.name ? 'profile-name-error' : undefined} {...register('name')} />
               <FieldError id="profile-name-error" error={errors.name} />
             </div>
             <div className="field">
-              <label htmlFor="profile-university">University</label>
-              <input id="profile-university" type="text" autoComplete="organization"
+              <Label htmlFor="profile-university">University</Label>
+              <Input id="profile-university" type="text" autoComplete="organization"
                 aria-invalid={errors.university ? 'true' : 'false'}
                 aria-describedby={errors.university ? 'profile-university-error' : undefined} {...register('university')} />
               <FieldError id="profile-university-error" error={errors.university} />

@@ -5,6 +5,8 @@ import PageHeader from './PageHeader.jsx'
 import LoadState from './LoadState.jsx'
 import { useLoad } from './useLoad.js'
 import { formatEventTime } from './time.js'
+import { Input } from './AceInput.jsx'
+import { Label } from './AceLabel.jsx'
 
 const base = '/participant/teams'
 const load = () => api.get(base)
@@ -53,11 +55,11 @@ export default function Teams() {
       <section className="card">
         <h2 className="card__title">Form a team</h2>
         {available.length ? <form onSubmit={submit('')} className="field">
-          <label htmlFor="competition">Open competition</label>
+          <Label htmlFor="competition">Open competition</Label>
           <select name="code" id="competition">{available.map(e =>
             <option key={e.code} value={e.code}>{e.code} · {e.title}</option>)}</select>
-          <label htmlFor="team-name">Team name</label>
-          <input id="team-name" name="name" required />
+          <Label htmlFor="team-name">Team name</Label>
+          <Input id="team-name" name="name" required />
           <button className="button button--primary" disabled={busy || loading}>Create team</button>
         </form> : <p>{data.open.length ? 'You already belong to a team in every open competition.' : 'No competitions are open.'}</p>}
       </section>
@@ -81,8 +83,8 @@ export default function Teams() {
             {captain && editable && button('Revoke', '/invitations/' + i._id + '/revoke')}
           </div>)}
           {editable && (captain ? <form className="field" onSubmit={submit('/' + t._id + '/invite')}>
-            <label htmlFor={t._id}>Participant email</label>
-            <input required type="email" id={t._id} name="email" />
+            <Label htmlFor={t._id}>Participant email</Label>
+            <Input required type="email" id={t._id} name="email" />
             <button className="button button--primary" disabled={busy || loading}>Invite</button>
           </form> : button('Leave team', '/' + t._id + '/leave'))}
         </article>

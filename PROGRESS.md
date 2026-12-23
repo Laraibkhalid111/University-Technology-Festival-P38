@@ -480,3 +480,74 @@ For the browser runs, `playwright-core` was installed in a temporary folder outs
 ### Additional issue found (not changed)
 
 `README.md` on `origin/main` contains plaintext passwords for every assessment account, and the GitHub repository is **public**. This conflicts with the PDF's "Keep passwords … out of GitHub" and its "private GitHub repository". The owner must decide on the remedy.
+
+## UI restyle: Stripe style with Aceternity UI (2026-12-23, `main`, uncommitted)
+
+The owner asked for a UI-only change in the style of Stripe, using components from Aceternity UI only. No logic, API calls, routes, validation or P38 wording changed.
+
+The reference and the mapping are in `DESIGN-STRIPE.md`. `DESIGN.md` was not edited; the owner decides whether the new direction replaces it.
+
+### Changes
+
+- **Tokens:** Stripe-derived values in `Frontend/src/styles.css` `:root`, using the same token names. Inter replaces Bricolage and Outfit; Geist Mono is kept.
+- **Stripe layer:** white blurred header, white heading bands, indigo buttons with 6px radii, Stripe shadows.
+- **Aceternity components** (ported to JavaScript, flat `src`):
+  - `AuroraBackground.jsx`: Home hero.
+  - `HoverEffect.jsx`: Events and Home event grids.
+  - `AceInput.jsx` and `AceLabel.jsx`: Sign In and Register.
+  - Support code: `cn.js`, `tailwind.css` (no preflight) and `motionFeatures.js` (Motion loaded lazily).
+- **New dependencies:** `tailwindcss`, `@tailwindcss/vite`, `motion`, `clsx`, `tailwind-merge`, `@radix-ui/react-label`, `@fontsource-variable/inter`.
+
+### Checks run
+
+| Check | Result |
+|---|---|
+| `npx vitest run` (Frontend) | Pass: 10 files, 168 tests; design-token AA contrast checks included |
+| `npm run build` (Frontend) | Pass. Entry bundle 449 kB (146 kB gzip), against 393 kB (126 kB) before. Motion features are in a separate lazy chunk of 123 kB (43 kB gzip). |
+| Headless Chrome screenshots of `vite preview` (no API running) | Home, Sign In and Events at 1440 px. Home, Register and Events in 360 px and 320 px iframes; no sideways scroll at 360 px. |
+
+### Not run
+
+- Backend tests: no backend change.
+- Browser flows against a database.
+- Live site: nothing deployed or pushed.
+
+## UI restyle phase 2: all views, DESIGN.md, cleanup (2026-12-23, `main`, uncommitted)
+
+The owner approved all three follow-ups. As in phase 1, no logic, API calls, routes, validation or P38 wording changed.
+
+### Changes
+
+- **`DESIGN.md`:** rewritten for the Stripe + Aceternity direction.
+  - Token names are kept; values, typography, shapes, layouts, components and motion are updated.
+  - Rule 5 now allows Aceternity UI components only.
+  - `DESIGN-STRIPE.md` keeps the extraction evidence.
+- **Aceternity Input and Label everywhere:**
+  - 39 text-like inputs (text, email, password, search, number, date, datetime-local, time) and 63 labels across 21 views are converted.
+  - The Schedule judge checkbox, selects and textareas stay native.
+- **Aceternity Glowing Effect** (`GlowingEffect.jsx`, `CardGlow`) on six summary cards (`.card--glow`):
+  - Festival summary, Accounts by role and Event totals.
+  - Participant personal details.
+  - The Event Details Description and Registration cards.
+  - It is `aria-hidden`, ignores the pointer, and switches off under reduced motion.
+- **Input alignment:** `.ace-input` gets a −2px margin so text inputs line up with selects and buttons.
+- **Unused fonts removed:** `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/outfit` are uninstalled.
+- **`Frontend/tests/setup.js`:** `configure({ asyncUtilTimeout: 3000 })`.
+  - **Before the change:** one full run had 7 failures and another had 1. Each was a `findBy*` query timing out at 1 s while lazily loaded views transformed in the parallel run, and the failing files passed when run alone.
+  - **After the change:** 6 of 6 full runs passed.
+
+### Checks run
+
+| Check | Result |
+|---|---|
+| `npx vitest run` (Frontend) | Pass: 10 files, 168 tests, in 6 consecutive full runs after the timeout change |
+| `npm run build` (Frontend) | Pass, no chunk-size warning. Entry 457 kB (148 kB gzip). |
+| Isolated preview (`Backend/scripts/phaseThreePreview.js`, in-memory replica set) with Chrome over DevTools | Signed in through the Sign In form as Administrator, Organizer and Participant.<br>Screenshots: Home, Event Details, Events at 320 px, Admin Dashboard, Users at 1440 and 320 px, Organizer and Participant dashboards.<br>No horizontal overflow on any page.<br>Pointer tests showed the Glowing Effect and the Input glow. |
+
+The preview's throwaway credentials file (in gitignored `Backend/private/`) was deleted after the run.
+
+### Not run
+
+- Backend tests: no backend change.
+- The `tests/browser/*.mjs` flows.
+- Live site: nothing deployed or pushed.
