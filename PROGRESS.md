@@ -668,3 +668,24 @@ The owner asked for a hero like Aceternity's "Lines Gradient Shader". That block
   - `npm run build`: passes, and the built CSS keeps the new rules.
   - Headless Chrome screenshots were taken through the DevTools protocol, with mobile emulation and reduced motion. They show the empty-submit error states on Sign In at 1280 and 320 px, and on Register at 390 px.
 - **Not run:** nothing is committed, pushed or deployed.
+
+### Step 4: Event card
+
+- **Band:**
+  - A faint indigo glow sits in the far corner of the navy band, away from the code text, echoing the clock panel.
+  - The band is at least 48 px tall.
+  - The code is slightly larger and more widely spaced.
+- **Title:**
+  - It is now `--text-xl` at weight 500 with tighter tracking, down from 1.75rem at weight 400.
+  - It turns indigo on hover or focus to show it is the link.
+- **Details:**
+  - Values are weight 500 instead of 600.
+  - The monospace fee and closing time are 0.92rem at weight 500.
+  - The closing-time row leaves room for the hover arrow, so they never overlap.
+- **Press:** a pressed card settles to a 1 px lift.
+- **Skeleton:** loading cards show a pale band where the real card's navy band will be.
+- **Checks:**
+  - `npm test`: 169 of 169 pass.
+  - `npm run build`: passes.
+  - The isolated in-memory preview (`Backend/private/p38-preview.mjs`, with local throwaway accounts and no live database) was checked with Chrome over DevTools. Screenshots show Events at 1280 px before and after, a hovered card, the Closed filter, and the cards at 390 px in mobile emulation.
+- **Not run:** the Upcoming badge was not captured in a screenshot, and the Draft badge only appears on organizer pages. Nothing is committed, pushed or deployed.

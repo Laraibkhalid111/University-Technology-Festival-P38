@@ -2437,6 +2437,76 @@ h3 {
   color: var(--accent-bright);
 }
 
+/* Event card, in detail.
+   Band: a faint indigo glow in the far corner, away from the code, echoes the clock panel. */
+.event-card__top {
+  min-height: 48px;
+  background: radial-gradient(130% 160% at 100% 0%, rgb(83 58 253 / 32%), transparent 58%), var(--ink);
+}
+
+.event-card__code {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+/* Title: medium weight, tighter, and it turns indigo on hover or focus to show it is the link. */
+.event-card__title {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.event-card__title a {
+  transition: color 180ms ease;
+}
+
+.event-card:hover .event-card__title a,
+.event-card:focus-within .event-card__title a {
+  color: var(--accent-text);
+}
+
+/* Details: plain values at body weight; codes, fees and times stay monospace but calmer. */
+.event-card__meta dt {
+  font-size: 0.68rem;
+}
+
+.event-card__meta dd {
+  margin-top: var(--space-1);
+  font-weight: 500;
+}
+
+.event-card__meta dd.mono {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* The closing time leaves room for the hover arrow, so they never overlap. */
+.event-card__meta div:last-child {
+  padding-right: var(--space-6);
+}
+
+.event-card__cta {
+  font-size: 1.1rem;
+}
+
+/* The pressed card settles back down, like the buttons. */
+.event-card:active {
+  transform: translateY(-1px);
+  transition-duration: 80ms;
+}
+
+/* Skeleton: a pale band in the same place as the real card's navy band. */
+.event-card--skeleton::before {
+  content: '';
+  display: block;
+  height: 48px;
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  background: var(--neutral-soft);
+}
+
 /* Aceternity Input: its pointer glow surrounds the existing field. */
 .ace-input {
   margin: -2px;
