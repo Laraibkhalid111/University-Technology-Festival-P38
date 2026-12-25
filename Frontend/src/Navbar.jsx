@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { IconArrowRight, IconCalendarEvent, IconCalendarWeek, IconHome, IconLogin2, IconLogout, IconUserPlus } from '@tabler/icons-react'
 import { useAuth } from './AuthContext.jsx'
 import ParticipantMenu from './ParticipantMenu.jsx'
 import OrganizerMenu from './OrganizerMenu.jsx'
 import AdminMenu from './AdminMenu.jsx'
+import Logo from './Logo.jsx'
+import NavItem from './NavItem.jsx'
 
 const ROLE_MENUS = {
   Participant: ParticipantMenu,
@@ -21,12 +24,35 @@ function Navbar() {
   const [signingOut, setSigningOut] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef(null)
+  const headerRef = useRef(null)
   const RoleMenu = user ? ROLE_MENUS[user.role] : null
 
   // Close the mobile menu after moving to another page, and whenever a menu link is
   // followed (including a link to the page already open).
   useEffect(() => {
     setMenuOpen(false)
+  }, [location.pathname])
+
+  // The header turns navy while a dark section is behind it, so it always belongs to the page.
+  useEffect(() => {
+    let frame = 0
+    function check() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const dark = [...document.querySelectorAll('[data-dark]')].some((section) => {
+          const { top, bottom } = section.getBoundingClientRect()
+          return top <= 40 && bottom > 40
+        })
+        headerRef.current?.toggleAttribute('data-night', dark)
+        headerRef.current?.toggleAttribute('data-scrolled', window.scrollY > 8)
+      })
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', check)
+    }
   }, [location.pathname])
 
   // Escape closes the open menu and returns focus to the Menu button.
@@ -55,9 +81,10 @@ function Navbar() {
   }
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="site-header__inner">
         <Link className="wordmark" to="/">
+          <Logo />
           <span>University Technology <em>Festival</em></span>
           <span className="wordmark__tag">P38</span>
         </Link>
@@ -75,21 +102,21 @@ function Navbar() {
         <nav id="main-navigation" className="site-nav" aria-label="Main" data-open={menuOpen ? 'true' : 'false'}
           onClick={(event) => { if (event.target.closest('a')) setMenuOpen(false) }}>
           <ul>
-            <li><NavLink to="/" end>Home</NavLink></li>
-            <li><NavLink to="/events" end>Events</NavLink></li>
-            <li><NavLink to="/program">Program</NavLink></li>
+            <NavItem to="/" end icon={IconHome}>Home</NavItem>
+            <NavItem to="/events" end icon={IconCalendarEvent}>Events</NavItem>
+            <NavItem to="/program" icon={IconCalendarWeek}>Program</NavItem>
             {RoleMenu && <RoleMenu />}
             {user && (
               <li>
                 <button type="button" className="nav-signout" onClick={handleSignOut} disabled={signingOut}>
-                  Sign Out
+                  <IconLogout size={20} stroke={1.6} aria-hidden="true" />Sign Out
                 </button>
               </li>
             )}
             {!user && status !== 'loading' && (
               <>
-                <li><NavLink to="/sign-in">Sign In</NavLink></li>
-                <li><NavLink to="/register">Register</NavLink></li>
+                <NavItem to="/sign-in" icon={IconLogin2}>Sign In</NavItem>
+                <NavItem to="/register" icon={IconUserPlus} className="nav-cta" after={IconArrowRight}>Register</NavItem>
               </>
             )}
           </ul>

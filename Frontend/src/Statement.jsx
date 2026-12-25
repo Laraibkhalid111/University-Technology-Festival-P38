@@ -64,7 +64,7 @@ export default function Statement() {
     <PageHeader eyebrow="Participant" title="Financial Statement" />
     <div className="actions"><Link className="button button--secondary" to="/participant/entries">Registrations</Link></div>
     <LoadState loading={loading} error={error} onRetry={reload} />
-    {action.message && <p role="alert">{action.message}</p>}
+    {action.message && <p className="banner banner--error" role="alert">{action.message}</p>}
     {data && <StatementDetails data={data} />}
     {data?.canPay && <form className="card form stack" onSubmit={submit}>
       <h2 className="card__title">Simulated payment</h2>

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { IconCalendarTime } from '@tabler/icons-react'
 import { api, getErrorMessage } from './api.jsx'
 import { useLoad } from './useLoad.js'
 import { useIdempotentWrite } from './useIdempotentWrite.js'
@@ -91,7 +92,7 @@ export default function Schedule() {
     }
   }
   return <section className="stack">
-    <PageHeader title={'Schedule ' + code} eyebrow="Organizer" />
+    <PageHeader title={'Schedule ' + code} eyebrow="Organizer" icon={IconCalendarTime} />
     <div className="actions"><Link className="button button--secondary" to="/organizer/events">Manage Events</Link></div>
     <LoadState loading={loading} error={error} onRetry={reload} />
     {result && <div role={result.error ? 'alert' : 'status'} className={'banner banner--' + (result.error ? 'error' : 'success')}>

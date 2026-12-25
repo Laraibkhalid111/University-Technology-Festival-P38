@@ -3,35 +3,35 @@
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
-  --font-display: 'Geist Variable', 'SF Pro Display', system-ui, sans-serif;
-  --font-sans: 'Geist Variable', 'SF Pro Display', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  --font-display: 'Inter Tight Variable', 'Inter Tight Fallback', Arial, system-ui, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight Fallback', Arial, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
 
-  --text-xs: 0.78rem;
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
-  --text-2xl: clamp(2.5rem, 5.5vw, 3.75rem);
-  --text-hero: clamp(2.75rem, 7.5vw, 5.25rem);
+  --text-2xl: clamp(2.75rem, 6.6vw, 5.75rem);
+  --text-hero: clamp(2.35rem, 4.6vw, 4rem);
 
-  --ink: #0A2540;
-  --ink-raised: #163556;
-  --ink-line: #2B4A6E;
-  --ink-soft: #C9D6E3;
-  --ink-muted: #9FB3C8;
-  --page: #F6F9FC;
+  --ink: #0A0D26;
+  --ink-raised: #131735;
+  --ink-line: #2A2F55;
+  --ink-soft: #C6CAE0;
+  --ink-muted: #9298B8;
+  --page: #F7F8FC;
   --surface: #FFFFFF;
-  --surface-sunken: #F1F5F9;
-  --border: #E3E8EE;
-  --border-strong: #8590A2;
-  --text: #061B31;
-  --muted: #50617A;
+  --surface-sunken: #F2F3F9;
+  --border: #E4E6F0;
+  --border-strong: #83889F;
+  --text: #0A0D26;
+  --muted: #5C6279;
   --accent: #533AFD;
   --accent-hover: #4330E0;
   --accent-text: #4B32F0;
   --accent-bright: #A5A2FF;
-  --accent-soft: #EEEBFF;
+  --accent-soft: #EEECFF;
   --danger: #C0123C;
   --danger-soft: #FDE8EC;
   --success: #0E6245;
@@ -53,19 +53,19 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
   /* Stripe shadows, as extracted from stripe.com. */
-  --shadow: 0 1px 2px rgb(0 0 0 / 3%), 0 4px 24px rgb(0 0 0 / 6%);
-  --shadow-lift: 0 30px 45px -30px rgb(50 50 93 / 25%), 0 18px 36px -18px rgb(0 0 0 / 10%);
+  --shadow: 0 1px 2px rgb(20 24 60 / 4%), 0 12px 32px -20px rgb(20 24 60 / 14%);
+  --shadow-lift: 0 2px 4px rgb(20 24 60 / 4%), 0 32px 56px -28px rgb(20 24 60 / 28%);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --content: 1180px;
+  --content: 1248px;
   --form: 480px;
   --main-top: var(--space-7);
   --focus-ring: 3px solid var(--accent);
-  --accent-line: #B9B9F9;
+  --accent-line: #C9C4FF;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
@@ -161,7 +161,6 @@ code,
 .mono {
   font-family: var(--font-mono);
   font-size: 0.95em;
-  font-feature-settings: 'zero' 1, 'tnum' 1;
 }
 
 .visually-hidden {
@@ -1695,7 +1694,7 @@ code,
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--surface);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 
 .clock__zone {
@@ -1771,7 +1770,7 @@ code,
   font-size: 2.6rem;
   font-weight: 400;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 
 .stat--total {
@@ -1814,7 +1813,7 @@ code,
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 
 .figure--date dd {

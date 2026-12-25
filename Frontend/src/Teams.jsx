@@ -64,7 +64,7 @@ export default function Teams() {
         </form> : <p>{data.open.length ? 'You already belong to a team in every open competition.' : 'No competitions are open.'}</p>}
       </section>
       <h2 className="section-title">My teams</h2>
-      {!data.teams.length && <p>You have not joined a team.</p>}
+      {!data.teams.length && <p className="empty">You have not joined a team.</p>}
       {data.teams.map(t => {
         const captain = t.captain === data.actor
         const editable = isOpen(t.code) && t.status === 'Unregistered'
@@ -91,7 +91,7 @@ export default function Teams() {
       })}
       {['received', 'sent'].map(direction => <section className="section" key={direction}>
         <h2 className="section-title">Invitations {direction}</h2>
-        {!data[direction].length && <p>No invitations {direction}.</p>}
+        {!data[direction].length && <p className="empty">No invitations {direction}.</p>}
         {data[direction].map(i => <article className="card" key={i._id}>
           <h3><code>{i.code}</code> · {i.teamName} · {i.outcome}</h3>
           <p>From {i.sender.email} to {i.recipient.email}</p>

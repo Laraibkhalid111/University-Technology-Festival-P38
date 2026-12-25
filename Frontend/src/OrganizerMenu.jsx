@@ -1,10 +1,11 @@
-import { NavLink } from 'react-router-dom'
+import { IconCalendarCog, IconLayoutDashboard } from '@tabler/icons-react'
+import NavItem from './NavItem.jsx'
 
 function OrganizerMenu() {
   return (
     <>
-      <li><NavLink to="/organizer" end>Organizer Dashboard</NavLink></li>
-      <li><NavLink to="/organizer/events" end>Manage Events</NavLink></li>
+      <NavItem to="/organizer" end icon={IconLayoutDashboard}>Organizer Dashboard</NavItem>
+      <NavItem to="/organizer/events" end icon={IconCalendarCog}>Manage Events</NavItem>
     </>
   )
 }

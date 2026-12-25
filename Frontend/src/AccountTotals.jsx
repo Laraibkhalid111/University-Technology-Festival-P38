@@ -1,6 +1,7 @@
+import { IconCalendarCog, IconGavel, IconShieldCog, IconUser } from '@tabler/icons-react'
 import { CardGlow } from './GlowingEffect.jsx'
 
-const ROLES = ['Participant', 'Organizer', 'Judge', 'Administrator']
+const ROLES = { Participant: IconUser, Organizer: IconCalendarCog, Judge: IconGavel, Administrator: IconShieldCog }
 
 // Account totals by role, counted by the server from stored accounts.
 function AccountTotals({ accounts }) {
@@ -9,9 +10,9 @@ function AccountTotals({ accounts }) {
       <CardGlow />
       <h2 id="accounts-heading" className="card__title">Accounts by role</h2>
       <dl className="stats">
-        {ROLES.map((role) => (
+        {Object.entries(ROLES).map(([role, Icon]) => (
           <div className="stat" key={role}>
-            <dt className="stat__label">{role}</dt>
+            <dt className="stat__label"><Icon size={18} stroke={1.6} aria-hidden="true" />{role}</dt>
             <dd className="stat__value">{accounts[role]}</dd>
           </div>
         ))}

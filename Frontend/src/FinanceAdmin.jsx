@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { Fragment, useCallback, useState } from 'react'
 import { api, getErrorMessage } from './api.jsx'
 import { formatFee } from './format.js'
 import { formatEventTime } from './time.js'
@@ -71,7 +71,7 @@ export default function FinanceAdmin() {
     <section className="card stack">
       <h2 className="card__title">Pending payments</h2>
       <LoadState loading={pending.loading} error={pending.error} onRetry={pending.reload} />
-      {pending.data?.items.length === 0 && <p>No pending payments.</p>}
+      {pending.data?.items.length === 0 && <p className="empty">No pending payments.</p>}
       {pending.data?.items.map(item => <form className="form stack" key={item._id} onSubmit={event => decision(event, item._id)}>
         <p>{item.reference} · {formatFee(item.amount)} · Entry <code>{item.entry}</code></p>
         <div className="field"><Label htmlFor={'reject-' + item._id}>Rejection reason</Label>
@@ -91,7 +91,7 @@ export default function FinanceAdmin() {
           <Input id="lookup-value" name="value" required /></div>
         <button className={baseButton}>Find statement</button>
       </form>
-      {lookupError && <p role="alert">{lookupError}</p>}
+      {lookupError && <p className="banner banner--error" role="alert">{lookupError}</p>}
       {statement && <StatementDetails data={statement} />}
       {statement?.refundDue > 0 && <form className="form" onSubmit={refund}>
         <div className="field"><Label htmlFor="installment-amount">Refund installment amount</Label>
@@ -114,7 +114,7 @@ export default function FinanceAdmin() {
       </form>
       <LoadState loading={report.loading} error={report.error} onRetry={report.reload} />
       {report.data && <dl className="details">
-        {Object.entries(report.data.counts).map(([status, count]) => <div key={status}><dt>{status} entries</dt><dd>{count}</dd></div>)}
+        {Object.entries(report.data.counts).map(([status, count]) => <Fragment key={status}><dt>{status} entries</dt><dd>{count}</dd></Fragment>)}
         <dt>Verified receipts</dt><dd>{formatFee(report.data.verifiedReceipts)}</dd>
         <dt>Refunds paid</dt><dd>{formatFee(report.data.refundsPaid)}</dd>
         <dt>Refunds outstanding</dt><dd>{formatFee(report.data.refundsOutstanding)}</dd>

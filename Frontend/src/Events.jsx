@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { IconArrowLeft, IconArrowRight, IconFilterOff, IconSearchOff } from '@tabler/icons-react'
 import { getErrorMessage, getEvents } from './api.jsx'
 import EmptyState from './EmptyState.jsx'
 import EventCard, { EventCardSkeletons } from './EventCard.jsx'
@@ -146,7 +147,7 @@ function Events() {
           </select>
         </div>
         <button type="button" className="button button--secondary" onClick={clearFilters} disabled={!filtered && page === 1 && !search}>
-          Clear Filters
+          <IconFilterOff size={18} stroke={1.75} aria-hidden="true" />Clear Filters
         </button>
       </form>
 
@@ -171,7 +172,7 @@ function Events() {
 
       {data && data.total === 0 && (
         <EmptyState
-          title="No events match"
+          title="No events match" icon={IconSearchOff}
           action={filtered ? <button type="button" className="button button--primary" onClick={clearFilters}>Clear Filters</button> : null}
         >
           {filtered ? 'Try a different title, format or state, or clear the filters to see every published event.' : 'No events have been published yet.'}
@@ -192,11 +193,11 @@ function Events() {
       {data && pages > 1 && (
         <nav className="pagination" aria-label="Pages">
           <button type="button" className="button button--secondary" onClick={() => goTo(shownPage - 1)} disabled={shownPage <= 1 || loading}>
-            <span aria-hidden="true">←</span> Previous
+            <IconArrowLeft size={18} stroke={1.75} aria-hidden="true" />Previous
           </button>
           <p className="pagination__status">{shownPage} / {pages}</p>
           <button type="button" className="button button--secondary" onClick={() => goTo(shownPage + 1)} disabled={shownPage >= pages || loading}>
-            Next <span aria-hidden="true">→</span>
+            Next<IconArrowRight size={18} stroke={1.75} aria-hidden="true" />
           </button>
         </nav>
       )}

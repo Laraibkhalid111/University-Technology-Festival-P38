@@ -21,7 +21,7 @@ function Review({ item, reload }) {
     action.run('put', '/admin/appeals/' + item._id + '/ruling', body, reload)
   }
   return <article className="card stack">
-    <h2>{item.event.title} · {item.current.teamName}</h2>
+    <h2 className="card__title">{item.event.title} · {item.current.teamName}</h2>
     <p>{item.criterion}: {item.grounds}</p>
     {item.ruling ? <p>{item.ruling.decision} · {item.ruling.reasons} · Reviewed version {item.ruling.reviewedVersion}</p> : <>
       <h3>Review version {item.current.version}</h3>
@@ -43,7 +43,7 @@ function Review({ item, reload }) {
           <button className="button button--primary" disabled={action.busy}>Record ruling</button>
           <button className="button button--secondary" type="button" onClick={reload}>Load current ranking</button>
         </div>
-        {action.message && <p role="alert">{action.message}</p>}
+        {action.message && <p className="banner banner--error" role="alert">{action.message}</p>}
       </form>
     </>}
   </article>
@@ -54,7 +54,7 @@ export default function AppealReview() {
   return <section className="stack">
     <PageHeader eyebrow="Administrator" title="Appeal Review" />
     <LoadState loading={loading} error={error} onRetry={reload} />
-    {data?.items.length === 0 && <p>No appeals have been filed.</p>}
+    {data?.items.length === 0 && <p className="empty">No appeals have been filed.</p>}
     {data?.items.map(item => <Review key={item._id + ':' + item.current.version} item={item} reload={reload} />)}
   </section>
 }

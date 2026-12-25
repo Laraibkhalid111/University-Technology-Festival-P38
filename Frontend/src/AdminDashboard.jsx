@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconBuilding, IconReceipt, IconScale, IconUsers } from '@tabler/icons-react'
 import { getAdminDashboard } from './api.jsx'
 import AccountTotals from './AccountTotals.jsx'
 import AdminEvents from './AdminEvents.jsx'
@@ -8,9 +9,16 @@ import FestivalClock from './FestivalClock.jsx'
 import FestivalSettingsForm from './FestivalSettingsForm.jsx'
 import FestivalSetupForm from './FestivalSetupForm.jsx'
 import LoadState from './LoadState.jsx'
-import { Link } from 'react-router-dom'
 import PageHeader from './PageHeader.jsx'
+import QuickLinks from './QuickLinks.jsx'
 import { useLoad } from './useLoad.js'
+
+const LINKS = [
+  { to: '/admin/users', title: 'Users', text: 'Find accounts and add staff', icon: IconUsers },
+  { to: '/admin/venues', title: 'Venues', text: 'Rooms, seats and allocations', icon: IconBuilding },
+  { to: '/admin/finance', title: 'Finance and Cancellation', text: 'Payments, refunds and reports', icon: IconReceipt },
+  { to: '/admin/appeals', title: 'Appeal Review', text: 'Rule on captains’ appeals', icon: IconScale },
+]
 
 // Admin Dashboard: configure the festival and its clock, see account totals by role and
 // festival-wide event totals by state, and inspect every event (read-only).
@@ -27,8 +35,7 @@ function AdminDashboard() {
   return (
     <section aria-labelledby="page-heading">
       <PageHeader eyebrow="Administrator" title="Admin Dashboard" />
-      <div className="actions"><Link className="button button--secondary" to="/admin/finance">Finance and Cancellation</Link>
-        <Link className="button button--secondary" to="/admin/appeals">Appeal Review</Link></div>
+      <QuickLinks label="Administration" items={LINKS} />
       <LoadState loading={loading && !data} error={error} onRetry={reload} />
       {setupMessage && <p role="status" className="banner banner--success">{setupMessage}</p>}
 

@@ -67,7 +67,7 @@ function AllocationAudit() {
       <button className="button button--secondary">Filter history</button>
     </form>
     <LoadState loading={loading} error={error} onRetry={reload} />
-    {data && !data.items.length && <p>No matching allocation records.</p>}
+    {data && !data.items.length && <p className="empty">No matching allocation records.</p>}
     {data?.items.map(item => <article className="card stack" key={item._id}>
       <h3 className="card__title"><code>{item.code}</code> · {item.action}</h3>
       <dl className="details">

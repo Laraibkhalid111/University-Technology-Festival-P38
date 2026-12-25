@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { Fragment, useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from './api.jsx'
 import { formatEventTime } from './time.js'
@@ -19,9 +19,9 @@ export function OrganizerResults() {
   return <section className="stack">
     <PageHeader eyebrow="Organizer" title="Result Publication" />
     <LoadState error={error} loading={loading} onRetry={reload} />
-    {action.message && <p role="alert">{action.message}</p>}
+    {action.message && <p className="banner banner--error" role="alert">{action.message}</p>}
     {data && <article className="card stack">
-      <h2>{data.title}</h2>
+      <h2 className="card__title">{data.title}</h2>
       {!data.attendanceFinal && <p>Attendance must be finalized first.</p>}
       <p>{data.completeTeams} of {data.eligibleTeams} qualified teams have all three submitted evaluations.</p>
       {data.currentVersion ? <Link to={'/results/' + code}>View published results</Link> : <div className="actions">
@@ -46,16 +46,16 @@ export function MemberResults() {
     <PageHeader eyebrow="Participant" title="My Competition Result" />
     <Link to="/participant/entries">Registrations</Link>
     <LoadState error={error} loading={loading} onRetry={reload} />
-    {action.message && <p role="alert">{action.message}</p>}
+    {action.message && <p className="banner banner--error" role="alert">{action.message}</p>}
     {data && <article className="card stack">
-      <h2>{data.title}</h2>
+      <h2 className="card__title">{data.title}</h2>
       {data.eligibility ? <p>{data.eligibility.qualified ? 'Qualified' : data.eligibility.reasons.join(' ')}</p>
         : <p>Qualification is not available for this entry.</p>}
       {data.ranking && <>
         <Link to={'/results/' + data.code}>Publication version {data.ranking.version}</Link>
         <dl className="details">
           <dt>Rank</dt><dd>{data.ranking.rank}</dd><dt>Score</dt><dd>{data.ranking.score}</dd>
-          {criteria.map(label => <div key={label}><dt>{label}</dt><dd>{data.ranking.averages[label.toLowerCase()]}</dd></div>)}
+          {criteria.map(label => <Fragment key={label}><dt>{label}</dt><dd>{data.ranking.averages[label.toLowerCase()]}</dd></Fragment>)}
         </dl>
       </>}
       {data.deadline != null && <p>Appeals close at {formatEventTime(data.deadline)} PKT.</p>}

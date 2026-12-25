@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { IconListCheck } from '@tabler/icons-react'
 import { api } from './api.jsx'
 import { useLoad } from './useLoad.js'
 import { usePhaseTwoAction } from './usePhaseTwoAction.js'
@@ -17,10 +18,10 @@ export default function Attendance() {
   const final = attendance?.finalizedMinute != null
   const save = (name, body = {}) => action.run('post', path + '/' + name, body, setData)
   return <section className="stack">
-    <PageHeader eyebrow="Organizer" title={'Attendance · ' + code} />
+    <PageHeader eyebrow="Organizer" icon={IconListCheck} title={'Attendance · ' + code} />
     <div className="actions"><Link className="button button--secondary" to={'/organizer/events/' + code + '/entries'}>Event entries</Link></div>
     <LoadState error={error} loading={loading} onRetry={reload} />
-    {action.message && <p role="alert">{action.message}</p>}
+    {action.message && <p className="banner banner--error" role="alert">{action.message}</p>}
     {data && !attendance && <div className="card stack">
       <p>Attendance can open after registration closes for a scheduled event. This locks the venue, session and roster.</p>
       <div className="actions"><button className="button button--primary" disabled={!data.canOpen || action.busy}

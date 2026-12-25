@@ -21,6 +21,13 @@ function EventTotals({ id, title, counts, children }) {
           <dd className="stat__value">{counts.total}</dd>
         </div>
       </dl>
+      {counts.total > 0 && (
+        <div className="split" aria-hidden="true">
+          {STATES.filter((state) => counts[state] > 0).map((state) => (
+            <span key={state} className={`split__part split__part--${state.toLowerCase()}`} style={{ flexGrow: counts[state] }} />
+          ))}
+        </div>
+      )}
       {children}
     </section>
   )

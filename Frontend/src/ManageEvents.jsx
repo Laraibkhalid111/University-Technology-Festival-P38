@@ -1,3 +1,4 @@
+import { IconPlus } from '@tabler/icons-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getErrorMessage, getOrganizerEvents, submitCreateEvent } from './api.jsx'
@@ -97,7 +98,7 @@ function ManageEvents() {
           {festival && !creating && (
             <button type="button" className="button button--primary"
               onClick={() => { setCreated(null); setParams({ create: '1', event: '' }) }}>
-              Create Event
+              <IconPlus size={18} stroke={1.9} aria-hidden="true" />Create Event
             </button>
           )}
         </div>

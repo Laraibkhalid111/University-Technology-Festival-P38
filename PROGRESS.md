@@ -689,3 +689,45 @@ The owner asked for a hero like Aceternity's "Lines Gradient Shader". That block
   - `npm run build`: passes.
   - The isolated in-memory preview (`Backend/private/p38-preview.mjs`, with local throwaway accounts and no live database) was checked with Chrome over DevTools. Screenshots show Events at 1280 px before and after, a hovered card, the Closed filter, and the cards at 390 px in mobile emulation.
 - **Not run:** the Upcoming badge was not captured in a screenshot, and the Draft badge only appears on organizer pages. Nothing is committed, pushed or deployed.
+
+### Step 5: Whole-site redesign (2026-12-25)
+
+- **Unchanged:** the hero ribbon (`LinesGradient.jsx`), the backend, and every P38 heading, field label and action name.
+- **Landing page:** festival figures, deadlines, a bento grid, a five-step timeline, questions, a closing invitation and a large footer. The text states only documented rules.
+- **Aceternity ports:** Bento Grid, Timeline and Moving Border, in JavaScript.
+- **Icons:** `@tabler/icons-react` 3.56.0 (MIT, pinned). Icons sit beside words and never replace them.
+- **Every page:** icon in the heading band, one shared footer, and the participant menu on one row from 1200 px.
+- **Signed-in pages:** quick links on two dashboards, a clock dial drawn from the stored time, program agenda rows, compact notices, filter buttons in line with their fields, and restyled fieldsets.
+- **Fixed on the way:** uneven grids in the financial report and My Competition Result, and "1 attendees remaining".
+- **Motion:** scroll reveals, timeline progress and moving border. All of them hold still under reduced motion.
+- **Checks:**
+  - `npx vitest run`: 169 of 169 pass. `npm run build`: passes. `npm audit --omit=dev`: 0 vulnerabilities.
+  - Chrome tour of the isolated in-memory previews: public, participant, organizer, administrator and judge pages, at 1280 or 1440 px, with many also at 320 or 390 px. No sideways scrolling and no console errors.
+  - On the isolated Phase 3 preview, three evaluations, publication and an appeal were submitted through the API, and the resulting pages were captured.
+- **Not run:** backend tests (no backend change), browsers other than Chrome, and the live site. The administrator's ruling was not submitted. Nothing in this step is committed, pushed or deployed.
+- **Open:** DESIGN.md does not describe this redesign yet (icons, new components, 6/8/14 px radii). It is waiting for the owner's approval.
+
+### Step 6: Signature redesign after owner feedback (2026-12-25)
+
+- **Why:** the owner found Step 5 not premium enough and asked again for new fonts.
+- **Fonts:** Geist and Geist Mono are replaced by Mona Sans 5.3.1 (OFL-1.1, pinned), using its width axis for wide, heavy headings. No monospaced text or slashed zeros remain.
+- **Look** (`Frontend/src/signature.css`, loaded last, plus new token values in `styles.css`): near-black and white with indigo accents, solid lilac, pink and peach panels, pill buttons, borderless cards, a 1360 px layout and much larger headings.
+- **Heading bands:** every inner page has a near-black band with the festival ribbon. Event Details leads with the event's name; "Event Details" stays as the visible h1.
+- **Landing page:** taller hero, a pinned statement that lights up word by word on scroll, and a full-width closing section that runs into the footer.
+- **Unchanged:** the `LinesGradient.jsx` animation, the backend, and all P38 wording.
+- **Checks:** results are from isolated in-memory previews in Chrome: public, participant, organizer and administrator pages, on desktop with many also at 320 or 390 px. No sideways scrolling and no console errors. `npx vitest run`: 169 of 169 pass. `npm run build`: passes.
+- **Not run:** judge, published-ranking and appeal pages were not re-captured in this new look. Backend tests (no backend change), other browsers and the live site were not run. Nothing is committed, pushed or deployed.
+- **Open:** DESIGN.md still describes the earlier look and is waiting for the owner's approval.
+
+### Step 7: Reference-led redesign after owner feedback (2026-12-25)
+
+- **Why:** the owner rejected Step 6 and asked to ignore DESIGN.md and follow ahsankhalid.dev, Stripe and Linear. Those pages were captured in Chrome and studied first. No code or assets were copied from them.
+- **Look** (`Frontend/src/studio.css`, replacing `signature.css`, plus token values in `styles.css`): light two-tone headings, small monospace labels, pale and navy sections, hairline frames and glowing line-art fields.
+- **Fonts:** Inter Tight 5.3.1 and Geist Mono 5.3.1 (both OFL-1.1, pinned, self-hosted) replace Mona Sans.
+- **Landing page:** auto-playing four-scene showcase with a pause button, four animated product cards, a five-step board, expanding photographs, questions and a photographic close. Drawings with invented names or amounts are labelled as examples.
+- **Every page:** logo mark and favicon, header that turns navy over dark sections, event artwork drawn from the event code, new heading area, stats, quick links, clock, sign-in panel and footer.
+- **Media:** six Unsplash photographs, listed in `Frontend/src/media/README.md`.
+- **Removed:** `BentoGrid.jsx`, `Timeline.jsx`, `MovingBorder.jsx` and `signature.css` from the uncommitted Steps 5 and 6.
+- **Unchanged:** `LinesGradient.jsx`, DESIGN.md, the backend and the P38 wording.
+- **Checks:** `npx vitest run`: 169 of 169 pass. `npm run build`: passes. `npm audit`: 0 vulnerabilities. Chrome tour of isolated in-memory previews for visitor, participant, organizer, administrator and judge pages at 1440 px, many also at 320, 390 or 768 px: no sideways scrolling and no console errors. Three evaluations, a publication and an appeal were submitted through the API and the resulting pages captured. The last footer line-width change came after the tour.
+- **Not run:** backend tests (no backend change), browsers other than Chrome, the live site, and the administrator's ruling. Nothing is committed, pushed or deployed.

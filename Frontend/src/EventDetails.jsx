@@ -1,7 +1,9 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { IconArrowLeft, IconCalendarEvent, IconCategory, IconCircleDot, IconCoins, IconHash, IconLock, IconLockOpen2, IconTag, IconTicket, IconUser, IconUsers } from '@tabler/icons-react'
 import { getEvent } from './api.jsx'
 import EmptyState from './EmptyState.jsx'
+import { LineField, toneOf } from './LineField.jsx'
 import LoadState from './LoadState.jsx'
 import PageHeader from './PageHeader.jsx'
 import StateBadge from './StateBadge.jsx'
@@ -36,7 +38,9 @@ function EventDetails() {
 
   return (
     <section aria-labelledby="page-heading">
-      <PageHeader title="Event Details" top={(
+      <PageHeader title="Event Details" art={event && (
+        <div className="page-header__cover" data-tone={toneOf(event.code)}><LineField seed={event.code} lines={40} /></div>
+      )} top={(
         <ol className="breadcrumb" aria-label="Breadcrumb">
           <li><Link to="/events">Events</Link></li>
           <li><span aria-current="page">{code}</span></li>
@@ -79,17 +83,17 @@ function EventDetails() {
               <CardGlow />
               <h2 id="registration-heading" className="card__title">Registration</h2>
               <dl className="facts">
-                <div><dt>Code</dt><dd className="mono">{event.code}</dd></div>
-                <div><dt>Title</dt><dd>{event.title}</dd></div>
-                <div><dt>Format</dt><dd>{event.format}</dd></div>
-                <div><dt>Capacity</dt><dd>{formatCapacity(event.capacity, event.entryUnit)}</dd></div>
-                {data.remainingPlaces !== undefined && <div><dt>Remaining places</dt><dd>{data.remainingPlaces} {event.entryUnit}</dd></div>}
-                <div><dt>Session</dt><dd>{event.state === 'Canceled' ? 'Canceled' : <SessionTime allocation={data.allocation} />}</dd></div>
-                <div><dt>Entry Fee</dt><dd className="mono">{formatFee(event.fee)} per entry</dd></div>
-                <div><dt>Opening Time</dt><dd className="mono">{formatEventTime(event.openingMinute)} PKT</dd></div>
-                <div><dt>Closing Time</dt><dd className="mono">{formatEventTime(event.closingMinute)} PKT</dd></div>
-                <div><dt>Organizer</dt><dd>{event.organizer}</dd></div>
-                <div><dt>State</dt><dd><StateBadge state={event.state} /></dd></div>
+                <div><dt><IconHash size={17} stroke={1.6} aria-hidden="true" />Code</dt><dd className="mono">{event.code}</dd></div>
+                <div><dt><IconTag size={17} stroke={1.6} aria-hidden="true" />Title</dt><dd>{event.title}</dd></div>
+                <div><dt><IconCategory size={17} stroke={1.6} aria-hidden="true" />Format</dt><dd>{event.format}</dd></div>
+                <div><dt><IconUsers size={17} stroke={1.6} aria-hidden="true" />Capacity</dt><dd>{formatCapacity(event.capacity, event.entryUnit)}</dd></div>
+                {data.remainingPlaces !== undefined && <div><dt><IconTicket size={17} stroke={1.6} aria-hidden="true" />Remaining places</dt><dd>{data.remainingPlaces} {event.entryUnit}</dd></div>}
+                <div><dt><IconCalendarEvent size={17} stroke={1.6} aria-hidden="true" />Session</dt><dd>{event.state === 'Canceled' ? 'Canceled' : <SessionTime allocation={data.allocation} />}</dd></div>
+                <div><dt><IconCoins size={17} stroke={1.6} aria-hidden="true" />Entry Fee</dt><dd className="mono">{formatFee(event.fee)} per entry</dd></div>
+                <div><dt><IconLockOpen2 size={17} stroke={1.6} aria-hidden="true" />Opening Time</dt><dd className="mono">{formatEventTime(event.openingMinute)} PKT</dd></div>
+                <div><dt><IconLock size={17} stroke={1.6} aria-hidden="true" />Closing Time</dt><dd className="mono">{formatEventTime(event.closingMinute)} PKT</dd></div>
+                <div><dt><IconUser size={17} stroke={1.6} aria-hidden="true" />Organizer</dt><dd>{event.organizer}</dd></div>
+                <div><dt><IconCircleDot size={17} stroke={1.6} aria-hidden="true" />State</dt><dd><StateBadge state={event.state} /></dd></div>
               </dl>
               <div className="window" aria-hidden="true">
                 <div className="window__track">
@@ -99,7 +103,7 @@ function EventDetails() {
               </div>
               <p className="field__hint">{STATE_NOTES[event.state]} Times are Pakistan time.</p>
               <div className="actions">
-                <Link className="button button--secondary" to="/events"><span aria-hidden="true">←</span> Events</Link>
+                <Link className="button button--secondary" to="/events"><IconArrowLeft size={18} stroke={1.75} aria-hidden="true" />Events</Link>
                 {event.state === 'Open' && <Link className="button button--secondary" to={'/participant/entries#event-' + event.code}>Registration options</Link>}
               </div>
             </div>

@@ -1,11 +1,12 @@
-import { NavLink } from 'react-router-dom'
+import { IconBuilding, IconLayoutDashboard, IconUsers } from '@tabler/icons-react'
+import NavItem from './NavItem.jsx'
 
 function AdminMenu() {
   return (
     <>
-      <li><NavLink to="/admin" end>Admin Dashboard</NavLink></li>
-      <li><NavLink to="/admin/users" end>Users</NavLink></li>
-      <li><NavLink to="/admin/venues">Venues</NavLink></li>
+      <NavItem to="/admin" end icon={IconLayoutDashboard}>Admin Dashboard</NavItem>
+      <NavItem to="/admin/users" end icon={IconUsers}>Users</NavItem>
+      <NavItem to="/admin/venues" icon={IconBuilding}>Venues</NavItem>
     </>
   )
 }

@@ -40,8 +40,8 @@ function Request({ event, actor, run, disabled }) {
 function EntryGroup({ title, items, confirmed }) {
   return <section className="section stack">
     <h2 className="section-title">{title} ({items.length})</h2>
-    {!items.length && <p>No entries here yet.</p>}
-    {items.map(entry => <p key={entry._id}>
+    {!items.length && <p className="empty">No entries here yet.</p>}
+    {items.map(entry => <p className="entry-line" key={entry._id}>
       <Link to={'/events/' + entry.code}><code>{entry.code}</code></Link> · {entry.teamName || 'Workshop'}
       {confirmed && <> · {date(entry.confirmedMinute)}</>}
     </p>)}
@@ -111,7 +111,7 @@ function EntryView({ organizer, code }) {
   function records(title, items, queue = false) {
     return <section className="section stack">
       <h2 className="section-title">{title} <span aria-live="polite">({items.length})</span></h2>
-      {!items.length && <p>No entries here yet.</p>}
+      {!items.length && <p className="empty">No entries here yet.</p>}
       {items.map((entry, index) => {
         const event = organizer ? data : data.events.find(e => e.code === entry.code)
         const authorized = organizer || (entry.captain ?? entry.members[0]._id) === data.actor
@@ -139,7 +139,7 @@ function EntryView({ organizer, code }) {
           <a className="button button--secondary" href="#history">Entry history</a></div>
       </article>
       <h2 className="section-title">Published events</h2>
-      {!data.events.length && <p>No published events yet.</p>}
+      {!data.events.length && <p className="empty">No published events yet.</p>}
       <div className="dashboard-grid">{data.events.map(event =>
         <article className="card stack" id={'event-' + event.code} key={event.code}>
           <h3 className="card__title"><Link to={'/events/' + event.code}><code>{event.code}</code> · {event.title}</Link></h3>
@@ -149,8 +149,8 @@ function EntryView({ organizer, code }) {
         </article>)}</div>
       <section className="section stack" id="confirmed">
         <h2 className="section-title">Confirmed sessions</h2>
-        {!data.scheduled?.length && <p>{data.confirmations.length ? 'No scheduled sessions yet.' : 'No confirmed entries yet.'}</p>}
-        {data.scheduled?.map(entry => <p key={entry._id}>
+        {!data.scheduled?.length && <p className="empty">{data.confirmations.length ? 'No scheduled sessions yet.' : 'No confirmed entries yet.'}</p>}
+        {data.scheduled?.map(entry => <p className="entry-line" key={entry._id}>
           <Link to={'/events/' + entry.code}><code>{entry.code}</code></Link> · <SessionTime allocation={entry.allocation} />
         </p>)}
       </section>

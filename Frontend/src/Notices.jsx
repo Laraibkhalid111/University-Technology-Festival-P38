@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconBell } from '@tabler/icons-react'
 import { api, getErrorMessage } from './api.jsx'
 import { useLoad } from './useLoad.js'
 import PageHeader from './PageHeader.jsx'
@@ -10,12 +11,15 @@ const load = () => api.get('/participant/teams')
 export function NoticeList({ data, mark, disabled }) {
   return <section className="section stack">
     <h2 className="section-title">Notices <span aria-live="polite">({data.unread} unread)</span></h2>
-    {!data.notices.length && <p>No notices yet.</p>}
-    {data.notices.map(n => <article className="card stack" key={n._id}>
-      <h3 className="card__title"><code>{n.code}</code> · {n.action}{n.teamName && ' · ' + n.teamName}</h3>
-      <p><code>{formatEventTime(n.minute)} PKT</code></p>
-      {n.entry && <p>Entry <code>{n.entry}</code></p>}
-      {n.reason && <p>Withdrawal reason: {n.reason}</p>}
+    {!data.notices.length && <p className="empty">No notices yet.</p>}
+    {data.notices.map(n => <article className={'card notice' + (n.read ? '' : ' notice--unread')} key={n._id}>
+      <span className="icon-tile" aria-hidden="true"><IconBell size={20} stroke={1.6} /></span>
+      <div className="notice__body">
+        <h3 className="card__title"><code>{n.code}</code> · {n.action}{n.teamName && ' · ' + n.teamName}</h3>
+        <p><code>{formatEventTime(n.minute)} PKT</code></p>
+        {n.entry && <p>Entry <code>{n.entry}</code></p>}
+        {n.reason && <p>Withdrawal reason: {n.reason}</p>}
+      </div>
       {n.read ? <p>Read</p> : <button className="button button--secondary" disabled={disabled}
         onClick={() => mark(n._id)}>Mark as read</button>}
     </article>)}
