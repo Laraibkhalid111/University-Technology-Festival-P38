@@ -193,6 +193,19 @@ describe('layout', () => {
     await userEvent.keyboard(' ')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
   })
+
+  it('Escape closes the open menu and returns focus to the Menu button', async () => {
+    signedInAs(null)
+    renderAt('/')
+    const toggle = await screen.findByRole('button', { name: 'Menu' })
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    await userEvent.click(toggle)
+    within(nav).getByRole('link', { name: 'Events' }).focus()
+    await userEvent.keyboard('{Escape}')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(nav.dataset.open).toBe('false')
+    expect(document.activeElement).toBe(toggle)
+  })
 })
 
 describe('Home', () => {

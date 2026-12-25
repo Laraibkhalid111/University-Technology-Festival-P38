@@ -6,6 +6,10 @@ import { afterEach } from 'vitest'
 // findBy* queries. The longer wait only affects timing, not what the tests check.
 configure({ asyncUtilTimeout: 3000 })
 
+// jsdom has no canvas. The decorative Lines Gradient skips drawing when there is no 2D
+// context, so return none instead of letting jsdom log "Not implemented".
+HTMLCanvasElement.prototype.getContext = () => null
+
 afterEach(() => {
   cleanup()
 })

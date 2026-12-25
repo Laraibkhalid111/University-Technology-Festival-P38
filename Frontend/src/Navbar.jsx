@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext.jsx'
 import ParticipantMenu from './ParticipantMenu.jsx'
@@ -20,6 +20,7 @@ function Navbar() {
   const location = useLocation()
   const [signingOut, setSigningOut] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggleRef = useRef(null)
   const RoleMenu = user ? ROLE_MENUS[user.role] : null
 
   // Close the mobile menu after moving to another page, and whenever a menu link is
@@ -27,6 +28,18 @@ function Navbar() {
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname])
+
+  // Escape closes the open menu and returns focus to the Menu button.
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    function handleKey(event) {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      toggleRef.current?.focus()
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [menuOpen])
 
   // Leave the current page before the session ends. Otherwise the restricted page would
   // send the signed-out visitor to Sign In with a return path, and the next account to
@@ -49,6 +62,7 @@ function Navbar() {
           <span className="wordmark__tag">P38</span>
         </Link>
         <button
+          ref={toggleRef}
           type="button"
           className="menu-toggle"
           aria-expanded={menuOpen ? 'true' : 'false'}

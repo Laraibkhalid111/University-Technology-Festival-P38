@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { AuroraBackground } from './AuroraBackground.jsx'
+import { LinesGradient } from './LinesGradient.jsx'
 import { getHome } from './api.jsx'
 import { useAuth } from './AuthContext.jsx'
 import EmptyState from './EmptyState.jsx'
@@ -22,7 +22,8 @@ function Home() {
   return (
     <section aria-labelledby="page-heading">
       <header className="hero band">
-        <AuroraBackground className="hero__aurora">
+        <div className="hero__stage">
+          <LinesGradient className="hero__lines" />
         <div className="hero__grid">
           <div className="hero__content">
             <h1 id="page-heading">Home</h1>
@@ -48,7 +49,7 @@ function Home() {
           </div>
           {festival && <FestivalClock festival={festival} />}
         </div>
-        </AuroraBackground>
+        </div>
       </header>
 
       <LoadState loading={false} error={error} onRetry={reload} />

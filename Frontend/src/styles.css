@@ -90,6 +90,12 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Crisp type: real kerning and ligatures, the variable font's optical sizing, and no
+     browser-faked bold or italic (the real Geist weights and italic are loaded). */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-synthesis: none;
 }
 
 #root {
@@ -104,6 +110,7 @@ h3 {
   margin: 0 0 var(--space-3);
   line-height: 1.12;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 h1 {
@@ -130,6 +137,7 @@ h3 {
 p {
   margin: 0 0 var(--space-4);
   max-width: 68ch;
+  text-wrap: pretty;
 }
 
 a {
@@ -266,7 +274,7 @@ code,
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
   font-family: var(--font-display);
   font-size: 1.45rem;
@@ -290,8 +298,8 @@ code,
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
+  line-height: 1.4;
   color: var(--ink-soft);
-  transform: translateY(-3px);
 }
 
 .site-nav ul {
@@ -1687,6 +1695,7 @@ code,
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--surface);
+  font-variant-numeric: tabular-nums;
 }
 
 .clock__zone {
@@ -1805,6 +1814,7 @@ code,
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
 .figure--date dd {
@@ -2214,6 +2224,17 @@ h3 {
   .site-nav ul {
     border-top-color: var(--border);
   }
+
+  /* The wordmark gives way first: on a narrow phone it wraps onto two lines, so the Menu
+     button always stays beside it instead of dropping onto its own row. */
+  .wordmark {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    flex: none;
+  }
 }
 
 /* Heading bands: white, edge to edge, with a hairline under them. */
@@ -2309,19 +2330,48 @@ h3 {
   background: var(--accent-soft);
 }
 
-/* Home hero: the Aceternity Aurora Background bleeds to the window edges, like Stripe's
-   gradient ribbon. The text stays on the left, clear of the colour. */
+/* Home hero: a clean white stage, edge to edge, with the Lines Gradient ribbon flowing
+   behind it. A mask fades the lines out on the left so the title stays on plain white. */
 .hero {
   padding: 0;
   color: var(--muted);
 }
 
-.hero__aurora {
+.hero__stage {
+  position: relative;
+  overflow: hidden;
   margin-inline: calc(50% - 50vw);
   padding: var(--space-9) calc(50vw - 50%) var(--space-8);
+  background: var(--surface);
 }
 
-.hero__aurora > .hero__grid {
+.hero__lines {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 22%, #000 62%);
+  mask-image: linear-gradient(100deg, transparent 22%, #000 62%);
+}
+
+/* One column: the ribbon gets its own strip under the actions, clear of every control. */
+@media (max-width: 899.98px) {
+  .hero__stage {
+    padding-bottom: calc(var(--space-9) + var(--space-6));
+  }
+
+  .hero__lines {
+    top: auto;
+    height: calc(var(--space-9) + var(--space-7));
+    opacity: 0.7;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+    mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  }
+}
+
+.hero__stage > .hero__grid {
   position: relative;
   z-index: 1;
 }
@@ -2404,6 +2454,128 @@ h3 {
 .figure dd {
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+
+/* Buttons, in detail: body-size label, a quiet resting depth on filled buttons, instant taps,
+   and a disabled state that never reacts to hover or press. */
+.button {
+  font-size: var(--text-md);
+  letter-spacing: -0.005em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.button--primary,
+.button--accent {
+  box-shadow: 0 1px 2px rgb(10 37 64 / 14%), inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+.button--secondary,
+.button--light {
+  box-shadow: 0 1px 2px rgb(10 37 64 / 6%);
+}
+
+.button:focus-visible {
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  box-shadow: none;
+  transform: none;
+}
+
+.button--primary:disabled:hover,
+.button--accent:disabled:hover {
+  background: var(--accent);
+}
+
+.button--secondary:disabled:hover,
+.button--light:disabled:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-text);
+}
+
+.button:disabled .button__arrow,
+.button[aria-disabled='true'] .button__arrow {
+  transform: none;
+}
+
+/* Fields, in detail. */
+.field > label {
+  font-weight: 500;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* An invalid field keeps the danger colour while focused, so the ring says what is wrong. */
+.field [aria-invalid='true']:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft), 0 0 0 4px var(--danger);
+}
+
+/* The error starts with a round "!" mark, so colour is not the only signal. It is silent
+   for screen readers, which already hear "Error:". */
+.field__error::before {
+  content: '!' / '';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: var(--surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Disabled controls (including a whole disabled fieldset): visibly unavailable. */
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  background-color: var(--surface-sunken);
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Browser autofill keeps the white field instead of a yellow or blue fill. */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: inset 0 0 0 100px var(--surface);
+  caret-color: var(--text);
+}
+
+.field input:-webkit-autofill:focus-visible {
+  box-shadow: inset 0 0 0 100px var(--surface), 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent);
+}
+
+/* Checkboxes: indigo when ticked, and the whole label row is a 44 px touch target. */
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+label:has(> input[type='checkbox']:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 /* ── Motion preferences ─────────────────────────────────────────────────── */

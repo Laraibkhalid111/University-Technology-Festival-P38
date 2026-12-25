@@ -4,7 +4,7 @@
 - White surfaces with hairline rules carry the content.
 - Navy panels hold the festival clock, the sign-in brand and each event card's header.
 - One indigo accent marks actions, links and the active state.
-- A soft indigo, violet and pink aurora opens the Home page.
+- The Home page opens on a clean white hero with a ribbon of thin indigo, violet and pink lines flowing behind it.
 
 Premium comes from a sharp sans-serif with a matching monospace, generous space, quiet shadows and very few colours. Motion is decorative only and always optional.
 
@@ -23,6 +23,7 @@ The tokens are implemented in `Frontend/src/styles.css`. If this file and the CS
 4. **Every action works by keyboard, by touch and at 320 px wide.** Touch targets are at least 44 × 44 px.
 5. **Components and assets:**
    - Interactive and decorative components come only from **Aceternity UI**. They are ported to JavaScript in the flat `Frontend/src` folder and keep a note of every change from the original.
+   - **One approved exception (2026-12-25):** the Home hero's Lines Gradient (`LinesGradient.jsx`) is an original component. The owner chose it because Aceternity's Lines Gradient Shader block is paid. No code from that block is used.
    - No other UI kit, logo, stock image or Stripe asset is used.
    - The brand is a typographic wordmark: *University Technology* with *Festival* in indigo italic, plus a monospace `P38` tag. The tag is hidden below 480 px.
 6. **Motion:** purposeful and short. Every CSS animation and transition is removed under `prefers-reduced-motion: reduce`. Motion-driven components follow the same setting, through `reducedMotion="user"` or by switching themselves off.
@@ -121,7 +122,10 @@ Stripe's own typeface, Söhne, is proprietary. Geist is the open substitute, cho
 
   A hairline closes the band. It reaches the edges through `border-image`, so it never causes sideways scrolling. Inside cards (Sign In, Register, Access denied) the heading is plain.
 - **Home:**
-  - **Hero:** the Aceternity Aurora Background bleeds to the window edges. The h1 *Home* is set as a small indigo label, then the festival title, the dates and Profile ID, the actions and the navy festival clock.
+  - **Hero:** a white stage bleeds to the window edges, with the Lines Gradient ribbon behind it.
+    - At 900 px and wider, a mask fades the lines out on the left, so the title sits on plain white.
+    - Below 900 px, the ribbon has its own strip under the actions and never runs behind a control.
+    - The content is, in order: the h1 *Home* as a small indigo label, the festival title, the dates and Profile ID, the actions and the navy festival clock.
   - **Figures row:** the published total and the three days, above hairlines.
   - **Next registration deadlines:** up to three event cards with the Aceternity Card Hover Effect.
 - **Events:**
@@ -142,11 +146,16 @@ The sources come from the registry at `ui.aceternity.com/registry/<name>.json`. 
 
 | Component | File | Used in | Notes |
 |---|---|---|---|
-| Aurora Background | `AuroraBackground.jsx` | Home hero | Indigo, violet and pink stops. Uses a `<div>`, because the layout already has `<main>`. Its CSS animation stops under reduced motion. |
+| Aurora Background | `AuroraBackground.jsx` | Not used since 2026-12-25 | Replaced in the Home hero by the Lines Gradient. The file is kept. |
 | Card Hover Effect | `HoverEffect.jsx` | Events grid, Home deadlines | Renders any item; the `EventCard` link is unchanged. Keyboard focus shows the highlight. Uses LazyMotion and `reducedMotion="user"`. |
 | Glowing Effect | `GlowingEffect.jsx` (`CardGlow`) | Summary cards with `.card--glow` | A conic gradient edge follows the pointer. It ignores the pointer, is hidden from assistive technology, and switches off under reduced motion. |
 | Input | `AceInput.jsx` | Every text-like field (text, email, password, search, number, date, time) | A pointer glow around the field. The field keeps the `.field input` border, focus ring and `aria-invalid` styles. The ref is forwarded, so `register()` works unchanged. |
 | Label | `AceLabel.jsx` | Every field label | Renders a native `<label>`, so `htmlFor` association is unchanged. |
+
+**Lines Gradient** (`LinesGradient.jsx`, the owner-approved exception above):
+- **What it draws:** a canvas ribbon of thin lines with an indigo, violet and pink gradient, rising from bottom left to top right, narrowing, widening and waving. It is sized in device pixels, so it stays sharp on 4K and Retina screens.
+- **Accessibility:** it is decorative only. It is `aria-hidden` and ignores the pointer.
+- **Motion:** it pauses while the tab is hidden or the hero is off-screen, and draws one still frame under reduced motion.
 
 **Support files:**
 - `cn.js`: Aceternity's class helper.
@@ -179,7 +188,7 @@ The sources come from the registry at `ui.aceternity.com/registry/<name>.json`. 
 
 | Motion | Where | Timing |
 |---|---|---|
-| Aurora drift | Home hero background | 60 s loop |
+| Line flow | Home hero background (Lines Gradient) | Continuous, slow; paused off-screen |
 | Hover highlight | Event grids (Card Hover Effect) | 150 ms in, 150 ms out after 200 ms |
 | Pointer glow | Inputs and `.card--glow` cards | Follows the pointer; Glowing Effect eases over 2 s |
 | Rise (fade and 10 px up) | Page header items, cards, statistics, event cards; staggered by 50–60 ms | 520 ms, ease-out |
@@ -193,6 +202,7 @@ Under `prefers-reduced-motion: reduce`:
 - Every CSS animation and transition is set to none.
 - The Card Hover Effect follows Motion's `reducedMotion="user"`.
 - The Glowing Effect turns itself off.
+- The Lines Gradient draws one still frame.
 
 ## Accessibility checklist for every view
 

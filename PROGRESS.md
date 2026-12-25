@@ -587,3 +587,84 @@ The owner asked for the best choice from the design canvas "Festival fonts, card
 - `npm run build`: passes.
 - **Isolated in-memory preview:** Events at 1440 px; Events and Home at 360 px through DevTools emulation. There is no horizontal overflow.
 - **Not run:** nothing is pushed or deployed.
+
+### Release (2026-12-23)
+
+The owner authorized this release.
+
+- **Commits:** `d70a98b` was merged into `main` as `ddd239a8387831d98530e5a02a1ef249215eea29` and pushed as `df927a4..ddd239a`. Vercel deployed it automatically.
+- **Live checks:**
+  - The live entry bundle `index-BglSe2GF.js` matches the local build, and the asset references are identical.
+  - All 49 assets return 200, and `/api/health` returns 200.
+  - A screenshot of the live Events page shows Geist and the navy card headers with production data.
+- **Not checked:** signed-in pages. No production data was changed.
+- **Rollback:** `git revert -m 1 ddd239a` and push, or redeploy the `df927a4` deployment in Vercel.
+
+## UI polish, component by component (2026-12-25)
+
+The owner asked for crisper fonts and a detailed pass over each component, one at a time. Each step follows DESIGN.md with no new tokens, kits or wording changes.
+
+### Step 1: Crisp type and the site header
+
+- **Fonts:**
+  - The real Geist italic is now loaded (`main.jsx`), so the italic *Festival* in the wordmark and on Sign In is no longer a slant the browser fakes.
+  - `body` gets `font-synthesis: none`, kerning, `optimizeLegibility` and optical sizing.
+  - Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`.
+  - The clock time and the Home figures use tabular numerals.
+- **Header:**
+  - The wordmark's `P38` tag is centred with flexbox instead of a −3 px nudge.
+  - Escape closes the open mobile menu and returns focus to the Menu button.
+  - A new test covers this in `tests/router.test.jsx`.
+- **Checks:**
+  - `npm test`: 169 of 169 pass.
+  - `npm run build`: passes. Only the 31 kB Latin italic file loads, and only when italic text is shown.
+- **Not run:** no visual check in a browser. Nothing is committed, pushed or deployed.
+
+### Step 2: Clean hero with flowing gradient lines
+
+The owner asked for a hero like Aceternity's "Lines Gradient Shader". That block is paid: the registry returned 401 and its code is behind All-Access. The owner chose an original implementation instead.
+
+- **New `LinesGradient.jsx`:**
+  - A canvas ribbon of thin lines with an indigo, violet and pink gradient.
+  - It is sized in device pixels for 4K and Retina screens, and it is decorative only: `aria-hidden` and it ignores the pointer.
+  - It pauses while the tab is hidden or the hero is off-screen.
+  - Under reduced motion it draws one still frame.
+  - No code from the paid block is used.
+- **Home:**
+  - The Aurora is replaced by a clean white `.hero__stage`.
+  - At 900 px and wider, a mask keeps the title side plain white.
+  - Below 900 px, the ribbon sits in its own strip under the actions.
+  - `AuroraBackground.jsx` is now unused but has not been deleted.
+- **DESIGN exception:** DESIGN.md allows only Aceternity UI. This component is an owner-approved exception, and the DESIGN.md update is waiting for the owner's approval.
+- **Tests:** the setup stubs canvas `getContext` for jsdom.
+- **Checks:**
+  - `npm test`: 169 of 169 pass.
+  - `npm run build`: passes.
+  - Headless Chrome screenshots of the local production build were taken at 1440 and 540 px. The backend was not running, so the festival clock and figures did not appear. The 390 px capture is unreliable, because headless Chrome won't lay out narrower than about 500 px.
+- **Not run:** nothing is committed, pushed or deployed.
+
+### Step 3: DESIGN.md update, buttons and fields
+
+- **DESIGN.md** (updated at the owner's request):
+  - The Lines Gradient is recorded as the one approved non-Aceternity component.
+  - The Home hero description, the components table, the motion table and the reduced-motion list are updated.
+  - The Aurora is marked as unused.
+- **Buttons:**
+  - The label is now body size (`--text-md`), as DESIGN.md specifies.
+  - Filled buttons get a quiet resting shadow with an inner highlight, and outlined buttons a hairline shadow.
+  - Taps respond instantly (`touch-action: manipulation`, no grey tap flash).
+  - The focus ring sits 3 px out.
+  - Disabled buttons no longer change colour, cast a shadow, shrink or move their arrow on hover or press.
+- **Fields:**
+  - Labels are weight 500, and placeholders use the muted colour.
+  - An invalid field that has focus keeps a danger-coloured ring.
+  - Each error starts with a round "!" mark, so colour is not the only signal. Screen readers don't read the mark, because they already hear "Error:".
+  - Disabled controls, including whole disabled fieldsets, look clearly unavailable.
+  - Browser autofill keeps the field white.
+  - Checkboxes are indigo, and each label row is a 44 px touch target.
+- **Header fix:** below 1200 px the wordmark wraps onto two lines, so the Menu button stays beside it at 320 and 390 px instead of dropping onto its own row.
+- **Checks:**
+  - `npm test`: 169 of 169 pass.
+  - `npm run build`: passes, and the built CSS keeps the new rules.
+  - Headless Chrome screenshots were taken through the DevTools protocol, with mobile emulation and reduced motion. They show the empty-submit error states on Sign In at 1280 and 320 px, and on Register at 390 px.
+- **Not run:** nothing is committed, pushed or deployed.
